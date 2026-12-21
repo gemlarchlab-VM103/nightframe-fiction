@@ -1,0 +1,7 @@
+# NightFrame Studio — public fiction website v0.1
+
+Public-site source only; no novel manuscripts, drafts, unpublished plot, character registry, world bible, private repository references, credentials or payment details. Content export is manual and requires explicit approval for each release. No automation pulls from any creative repository. All rights reserved; no license to redistribute fiction is granted.
+
+GitHub Pages: main, root, default github.io subdomain, zero new fixed fees. No build, third-party assets, tracking, database, paid plans, subscriptions or custom domain. Traditional Chinese root and English /en.html (expand into language directory as needed); English UI only, no novel translation. The title treatment is temporary, not the approved cover. Portaly and Gumroad CTA placeholders are disabled until verified links and explicit owner approval. Future series: add one catalog entry per series/language, then dedicated series and reading pages under language paths; only explicitly approved publication text may enter this repository. Maintain language-specific release manifests; never publish unpublished titles or internal IDs by default. Reader mode and chapter navigation to be implemented when content is approved.
+
+Deployment checklist: ensure public repo contains site-only files; enable Settings > Pages > Deploy from a branch > main / (root); verify build and public HTTPS URL; check both languages and controls. Do not enable payment or publish prose. No changes to existing repositories.
