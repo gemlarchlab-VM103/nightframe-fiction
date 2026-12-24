@@ -26,3 +26,32 @@ article{font:1.14rem/1.95 var(--serif);max-width:39rem;overflow-wrap:anywhere}ar
 
 
 .editorial-excerpt-label{font:13px/1.6 var(--sans);opacity:.85}
+
+/* Mobile reading first — desktop remains unchanged. */
+.mobile-article-index{display:none}
+@media(max-width:750px){
+  body.essay-home{display:flex;flex-direction:column;min-height:100vh}
+  .essay-home>.top{order:0}
+  .essay-home>.layout{order:1;width:100%;padding-top:18px}
+  .essay-home>.series-entry{order:2;width:100%;padding-bottom:24px}
+  .essay-home>.foot{order:3;width:100%}
+  .layout>.index{grid-row:auto}
+  .layout>main{grid-row:1;min-width:0}
+  .layout[data-mobile-index-ready]>.index>nav{display:none}
+  .layout[data-mobile-index-ready]>.index .support-box{border-top:0;margin-top:0;padding-top:0}
+  .mobile-article-index{display:block;margin:0 0 20px;border-block:1px solid var(--line);color:var(--ink);font:15px/1.5 var(--sans)}
+  .mobile-article-index summary{min-height:44px;padding:11px 0;cursor:pointer;font-weight:650;color:var(--accent)}
+  .mobile-article-index summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .mobile-article-index nav{padding:0 0 8px}
+  .mobile-article-index ul{list-style:none;margin:0;padding:0}
+  .mobile-article-index li+li{border-top:1px solid var(--line)}
+  .mobile-article-index a{display:grid;grid-template-columns:2.1rem minmax(0,1fr);gap:.5rem;padding:10px 4px;text-decoration:none;min-height:44px;color:var(--ink);overflow-wrap:anywhere}
+  .mobile-article-index a[aria-current]{background:var(--tint);font-weight:700}
+  .essay-home .hero.intro{margin-bottom:12px;padding-bottom:15px}
+  .essay-home .hero.intro .label{font-size:.75rem;margin-bottom:.4rem}
+  .essay-home .hero.intro .author-heading{font-size:clamp(32px,9vw,42px);line-height:1.2}
+  .essay-home .hero.intro p:last-child{font-size:.85rem;margin-top:.7rem;line-height:1.55}
+  .essay-home .editorial-latest{padding-top:2px}
+  .essay-home .editorial-latest .editorial-deck{font-size:16px}
+  .essay-home .series-entry h1{font-size:1.6rem}
+}
