@@ -6,7 +6,7 @@
   const panel=document.createElement('section');
   panel.className='article-reader';
   panel.setAttribute('aria-label','文章朗讀器');
-  panel.innerHTML='<div class="reader-title"><strong>聆聽本文</strong><span>使用裝置語音</span></div><div class="reader-controls"><button class="reader-start" type="button">▶ 朗讀本文</button><button class="reader-pause" type="button" disabled>暫停</button><button class="reader-stop" type="button" disabled>停止</button><label>語速 <select class="reader-rate" aria-label="朗讀語速"><option value="0.8">0.8×</option><option value="1" selected>1.0×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option></select></label></div><p class="reader-status" role="status" aria-live="polite">按下朗讀即可開始，不會自動播放。</p><p class="reader-hint">聲音由讀者的瀏覽器與裝置提供；只朗讀正文，不包含導覽或下載範本。</p>';
+  panel.innerHTML='<div class="reader-title"><strong>聆聽本文</strong><span>使用裝置語音</span></div><div class="reader-controls"><button class="reader-start" type="button">▶ 朗讀本文</button><button class="reader-pause" type="button" disabled>暫停</button><button class="reader-stop" type="button" disabled>停止</button><label>語速 <select class="reader-rate" aria-label="朗讀語速"><option value="0.8">0.8×</option><option value="1" selected>1.0×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option></select></label></div><p class="reader-status" role="status" aria-live="polite">按下朗讀即可開始，不會自動播放。</p><p class="reader-hint">聲音由讀者的瀏覽器與裝置提供，部分聲線可能需要連網；只朗讀正文，不包含導覽或下載範本。</p>';
   hero.insertAdjacentElement('afterend',panel);
   const start=panel.querySelector('.reader-start'), pause=panel.querySelector('.reader-pause'), stop=panel.querySelector('.reader-stop'), rate=panel.querySelector('.reader-rate'), status=panel.querySelector('.reader-status');
   const synth=window.speechSynthesis;
@@ -75,5 +75,5 @@
     }
   });
   stop.addEventListener('click',()=>finish('已停止。重新朗讀會從本文開頭開始。'));
-  window.addEventListener('pagehide',()=>{generation++;synth.cancel();},{once:true});
+  window.addEventListener('pagehide',()=>finish('已停止。重新朗讀會從本文開頭開始。'));
 })();
