@@ -1,9 +1,7 @@
 /* Keep the central reading links and sidebar in sync, including newly published articles. */
 (() => {
   const mount = document.querySelector('[data-editorial-feature]');
-  const archive = document.querySelector('[data-editorial-inline-index]');
-  const latestLink = document.querySelector('[data-editorial-latest-link]');
-  if (!mount && !archive && !latestLink) return;
+  if (!mount) return;
   const idx = document.querySelector('aside.index nav');
   if (!idx) return;
   const entries = [...idx.querySelectorAll('a[href]')].map(a => {
@@ -33,16 +31,21 @@
     code.textContent = latest.id + ' · 最新刊出';
     const h = document.createElement('h2');
     h.append(link(latest));
-    const deck = document.createElement('p');
-    deck.className = 'editorial-deck';
-    const label = document.createElement('small');
-    label.className = 'editorial-excerpt-label';
-    label.textContent = '專欄自介摘句';
-    deck.append(label, document.createElement('br'), document.createTextNode(mount.dataset.deck || ''));
+    article.append(code,h);
+    // Only use an excerpt tied to the current published article; never reuse the author bio.
+    if (mount.dataset.deckId === latest.id && mount.dataset.deck) {
+      const deck = document.createElement('p');
+      deck.className = 'editorial-deck';
+      const label = document.createElement('small');
+      label.className = 'editorial-excerpt-label';
+      label.textContent = '本文摘句';
+      deck.append(label, document.createElement('br'), document.createTextNode(mount.dataset.deck));
+      article.append(deck);
+    }
     const btn = link(latest);
     btn.className = 'btn';
     btn.textContent = latest.badge ? '閱讀文章與下載資源' : '閱讀最新文章';
-    article.append(code,h,deck,btn);
+    article.append(btn);
     const ul = document.createElement('ul');
     ul.className = 'editorial-recent';
     for (const e of older) {
@@ -60,21 +63,5 @@
     }
     mount.replaceChildren(article, ...(older.length ? [ul] : []));
     mount.hidden = false;
-  }
-  if (latestLink) {
-    latestLink.href = latest.href;
-    latestLink.textContent = '閱讀最新文章 ' + latest.id;
-  }
-  if (archive) {
-    const label = document.createElement('span');
-    label.textContent = '全部已刊文章：';
-    const links = [...entries].reverse().map(e => {
-      const a = link(e);
-      a.textContent = e.id + (e.id === latest.id ? '（最新）' : '');
-      a.setAttribute('aria-label', e.id + '｜' + e.title + (e.id === latest.id ? '（最新）' : ''));
-      if (e.current) a.setAttribute('aria-current','page');
-      return a;
-    });
-    archive.replaceChildren(label, ...links);
   }
 })();
