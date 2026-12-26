@@ -2349,6 +2349,231 @@ var cursor={gx:2,gy:3},cursorVisible=false;
 var mergeMain=null,mergeCandidate=null;
 var currentShareData=null;
 var landscapeMode=false;
+/* ---------- Optional anonymous playtest report (no network, separate tab storage) ---------- */
+var PT_KEY='nightframe.merge-towers.playtest.tab.v1';
+var PT_VERSION='R2.5.1+playtest.1';
+var PT_LIMIT=8000;
+var PT_KINDS=['start_recording','resume_recording','stop_recording','reload','stage_start','stage_abandoned',
+  'build','upgrade','merge','sell','wave_start','wave_clear','stage_result','pause','speed'];
+var PT_MODES=['level','daily','weekly','endless'];
+var PT_ACTIONS=['stage_start','stage_abandoned','build','upgrade','merge','sell','wave_start','wave_clear','stage_result','pause','speed'];
+var PT_RESULTS=['victory','defeat','endless_end'];
+var pt=null,ptActive=false,ptTick=0,ptTimer=null,ptStorageOK=true,ptAttempt=0,ptWhole=false;
+var ptReturnMode='menu',ptReturnData={};
+function ptLang(en,zh){return lang==='zh'?zh:en;}
+function ptNow(){return (typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();}
+function ptNum(n,min,max){
+  return Number.isFinite(n)?Math.min(max,Math.max(min,Math.round(n))):min;
+}
+function ptElapsed(){return pt?pt.elapsedMs+(ptActive?ptNum(ptNow()-ptTick,0,86400000):0):0;}
+function ptId(){
+  try{
+    var a=new Uint8Array(16);globalThis.crypto.getRandomValues(a);
+    return Array.from(a,function(n){return n.toString(16).padStart(2,'0');}).join('');
+  }catch(e){return null;}
+}
+function ptCleanLevels(a){
+  var out=[];
+  if(Array.isArray(a))a.slice(0,50).forEach(function(n){
+    if(Number.isInteger(n)&&n>=1&&n<=50&&out.indexOf(n)<0)out.push(n);
+  });
+  return out.sort(function(a,b){return a-b;});
+}
+/* Restore only this small, typed schema. Unknown fields never leave the browser in an export. */
+function ptCleanEvent(e){
+  if(!e||typeof e!=='object'||PT_KINDS.indexOf(e.kind)<0)return null;
+  var x={kind:e.kind,t:ptNum(e.t,0,31536000000)};
+  if(PT_MODES.indexOf(e.mode)>=0)x.mode=e.mode;
+  if(PT_RESULTS.indexOf(e.result)>=0)x.result=e.result;
+  ['tower','sub'].forEach(function(k){if(TOWER_ORDER.indexOf(e[k])>=0)x[k]=e[k];});
+  ['level','chapter','attempt','wave','gx','gy','sx','sy','towerLevel','gold','lives','score','slots','speed','stars','cycle','weeklyBoss','refund']
+    .forEach(function(k){if(Number.isFinite(e[k]))x[k]=ptNum(e[k],0,1000000000);});
+  ['partial','paused','catchUp'].forEach(function(k){if(typeof e[k]==='boolean')x[k]=e[k];});
+  if(typeof e.dailyDate==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.dailyDate))x.dailyDate=e.dailyDate;
+  if(e.reward==='gold'||e.reward==='lives')x.reward=e.reward;
+  return x;
+}
+function ptNew(id){
+  return {format:1,gameVersion:PT_VERSION,sessionId:id,elapsedMs:0,totalEvents:0,counts:{},
+    observedLevelWins:[],fullyRecordedLevelWins:[],attemptSeq:0,events:[],recentActions:[]};
+}
+function ptRestore(){
+  try{
+    var raw=sessionStorage.getItem(PT_KEY);
+    if(!raw)return;
+    if(raw.length>4000000)throw new Error('record too large');
+    var r=JSON.parse(raw);
+    if(!r||r.format!==1||r.gameVersion!==PT_VERSION||typeof r.sessionId!=='string'||!/^[0-9a-f]{32}$/.test(r.sessionId))return;
+    pt=ptNew(r.sessionId);
+    pt.elapsedMs=ptNum(r.elapsedMs,0,31536000000);
+    pt.totalEvents=ptNum(r.totalEvents,0,1000000000);
+    PT_KINDS.forEach(function(k){var n=r.counts&&Object.prototype.hasOwnProperty.call(r.counts,k)?r.counts[k]:0;if(Number.isInteger(n)&&n>0)pt.counts[k]=ptNum(n,0,1000000000);});
+    pt.observedLevelWins=ptCleanLevels(r.observedLevelWins);
+    pt.fullyRecordedLevelWins=ptCleanLevels(r.fullyRecordedLevelWins).filter(function(n){return pt.observedLevelWins.indexOf(n)>=0;});
+    pt.attemptSeq=ptNum(r.attemptSeq,0,1000000000);
+    pt.events=Array.isArray(r.events)?r.events.slice(0,PT_LIMIT).map(ptCleanEvent).filter(Boolean):[];
+    pt.totalEvents=Math.max(pt.totalEvents,pt.events.length);
+    pt.recentActions=(Array.isArray(r.recentActions)?r.recentActions.slice(-20).map(ptCleanEvent).filter(Boolean):pt.events.filter(function(e){return PT_ACTIONS.indexOf(e.kind)>=0;}).slice(-20)).filter(function(e){return PT_ACTIONS.indexOf(e.kind)>=0;});
+    /* A reload never re-enables collection. The player must choose Resume. */
+    ptActive=false;ptWhole=false;ptAttempt=0;
+  }catch(e){ptStorageOK=false;pt=null;}
+}
+function ptFlush(){
+  if(ptTimer!==null){clearTimeout(ptTimer);ptTimer=null;}
+  if(!pt)return;
+  try{
+    var saved=Object.assign({},pt,{elapsedMs:ptElapsed()});
+    sessionStorage.setItem(PT_KEY,JSON.stringify(saved));
+    ptStorageOK=true;
+  }catch(e){ptStorageOK=false;}
+}
+function ptQueue(){
+  if(ptTimer===null)ptTimer=setTimeout(ptFlush,600);
+}
+function ptState(){
+  var cfg=S.config;
+  var d={mode:cfg.mode,chapter:cfg.chapter+1,wave:S.wave,attempt:ptAttempt,
+    gold:Math.round(S.gold),lives:Math.round(S.lives),score:Math.round(S.score),
+    slots:S.towers.length,speed:S.speed};
+  if(cfg.mode==='level')d.level=cfg.idx+1;
+  if(cfg.mode==='daily')d.dailyDate=cfg.dailyDate;
+  if(cfg.mode==='weekly'){d.weeklyBoss=cfg.weeklyBoss+1;d.cycle=cfg.weeklyCycle||0;d.catchUp=!!cfg.catchUp;}
+  if(cfg.shareReward)d.reward=cfg.shareReward;
+  return d;
+}
+function ptEvent(kind,data,immediate){
+  if(!ptActive||!pt||S.headless)return;
+  try{
+    var e=ptCleanEvent(Object.assign(ptState(),data||{},{kind:kind,t:ptElapsed()}));
+    if(!e)return;
+    pt.totalEvents++;
+    pt.counts[kind]=(pt.counts[kind]||0)+1;
+    if(pt.events.length<PT_LIMIT)pt.events.push(e);
+    if(PT_ACTIONS.indexOf(kind)>=0){pt.recentActions.push(e);if(pt.recentActions.length>20)pt.recentActions.shift();}
+    if(immediate)ptFlush();else ptQueue();
+  }catch(e){ptStorageOK=false;}
+}
+function ptStage(partial){
+  if(!ptActive||!pt||S.headless)return;
+  ptAttempt=++pt.attemptSeq;ptWhole=!partial;
+  ptEvent('stage_start',{partial:!!partial},true);
+}
+function ptStart(){
+  if(ptActive)return;
+  try{
+    var fresh=!pt;
+    if(fresh){
+      var id=ptId();
+      if(!id){toast(ptLang('Recording unavailable on this browser','此瀏覽器無法產生匿名紀錄編號'));return;}
+      pt=ptNew(id);
+    }
+    ptActive=true;ptTick=ptNow();ptWhole=false;ptAttempt=0;
+    ptEvent(fresh?'start_recording':'resume_recording',{},true);
+    if(gameActive&&!S.over)ptStage(true);
+  }catch(e){ptStorageOK=false;ptActive=false;}
+}
+function ptStop(){
+  if(!ptActive||!pt)return;
+  ptEvent('stop_recording',{},false);
+  pt.elapsedMs=ptElapsed();ptActive=false;ptWhole=false;
+  ptFlush();
+}
+function ptResult(result,stars){
+  if(!ptActive||!pt||S.headless)return;
+  try{
+    if(result==='victory'&&S.config.mode==='level'){
+      var n=S.config.idx+1;
+      if(pt.observedLevelWins.indexOf(n)<0)pt.observedLevelWins.push(n);
+      if(ptWhole&&pt.fullyRecordedLevelWins.indexOf(n)<0)pt.fullyRecordedLevelWins.push(n);
+    }
+    ptEvent('stage_result',{result:result,stars:stars||0,partial:!ptWhole},true);
+    ptWhole=false;
+  }catch(e){ptStorageOK=false;}
+}
+function ptReport(){
+  if(!pt)return '';
+  return JSON.stringify({
+    format:1,gameVersion:PT_VERSION,sessionId:pt.sessionId,elapsedMs:ptElapsed(),
+    totalEvents:pt.totalEvents,retainedEvents:pt.events.length,truncatedEvents:Math.max(0,pt.totalEvents-pt.events.length),
+    countsByAction:pt.counts,observedCampaignLevelWins:ptCleanLevels(pt.observedLevelWins),
+    fullyRecordedCampaignLevelWins:ptCleanLevels(pt.fullyRecordedLevelWins),
+    completeCampaignRecorded:ptCleanLevels(pt.fullyRecordedLevelWins).length===50,
+    humanVerification:'not_verified',recentAcceptedOperations:pt.recentActions,events:pt.events
+  },null,2);
+}
+function ptSummary(){
+  if(!pt)return '';
+  var compact={
+    reportType:'compact_summary',format:1,gameVersion:PT_VERSION,sessionId:pt.sessionId,elapsedMs:ptElapsed(),
+    totalEvents:pt.totalEvents,retainedEvents:pt.events.length,truncatedEvents:Math.max(0,pt.totalEvents-pt.events.length),
+    countsByAction:pt.counts,observedCampaignLevelWins:ptCleanLevels(pt.observedLevelWins),
+    fullyRecordedCampaignLevelWins:ptCleanLevels(pt.fullyRecordedLevelWins),
+    completeCampaignRecorded:ptCleanLevels(pt.fullyRecordedLevelWins).length===50,
+    humanVerification:'not_verified',recentAcceptedOperations:pt.recentActions.slice(-20)
+  };
+  var result=JSON.stringify(compact);
+  while(result.length>=12000&&compact.recentAcceptedOperations.length){
+    compact.recentAcceptedOperations.shift();result=JSON.stringify(compact);
+  }
+  return result.length<12000?result:'';
+}
+function ptDownload(){
+  if(!pt)return;
+  ptFlush();
+  try{
+    var blob=new Blob([ptReport()],{type:'application/json'});
+    var url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='merge-towers-playtest-'+pt.sessionId+'.json';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},1000);
+    toast(ptLang('Download started. Share this file with the organiser if you choose.','已開始下載，可自行選擇將檔案交給測試主辦者。'));
+  }catch(e){toast(ptLang('Download failed — try Copy report.','下載失敗，請試用複製紀錄。'));}
+}
+function ptCopy(summary){
+  if(!pt)return;
+  ptFlush();
+  var msg=summary?ptSummary():ptReport();
+  if(!msg){toast(ptLang('Summary unavailable — use Download JSON.','摘要無法產生，請下載 JSON。'));return;}
+  if(!navigator.clipboard||!navigator.clipboard.writeText){
+    toast(ptLang('Clipboard unavailable — use Download JSON.','無法使用剪貼簿，請下載 JSON。'));return;
+  }
+  navigator.clipboard.writeText(msg).then(function(){
+    toast(summary?ptLang('Summary copied. Paste it into the form if you choose.','已複製摘要，可自行貼入回饋表單。'):ptLang('Report copied. Share it only if you choose.','已複製紀錄，可自行決定是否分享。'));
+  },function(){toast(ptLang('Copy failed — use Download JSON.','複製失敗，請下載 JSON。'));});
+}
+function ptClear(){
+  if(!window.confirm(ptLang('Delete this tab’s playtest record? Game progress is not affected.','刪除本分頁的試玩紀錄？遊戲進度不會受到影響。')))return;
+  ptActive=false;pt=null;ptAttempt=0;ptWhole=false;
+  if(ptTimer!==null){clearTimeout(ptTimer);ptTimer=null;}
+  try{sessionStorage.removeItem(PT_KEY);ptStorageOK=true;}catch(e){ptStorageOK=false;toast(ptLang("Could not remove saved tab data. Close this tab to discard the record.","無法清除分頁儲存資料，請關閉本分頁以丟棄紀錄。"));}
+}
+function ptMenuButton(){
+  return '<button class="btn" type="button" data-action="ptOpen">'+escapeHtml(ptActive?ptLang('● Playtest recording','● 試玩紀錄中'):ptLang('Optional playtest report','自願試玩紀錄'))+'</button>';
+}
+function ptHtml(){
+  var title=ptLang('Optional playtest report','自願試玩紀錄');
+  var details=ptLang('Recording is off until you start. It captures accepted game actions, stage/wave results, and elapsed recording time (including pauses and idle time). No name, account, IP, fingerprint, raw mouse or keyboard input, or automatic upload. This tab keeps the record until it closes; export before closing. Reload stops recording. Play normally without opting in.',
+    '未按下開始前不會記錄。僅記錄遊戲內成功操作、關卡／波次結果與經過的記錄時間（含暫停與閒置）；不收集姓名、帳號、IP、裝置指紋或原始滑鼠／鍵盤輸入，也不自動上傳。本分頁關閉後紀錄可能消失，離開前請匯出。重新載入會停止記錄。不啟用也可正常遊玩。');
+  var limit=ptLang('Up to 8,000 detailed events; totals and stage wins continue beyond that limit. A report is self-reported browser evidence, not proof of a human player.',
+    '詳細事件最多保留 8,000 筆，總數與勝場會繼續累計。此紀錄為瀏覽器自行回報，並非真人身分證明。');
+  var status=ptActive?ptLang('Recording ●','記錄中 ●'):(pt?ptLang('Stopped','已停止'):ptLang('Off','未啟用'));
+  var summary=pt?ptLang('Events: ','事件：')+pt.totalEvents+' · '+ptLang('Fully recorded campaign wins: ','完整記錄的主線勝關：')+ptCleanLevels(pt.fullyRecordedLevelWins).length+'/50 · '+Math.floor(ptElapsed()/1000)+'s':'';
+  return modalHead(escapeHtml(title),escapeHtml(status+(summary?' · '+summary:'')),false)+
+    '<p class="sub" style="color:var(--muted);line-height:1.6">'+escapeHtml(details)+'</p>'+
+    '<p class="sub" style="color:var(--muted);line-height:1.5">'+escapeHtml(limit)+'</p>'+
+    (!ptStorageOK?'<p class="sub" role="status">'+escapeHtml(ptLang('Tab storage unavailable; export before leaving.','分頁儲存不可用；離開前請匯出。'))+'</p>':'')+
+    '<div class="menu-actions">'+
+      (ptActive?'<button class="btn danger" type="button" data-action="ptStop">'+ptLang('■ Stop recording','■ 停止記錄')+'</button>':
+        '<button class="btn primary" type="button" data-action="ptStart">'+(pt?ptLang('Resume recording','繼續記錄'):ptLang('I agree — start recording','我同意，開始記錄'))+'</button>')+
+      (pt?'<div class="menu-row" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="btn" type="button" data-action="ptDownload">'+ptLang('Download JSON','下載 JSON')+'</button><button class="btn" type="button" data-action="ptCopy">'+ptLang('Copy report','複製紀錄')+'</button></div>'+
+        '<button class="btn gold" type="button" data-action="ptCopySummary">'+ptLang('Copy summary (for form)','複製摘要（表單用）')+'</button>'+
+        '<button class="btn danger" type="button" data-action="ptClear">'+ptLang('Clear this record','刪除此紀錄')+'</button>':'')+
+      '<p class="sub" style="color:var(--muted);line-height:1.5">'+escapeHtml(ptLang('Optional: copy the compact summary, open the form, then paste the summary into it. You can share the full JSON privately if you choose. Opening it does not send your record; you choose what to submit.','可選：先複製摘要、開啟回饋表單，再貼入摘要。完整 JSON 可自行選擇私下分享。開啟表單不會送出紀錄，提交內容由你自行決定。'))+'</p>'+
+      '<a class="btn" style="display:grid;place-items:center;text-align:center;text-decoration:none" href="https://docs.google.com/forms/d/e/1FAIpQLSeeBGz-NVq84vWGmzpTMd4cy88amItx4jOi_tPwMqSKlaJnVw/viewform" target="_blank" rel="noopener noreferrer">'+ptLang('Send feedback / playtest report','提交試玩紀錄／回饋')+'</a>'+
+      '<button class="btn" type="button" data-action="ptBack">'+ptLang('← Back','← 返回')+'</button></div>';
+}
+function ptBack(){showOverlay(ptReturnMode,ptReturnData);}
+
 
 function tr(key,vars){
   var text=(STR[lang]&&STR[lang][key])||STR.en[key]||key;
@@ -2754,8 +2979,10 @@ function beginStage(config,after){
   startInFlight=true;
   startWithConfig(config).then(function(result){
     startInFlight=false;
+    if(gameActive&&!S.over)ptEvent('stage_abandoned',{},true);
     S=createState(config,false);
     gameActive=true;overlayMode='none';
+    ptStage(false);
     els.overlay.classList.remove('show');
     if(after)after();
     renderAll();
@@ -2815,6 +3042,7 @@ function handlePendingEvent(){
   if(!ev)return;
   S.pendingEvent=null;
   if(ev==='waveEnd'){
+    ptEvent('wave_clear',{},true);
     recordEndlessBest();
     if(S.lastBonusKind==='noLeak')toast(tr('toastNoLeak',{gold:S.lastBonusExtra}));
     else if(S.lastBonusKind==='interest')toast(tr('toastInterest',{gold:S.lastBonusExtra}));
@@ -2829,6 +3057,7 @@ function handlePendingEvent(){
     if(S.config.mode==='daily')stars=recordDailyVictory(save,S.config.dailyDate,S.lives);
     else if(S.config.mode==='weekly')stars=recordWeeklyVictory(save,S.config.weeklyBoss,S.config.catchUp,S.lives);
     else stars=recordVictory(save,idx,S.lives,S.score);
+    ptEvent('wave_clear',{},true);ptResult('victory',stars);
     persistSave();
     beep(523,0.12,'square',0.04);
     setTimeout(function(){beep(659,0.12,'square',0.04);},120);
@@ -2840,6 +3069,7 @@ function handlePendingEvent(){
       score:S.score,lives:S.lives,streak:save.streak});
   }else if(ev==='defeat'){
     gameActive=false;
+    ptResult('defeat',0);
     recordEndlessBest();
     persistSave();
     beep(160,0.35,'sawtooth',0.045);
@@ -3054,7 +3284,7 @@ function menuHtml(){
         '<button class="btn" type="button" data-action="lang">'+(lang==='en'?'繁體中文':'English')+'</button>'+
         '<button class="btn" type="button" data-action="sound">'+(save.sound?tr('soundOn'):tr('soundOff'))+'</button>'+
         '<button class="btn" type="button" data-action="rotate" aria-pressed="'+(landscapeMode?'true':'false')+'">'+(landscapeMode?tr('portraitMode'):tr('landscapeMode'))+'</button>'+
-      '</div>'+endRun+
+      '</div>'+endRun+ptMenuButton()+
     '</div>';
 }
 function chaptersHtml(endless){
@@ -3414,7 +3644,7 @@ function resultHtml(data){
   }
   if(data.mode!=='daily'&&data.mode!=='weekly')
     actions+='<button class="btn" type="button" data-action="chapters">'+tr('toChapters')+'</button>';
-  actions+='<button class="btn" type="button" data-action="backMenu">'+tr('toMenu')+'</button>';
+  actions+='<button class="btn" type="button" data-action="backMenu">'+tr('toMenu')+'</button>'+ptMenuButton();
   return modalHead(escapeHtml(title),escapeHtml(sub),false)+starsHtml+
     '<div class="result-stats">'+
       '<div><small>'+tr('score')+'</small><strong>'+S.score+'</strong></div>'+
@@ -3454,6 +3684,7 @@ function showOverlay(mode,data){
   else if(mode==='shareReward')html=shareRewardHtml();
   else if(mode==='result')html=resultHtml(overlayData);
   else if(mode==='mergePreview')html=mergePreviewHtml();
+  else if(mode==='playtest')html=ptHtml();
   els.modal.innerHTML=html;
   els.overlay.classList.add('show');
   bindModalActions();
@@ -3481,7 +3712,15 @@ function bindModalActions(){
   });
 }
 function handleModalAction(action,value,cycle){
-  if(action==='play')startLevel(continueLevel());
+  if(action==='ptOpen'){ptReturnMode=overlayMode;ptReturnData=overlayData;showOverlay('playtest');}
+  else if(action==='ptStart'){ptStart();showOverlay('playtest');}
+  else if(action==='ptStop'){ptStop();showOverlay('playtest');}
+  else if(action==='ptClear'){ptClear();showOverlay('playtest');}
+  else if(action==='ptDownload')ptDownload();
+  else if(action==='ptCopy')ptCopy(false);
+  else if(action==='ptCopySummary')ptCopy(true);
+  else if(action==='ptBack')ptBack();
+  else if(action==='play')startLevel(continueLevel());
   else if(action==='resume')hideOverlay(true);
   else if(action==='close')hideOverlay(false);
   else if(action==='chapters'){gameActive=gameActive&&!S.over;showOverlay('chapters');}
@@ -3542,6 +3781,7 @@ function handleModalAction(action,value,cycle){
     var codexKey=mergeMain&&mergeCandidate?mergeMain.type+'-'+mergeCandidate.type:null;
     var codexIsNew=!!(codexKey&&!save.mergeCodex[codexKey]);
     if(mergeMain&&mergeCandidate&&mergeTowers(mergeMain,mergeCandidate)){
+      ptEvent('merge',{tower:mergeMain.type,sub:mergeCandidate.type,gx:mergeMain.gx,gy:mergeMain.gy,sx:mergeCandidate.gx,sy:mergeCandidate.gy,towerLevel:mergeMain.level});
       burst(mergeMain.x,mergeMain.y,'#fbbf24',22);
       beep(880,0.16,'square',0.04);
       toast(tr('mergeToast',{name:mergedName(mergeMain.type,mergeCandidate.type,lang)})+
@@ -3557,6 +3797,7 @@ function handleModalAction(action,value,cycle){
   }
   else if(action==='endRun'){
     gameActive=false;recordEndlessBest();S.over=true;S.inWave=false;
+    ptResult('endless_end',0);
     renderAll();showOverlay('result',{kind:'endless',chapter:S.config.chapter});
   }
 }
@@ -4801,6 +5042,7 @@ function bindEvents(){
   els.waveBtn.addEventListener('click',function(){
     if(!gameActive||overlayMode!=='none')return;
     if(startWaveCore()){
+      ptEvent('wave_start',{});
       recordEndlessBest();
       beep(330,0.11,'sawtooth',0.035);
       setTimeout(function(){beep(440,0.11,'sawtooth',0.035);},110);
@@ -4809,10 +5051,10 @@ function bindEvents(){
   });
   els.pauseBtn.addEventListener('click',function(){
     if(!gameActive||S.over)return;
-    S.paused=!S.paused;renderControls(true);
+    S.paused=!S.paused;ptEvent('pause',{paused:S.paused});renderControls(true);
   });
   els.speedBtn.addEventListener('click',function(){
-    S.speed=S.speed>=3?1:S.speed+1;renderControls(true);
+    S.speed=S.speed>=3?1:S.speed+1;ptEvent('speed',{});renderControls(true);
   });
   els.restartBtn.addEventListener('click',function(){
     if(S.config.mode==='endless')startEndless(S.config.chapter);
@@ -4826,6 +5068,7 @@ function bindEvents(){
   els.upgradeBtn.addEventListener('click',function(){
     var t=S.placedSel;if(!t)return;
     if(upgradeTower(t)){
+      ptEvent('upgrade',{tower:t.type,gx:t.gx,gy:t.gy,towerLevel:t.level});
       burst(t.x,t.y,'#fbbf24',12);beep(740,0.11,'square',0.035);
       toast(tr('toastUpgraded',{name:localName(TOWERS[t.type]),n:t.level}));
       renderAll();
@@ -4839,7 +5082,7 @@ function bindEvents(){
   });
   els.sellBtn.addEventListener('click',function(){
     var t=S.placedSel;if(!t)return;
-    var back=sellTower(t);beep(500,0.08,'square',0.03);
+    var back=sellTower(t);ptEvent('sell',{tower:t.type,gx:t.gx,gy:t.gy,towerLevel:t.level,refund:back});beep(500,0.08,'square',0.03);
     toast(tr('toastSold',{n:back}));
     renderAll();
   });
@@ -4895,6 +5138,7 @@ function bindEvents(){
     }
     var t=buildTower(S.shopSel,gx,gy);
     if(t){
+      ptEvent('build',{tower:t.type,gx:t.gx,gy:t.gy,towerLevel:t.level});
       S.placedSel=t;burst(t.x,t.y,'#a3e635',8);beep(440,0.07,'square',0.03);
       toast(tr('toastBuilt',{name:localName(d)}));
       renderAll();
@@ -4905,7 +5149,8 @@ function bindEvents(){
   });
   document.addEventListener('keydown',function(ev){
     if(ev.key==='Escape'){
-      if(overlayMode==='help')handleModalAction('helpBack',0);
+      if(overlayMode==='playtest')ptBack();
+      else if(overlayMode==='help')handleModalAction('helpBack',0);
       else if(overlayMode!=='none'&&gameActive&&overlayMode!=='result')hideOverlay(false);
       else if(overlayMode==='none'&&gameActive)showOverlay('menu');
       return;
@@ -4947,6 +5192,9 @@ function loop(now){
 }
 function init(){
   loadSave();
+  ptRestore();
+  window.addEventListener('pagehide',function(){if(pt)ptFlush();});
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&pt)ptFlush();});
   [
     'gameTitle','levelLabel','menuBtn','helpBtn','langBtn','soundBtn','rotateBtn','goldLabel','livesLabel',
     'waveLabel','scoreLabel','goldEl','livesEl','waveEl','scoreEl','shop','objectiveTitle',
