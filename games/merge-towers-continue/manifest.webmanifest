@@ -1,0 +1,25 @@
+{
+  "id": "/nightframe-fiction/games/merge-towers-continue/",
+  "name": "王國防線（接關版） · Merge Towers: Kingdom Defense – Continue",
+  "short_name": "王國接關版",
+  "lang": "zh-Hant",
+  "start_url": "/nightframe-fiction/games/merge-towers-continue/",
+  "scope": "/nightframe-fiction/games/merge-towers-continue/",
+  "display": "standalone",
+  "background_color": "#10151a",
+  "theme_color": "#17232b",
+  "icons": [
+    {
+      "src": "/nightframe-fiction/games/icons/merge-towers-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/nightframe-fiction/games/icons/merge-towers-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

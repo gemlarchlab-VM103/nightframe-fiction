@@ -1,0 +1,25 @@
+{
+  "id": "/nightframe-fiction/games/",
+  "name": "NightFrame Studio 遊戲館",
+  "short_name": "NightFrame 遊戲館",
+  "lang": "zh-Hant",
+  "start_url": "/nightframe-fiction/games/",
+  "scope": "/nightframe-fiction/games/",
+  "display": "standalone",
+  "background_color": "#10151a",
+  "theme_color": "#17232b",
+  "icons": [
+    {
+      "src": "/nightframe-fiction/games/icons/game-hall-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/nightframe-fiction/games/icons/game-hall-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
