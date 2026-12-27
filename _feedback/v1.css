@@ -1,0 +1,12 @@
+/* NightFrame feedback: scoped, no style changes outside the section */
+.nf-feedback{box-sizing:border-box;margin:2rem 0;padding:1.15rem 1.25rem;border:1px solid currentColor;border-radius:12px;overflow-wrap:anywhere;line-height:1.65}
+.nf-feedback,.nf-feedback *{box-sizing:border-box}
+.nf-feedback h2{font-size:1.22rem;line-height:1.4;margin:0 0 .5rem}
+.nf-feedback p{margin:.5rem 0}
+.nf-feedback-link{display:inline-block;padding:.65rem .95rem;border:1px solid currentColor;border-radius:8px;font-weight:600;text-decoration:underline;max-width:100%;min-height:44px;color:inherit}
+.nf-feedback-link:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.nf-feedback-list{list-style:none;padding:0;margin:1rem 0}
+.nf-feedback-list li{border-top:1px solid currentColor;padding:.8rem 0}
+.nf-feedback-list p{white-space:pre-wrap}
+.nf-feedback-small{font-size:.9em;opacity:.88}
+@media(max-width:480px){.nf-feedback{margin:1.2rem 0;padding:.85rem}.nf-feedback-link{display:block;width:fit-content}}

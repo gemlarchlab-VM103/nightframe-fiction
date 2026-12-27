@@ -1,0 +1,2 @@
+# NightFrame 讀者留言 V1
+私人 Google 表單是唯一收件入口。公開 JSON 僅能由 Owner 核准公開的留言衍生；禁止公開電郵、帳號、原始試算表或未審留言。每筆 public comment 需 consent=true、status=approved、source 精確匹配作品標籤、公開暱稱或匿名、文字、日期 YYYY-MM-DD，可選作者回覆。網站只用 textContent 渲染。請勿將匿名試玩操作紀錄與已驗證留言身分合併。新頁沿用 v1.css/v1.js 及 data-nf-source。
