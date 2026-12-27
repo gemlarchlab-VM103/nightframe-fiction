@@ -1,0 +1,2369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>動物連連看 · Animal Match Garden</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#eaf6e3; --bg2:#d7efc8; --card:#fffdf4; --card2:#f3f9e8;
+  --ink:#2c3a26; --muted:#64755c; --line:#cfe0bd;
+  --accent:#4e9a3d; --accent2:#2f7d32; --gold:#f2b134; --pink:#ef7aa0;
+  --table1:#7fbf5f; --table2:#4e9440; --tableEdge:#3c7a33;
+  --tileFace:#fffaf0; --tileSide:#d9c9a3; --shadow:rgba(44,74,32,.25);
+  --danger:#d9534f; --chip:#ffffffcc;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#16241a;--bg2:#1d3222;--card:#223528;--card2:#1b2c20;--ink:#eef6e6;
+    --muted:#a9bfa0;--line:#38503c;--accent:#7cc96a;--accent2:#a5dd96;
+    --table1:#3d6b38;--table2:#2a5228;--tableEdge:#1e3d1e;--shadow:rgba(0,0,0,.45);--chip:#223528cc}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  color:var(--ink);min-height:100vh;
+  background:
+    radial-gradient(circle at 12% 8%, #ffffff55 0 60px, transparent 61px),
+    radial-gradient(circle at 88% 22%, #ffffff44 0 90px, transparent 91px),
+    radial-gradient(circle at 70% 90%, #ffffff33 0 70px, transparent 71px),
+    linear-gradient(160deg,var(--bg),var(--bg2));
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button{font:inherit;color:inherit;cursor:pointer;min-height:2.25rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:14px 14px 40px}
+.screen{display:none}.screen.on{display:block}
+/* ---------- menu ---------- */
+.hero{display:flex;gap:14px;align-items:center;padding:10px 4px 4px}
+.mascot{width:104px;height:104px;flex:0 0 auto;filter:drop-shadow(0 6px 10px var(--shadow))}
+.mascot svg{width:100%;height:100%}
+.heroText{flex:1;min-width:0}
+h1{margin:0;font-size:clamp(26px,6vw,42px);line-height:1.08;letter-spacing:.2px}
+h1 .zh{display:block;font-size:.52em;color:var(--accent2);font-weight:800;margin-top:2px}
+.tagline{margin:6px 0 0;color:var(--muted);font-size:15px;line-height:1.45}
+.bubble{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;
+  margin:12px 0;font-size:15px;line-height:1.5;position:relative;box-shadow:0 4px 14px var(--shadow)}
+.bubble b{color:var(--accent2)}
+.statRow{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px;margin:12px 0}
+.statRow>*,.diffGrid>*,.menuBtns>*,.controls>*,.winGrid>*,.mileRow>*{min-width:0}
+.statCard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;
+  box-shadow:0 4px 14px var(--shadow);text-align:center}
+.statCard .lab{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.statCard .big{font-size:clamp(26px,7vw,40px);font-weight:900;line-height:1.15;color:var(--accent2)}
+.statCard.total .big{color:#d98a12}
+.statCard .sub{font-size:13px;color:var(--muted)}
+.flameWrap{display:flex;align-items:center;justify-content:center;gap:6px}
+.flame{width:30px;height:36px;flex:0 0 auto}
+.flame.off{filter:grayscale(1);opacity:.4}
+h2.sec{font-size:18px;margin:20px 2px 10px}
+.diffGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.diffBtn{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:14px 10px;
+  text-align:center;box-shadow:0 4px 12px var(--shadow);transition:transform .12s}
+.diffBtn:hover{transform:translateY(-2px)}
+.diffBtn .face{width:56px;height:56px;margin:0 auto 4px}
+.diffBtn .face svg{width:100%;height:100%}
+.diffBtn .name{font-weight:900;font-size:17px}
+.diffBtn .meta{font-size:13px;color:var(--muted);line-height:1.4}
+.diffBtn .best{font-size:12px;font-weight:800;color:#d98a12}
+.dailyCard{margin-top:12px;width:100%;display:flex;align-items:center;gap:14px;text-align:left;
+  background:linear-gradient(120deg,#fff3d6,#ffe3ec);border:2px solid #f0cf8e;border-radius:18px;
+  padding:14px 16px;box-shadow:0 4px 14px var(--shadow);color:#4a3a1a}
+@media (prefers-color-scheme:dark){.dailyCard{background:linear-gradient(120deg,#3d3420,#3d2733);color:#f6e8c8;border-color:#6b5a33}}
+.dailyCard .face{width:58px;height:58px;flex:0 0 auto}.dailyCard .face svg{width:100%;height:100%}
+.dailyCard .name{font-weight:900;font-size:18px}
+.dailyCard .meta{font-size:14px;opacity:.85;line-height:1.45}
+.stars{color:#e8a20c;font-size:18px;letter-spacing:2px}
+.menuBtns{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.menuBtn{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 6px;
+  font-weight:800;font-size:15px;box-shadow:0 3px 10px var(--shadow)}
+.menuBtn .ico{display:block;font-size:22px;margin-bottom:2px}
+.themeRow{display:flex;gap:8px;flex-wrap:wrap}
+.themeBtn{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;
+  font-weight:800;font-size:14px;display:flex;align-items:center;gap:7px;min-height:2.5rem}
+.themeBtn .dot{width:18px;height:18px;border-radius:50%;border:2px solid #0002}
+.themeBtn.sel{border-color:var(--gold);box-shadow:0 0 0 2px #f2b13455}
+.themeBtn.locked{opacity:.55}
+.topToggles{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-bottom:2px}
+.togBtn{background:var(--chip);border:2px solid var(--line);border-radius:999px;padding:6px 14px;
+  font-weight:800;font-size:14px;min-height:2.5rem}
+.langBtn{background:#2f7d32;color:#fff;border:2px solid var(--gold);border-radius:999px;
+  padding:8px 20px;font-weight:900;font-size:16px;min-height:2.75rem;letter-spacing:.02em;
+  box-shadow:0 4px 12px var(--shadow)}
+.langBtn:hover{background:#388e3c}
+.langBtn:active{transform:translateY(1px)}
+.continueBtn{width:100%;margin-top:12px;background:var(--accent);color:#fff;border:none;border-radius:16px;
+  padding:14px;font-size:17px;font-weight:900;box-shadow:0 5px 14px var(--shadow)}
+/* ---------- game ---------- */
+.gameTop{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.backBtn{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:900;min-height:2.5rem}
+.modeTitle{font-size:20px;font-weight:900;flex:1;min-width:0}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.chip{background:var(--chip);border:2px solid var(--line);border-radius:999px;padding:5px 12px;
+  font-size:14px;font-weight:800;white-space:nowrap}
+.chip b{color:var(--accent2)}
+.chip.comboHot{border-color:var(--gold);background:#fff3d6;color:#7a5410}
+@media (prefers-color-scheme:dark){.chip.comboHot{background:#3d3420;color:#f2cd7e}}
+.table{background:linear-gradient(150deg,var(--table1),var(--table2));
+  border:4px solid var(--tableEdge);border-radius:22px;padding:12px;
+  box-shadow:inset 0 2px 18px #0003,0 8px 24px var(--shadow)}
+.board{position:relative;width:100%;container-type:inline-size}
+.tile{position:absolute;border:none;background:none;padding:0;margin:0;min-height:0;
+  transition:transform .15s,filter .15s,opacity .3s;-webkit-tap-highlight-color:transparent}
+.tile .body{position:absolute;inset:1.5px;border-radius:16%;
+  background:linear-gradient(160deg,#fffef8,var(--tileFace) 55%,#f3e8cf);
+  box-shadow:inset 0 -4px 0 var(--tileSide),inset 0 0 0 2px #e7dcc0,3px 5px 7px #00000038;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.tile .face{width:88%;flex:0 0 auto;line-height:0}
+.tile .face svg{width:100%;height:auto;display:block}
+.tile .lab{font-size:var(--lab,9px);font-weight:800;color:#66552f;line-height:1.05;white-space:nowrap;max-width:100%;overflow:hidden}
+.tile.blocked{filter:brightness(.74) saturate(.5)}
+@media(hover:hover) and (pointer:fine){.tile.free:hover{transform:translate(var(--tx),calc(var(--ty) - 3px))}}
+.tile.selected{z-index:90!important}
+.tile.selected .body{box-shadow:inset 0 -4px 0 var(--tileSide),0 0 0 3px var(--gold),0 0 16px #f2b134aa,4px 8px 12px #00000044}
+.tile.hinted .body{animation:hintPulse .55s ease-in-out infinite alternate}
+@keyframes hintPulse{from{box-shadow:inset 0 -4px 0 var(--tileSide),0 0 0 3px var(--pink)}to{box-shadow:inset 0 -4px 0 var(--tileSide),0 0 0 4px var(--pink),0 0 20px #ef7aa0cc}}
+.tile.removing{pointer-events:none}
+.tile.rainbow .body{background:linear-gradient(160deg,#fff,#fff6fb 40%,#eef7ff)}
+.tile.rainbow .body::after{content:"";position:absolute;inset:0;border-radius:16%;
+  box-shadow:inset 0 0 0 3px #ef7aa0,inset 0 0 0 5px #f2b134,inset 0 0 0 7px #6fc3df;opacity:.75;pointer-events:none}
+.tile.shake{animation:shake .32s}
+@keyframes shake{0%,100%{margin-left:0}25%{margin-left:-4px}75%{margin-left:4px}}
+.petal{position:absolute;width:12px;height:12px;border-radius:80% 0 80% 0;pointer-events:none;z-index:120}
+.floatPts{position:absolute;font-weight:900;color:#fff;text-shadow:0 2px 6px #0009;pointer-events:none;z-index:121;
+  font-size:clamp(15px,4.5vw,22px);transform:translate(-50%,-50%)}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+.ctlBtn{background:var(--card);border:2px solid var(--line);border-radius:15px;padding:10px 4px;
+  font-weight:900;font-size:15px;box-shadow:0 3px 10px var(--shadow);min-height:3rem}
+.ctlBtn small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.ctlBtn:disabled{opacity:.45;cursor:default}
+.msg{min-height:24px;text-align:center;font-size:15px;font-weight:700;color:var(--accent2);margin-top:10px;line-height:1.45}
+/* ---------- modals ---------- */
+.overlay{position:fixed;inset:0;background:#14240f99;display:none;align-items:flex-end;justify-content:center;z-index:200}
+.overlay.on{display:flex}
+.sheet{background:var(--card);color:var(--ink);width:100%;max-width:640px;max-height:92dvh;overflow:auto;
+  border-radius:24px 24px 0 0;padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  box-shadow:0 -8px 30px #0006}
+@media(min-width:640px){.overlay{align-items:center}.sheet{border-radius:24px}}
+.sheet h2{margin:0 0 10px;font-size:22px}
+.sheet p,.sheet li{font-size:15px;line-height:1.6}
+.sheet ul{padding-left:20px;margin:6px 0}
+.closeBtn{width:100%;margin-top:16px;background:var(--accent);color:#fff;border:none;border-radius:14px;
+  padding:13px;font-size:16px;font-weight:900;min-height:3rem}
+.ghostBtn{width:100%;margin-top:9px;background:none;border:2px solid var(--line);border-radius:14px;
+  padding:11px;font-size:15px;font-weight:800;min-height:3rem}
+.winStars{font-size:44px;text-align:center;color:#e8a20c;letter-spacing:8px;line-height:1.2}
+.winStars .dim{color:#cbbf9f}
+.winGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.winGrid .cell{background:var(--card2);border:2px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.winGrid .cell .lab{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.winGrid .cell .val{font-size:22px;font-weight:900}
+.recordBanner{text-align:center;font-weight:900;color:#d98a12;font-size:17px;margin:6px 0}
+/* codex */
+.codexGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+@media(max-width:430px){.codexGrid{grid-template-columns:repeat(3,1fr)}}
+.animalCard{background:var(--card2);border:2px solid var(--line);border-radius:16px;padding:9px 5px;text-align:center}
+.animalCard .face{width:62px;height:62px;margin:0 auto}
+.animalCard .face svg{width:100%;height:100%}
+.animalCard.locked .face{filter:brightness(0);opacity:.22}
+.animalCard .nm{font-weight:900;font-size:14px;margin-top:2px}
+.animalCard .cnt{font-size:12px;color:var(--muted)}
+.rarity{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:1px 8px;margin-top:3px}
+.rarity.common{background:#dcefd2;color:#2f7d32}
+.rarity.rare{background:#ffe9b8;color:#96690a}
+.rarity.rainbow{background:linear-gradient(90deg,#ffd3e2,#fff0b8,#cdeffd);color:#7a4a8c}
+@media (prefers-color-scheme:dark){.rarity.common{background:#2c4a2c;color:#a5dd96}.rarity.rare{background:#4a3d1c;color:#f2cd7e}}
+/* calendar */
+.calHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.calHead .mt{font-weight:900;font-size:17px}
+.calNav{background:var(--card2);border:2px solid var(--line);border-radius:999px;width:40px;height:40px;font-weight:900}
+.calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.calGrid .dow{font-size:12px;font-weight:800;color:var(--muted);padding:3px 0}
+.calDay{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-radius:12px;font-size:14px;font-weight:700;background:var(--card2);border:2px solid transparent}
+.calDay.empty{background:none}
+.calDay.today{border-color:var(--gold)}
+.calDay.checked{background:#ffe9b8;color:#7a5410}
+.calDay.frozen{background:#d6ecfa;color:#2c5f7c}
+@media (prefers-color-scheme:dark){.calDay.checked{background:#4a3d1c;color:#f2cd7e}.calDay.frozen{background:#274b5e;color:#bfe3f7}}
+.calDay .mark{font-size:13px;line-height:1}
+.mileRow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.mile{background:var(--card2);border:2px solid var(--line);border-radius:14px;padding:9px 4px;text-align:center;font-weight:900}
+.mile small{display:block;color:var(--muted);font-weight:700;font-size:11px}
+.mile.got{border-color:var(--gold);background:#fff3d6;color:#7a5410}
+@media (prefers-color-scheme:dark){.mile.got{background:#3d3420;color:#f2cd7e}}
+.toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateX(-50%) translateY(20px);background:#2c3a26;color:#fff;padding:11px 20px;border-radius:999px;
+  font-weight:800;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:300;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.saveWarn{display:none;position:sticky;top:8px;z-index:150;margin:8px 0;padding:11px 14px;
+  border:2px solid var(--danger);border-radius:14px;background:#fde8e8;color:#7a1f1f;
+  font-size:14.5px;font-weight:800;line-height:1.5;box-shadow:0 4px 14px var(--shadow)}
+.saveWarn.on{display:block}
+@media (prefers-color-scheme:dark){.saveWarn{background:#4a2222;color:#ffd7d7}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:250;display:none}
+@media(max-width:520px){
+  .statRow{grid-template-columns:1.3fr 1fr 1fr;gap:7px}
+  .statCard{padding:9px 6px}
+  .menuBtns{grid-template-columns:repeat(4,1fr);gap:7px}
+  .menuBtn{font-size:13px}
+  .mascot{width:78px;height:78px}
+  .diffBtn .face{width:46px;height:46px}
+  .table{padding:7px;border-width:3px}
+  .controls{gap:7px}.ctlBtn{font-size:14px}
+}
+@media(max-width:430px){
+  .wrap{padding:10px 8px 36px}
+  .hero{gap:10px}.mascot{width:68px;height:68px}
+  h1{font-size:25px}.tagline{font-size:14px}
+  .statCard{padding:8px 4px}
+  .statCard .big{font-size:clamp(20px,6.4vw,30px);overflow-wrap:anywhere}
+  .statCard .lab{font-size:11px}.statCard .sub{font-size:12px}
+  .diffGrid{gap:7px}.diffBtn{padding:10px 4px}
+  .diffBtn .name{font-size:15px}.diffBtn .meta{font-size:12px}
+  .dailyCard{gap:10px;padding:12px}.dailyCard .face{width:48px;height:48px}
+  .dailyCard .name{font-size:16px}.dailyCard .meta{font-size:13px}
+  .menuBtns{gap:7px}.menuBtn{font-size:12.5px;padding:10px 2px}
+  .table{padding:5px;border-width:3px;border-radius:18px}
+  .gameTop{gap:7px}.modeTitle{font-size:17px}
+  .backBtn{padding:6px 12px}
+  .chips{gap:5px}.chip{padding:4px 9px;font-size:13px}
+  .controls{gap:6px}.ctlBtn{font-size:13.5px;padding:8px 2px}
+  .langBtn{padding:8px 16px;font-size:15px}
+  .togBtn{padding:6px 10px;font-size:13px}
+}
+@media(orientation:landscape) and (max-height:500px){
+  .wrap{padding-top:8px}
+  .table{max-width:min(100%,max(440px,calc((100dvh - 196px)*var(--board-ar,1.15))));margin-inline:auto}
+  .hero{padding-top:2px}.mascot{width:64px;height:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tile,.diffBtn{transition:none}
+  .tile.hinted .body{animation:none;box-shadow:inset 0 -4px 0 var(--tileSide),0 0 0 4px var(--pink)}
+  .tile.shake{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topToggles">
+    <button class="togBtn" id="soundBtn" aria-label="Sound on or off"></button>
+    <button class="langBtn" id="langBtn" aria-label="Switch to Chinese （中文）">🌐 中文</button>
+  </div>
+  <div class="saveWarn" id="saveWarn" role="alert"></div>
+
+  <!-- MENU -->
+  <section class="screen on" id="menuScreen">
+    <div class="hero">
+      <div class="mascot" id="mascotFace" aria-hidden="true"></div>
+      <div class="heroText">
+        <h1>Animal Match Garden<span class="zh">動物連連看</span></h1>
+        <p class="tagline" data-i18n="tagline"></p>
+      </div>
+    </div>
+    <div class="bubble" id="mascotMsg"></div>
+    <div class="statRow">
+      <div class="statCard total">
+        <div class="lab" data-i18n="totalScore"></div>
+        <div class="big" id="totalScore">0</div>
+        <div class="sub" data-i18n="totalSub"></div>
+      </div>
+      <div class="statCard">
+        <div class="lab" data-i18n="streak"></div>
+        <div class="big flameWrap"><span id="flameIco"></span><span id="streakNum">0</span></div>
+        <div class="sub" id="freezeSub"></div>
+      </div>
+      <div class="statCard">
+        <div class="lab" data-i18n="bestScore"></div>
+        <div class="big" id="bestScore">0</div>
+        <div class="sub" id="winsSub"></div>
+      </div>
+    </div>
+    <button class="continueBtn" id="continueBtn" style="display:none"></button>
+    <h2 class="sec" data-i18n="chooseDiff"></h2>
+    <div class="diffGrid" id="diffGrid"></div>
+    <button class="dailyCard" id="dailyBtn">
+      <span class="face" id="dailyFace" aria-hidden="true"></span>
+      <span>
+        <span class="name" data-i18n="daily"></span>
+        <span class="meta" id="dailyMeta" style="display:block"></span>
+        <span class="stars" id="dailyStars"></span>
+      </span>
+    </button>
+    <div class="menuBtns">
+      <button class="menuBtn" id="codexBtn"><span class="ico" aria-hidden="true">🐾</span><span data-i18n="codex"></span></button>
+      <button class="menuBtn" id="calBtn"><span class="ico" aria-hidden="true">🔥</span><span data-i18n="calendar"></span></button>
+      <button class="menuBtn" id="howBtn"><span class="ico" aria-hidden="true">🌿</span><span data-i18n="how"></span></button>
+      <button class="menuBtn" id="shareBtn"><span class="ico" aria-hidden="true">💌</span><span data-i18n="share"></span></button>
+    </div>
+    <h2 class="sec" data-i18n="tableTheme"></h2>
+    <div class="themeRow" id="themeRow"></div>
+  </section>
+
+  <!-- GAME -->
+  <section class="screen" id="gameScreen">
+    <div class="gameTop">
+      <button class="backBtn" id="backBtn"></button>
+      <div class="modeTitle" id="modeTitle"></div>
+    </div>
+    <div class="chips">
+      <span class="chip"><span data-i18n="score"></span> <b id="chipScore">0</b></span>
+      <span class="chip">⏱ <b id="chipTime">0:00</b></span>
+      <span class="chip"><span data-i18n="tilesLeft"></span> <b id="chipTiles">0</b></span>
+      <span class="chip"><span data-i18n="pairsAvail"></span> <b id="chipPairs">0</b></span>
+      <span class="chip" id="chipCombo" style="display:none"></span>
+    </div>
+    <div class="table"><div class="board" id="board"></div></div>
+    <div class="controls">
+      <button class="ctlBtn" id="hintBtn"></button>
+      <button class="ctlBtn" id="shuffleBtn"></button>
+      <button class="ctlBtn" id="undoBtn"></button>
+      <button class="ctlBtn" id="restartBtn"></button>
+    </div>
+    <div class="msg" id="gameMsg" role="status"></div>
+  </section>
+</div>
+
+<!-- HOW -->
+<div class="overlay" id="howOverlay"><div class="sheet" role="dialog" aria-modal="true">
+  <h2 data-i18n="howTitle"></h2>
+  <div id="howBody"></div>
+  <button class="closeBtn" data-close="howOverlay" data-i18n="gotIt"></button>
+</div></div>
+
+<!-- CODEX -->
+<div class="overlay" id="codexOverlay"><div class="sheet" role="dialog" aria-modal="true">
+  <h2 data-i18n="codexTitle"></h2>
+  <p id="codexProgress"></p>
+  <div class="codexGrid" id="codexGrid"></div>
+  <button class="closeBtn" data-close="codexOverlay" data-i18n="close"></button>
+</div></div>
+
+<!-- CALENDAR -->
+<div class="overlay" id="calOverlay"><div class="sheet" role="dialog" aria-modal="true">
+  <h2 data-i18n="calTitle"></h2>
+  <p id="calSummary"></p>
+  <div class="mileRow" id="mileRow"></div>
+  <div class="calHead">
+    <button class="calNav" id="calPrev" aria-label="Previous month">‹</button>
+    <div class="mt" id="calMonth"></div>
+    <button class="calNav" id="calNext" aria-label="Next month">›</button>
+  </div>
+  <div class="calGrid" id="calGrid"></div>
+  <p id="calLegend" style="font-size:13px;color:var(--muted)"></p>
+  <button class="closeBtn" data-close="calOverlay" data-i18n="close"></button>
+</div></div>
+
+<!-- WIN -->
+<div class="overlay" id="winOverlay"><div class="sheet" role="dialog" aria-modal="true">
+  <h2 id="winTitle" style="text-align:center"></h2>
+  <div class="winStars" id="winStars"></div>
+  <div class="recordBanner" id="winRecord"></div>
+  <div class="winGrid" id="winGrid"></div>
+  <p id="winNote" style="text-align:center"></p>
+  <button class="closeBtn" id="winAgainBtn"></button>
+  <button class="ghostBtn" id="winShareBtn"></button>
+  <button class="ghostBtn" id="winMenuBtn"></button>
+</div></div>
+
+<!-- NO MOVES -->
+<div class="overlay" id="stuckOverlay"><div class="sheet" role="dialog" aria-modal="true">
+  <h2 data-i18n="stuckTitle"></h2>
+  <p id="stuckBody"></p>
+  <button class="closeBtn" id="stuckShuffleBtn"></button>
+  <button class="ghostBtn" id="stuckUndoBtn"></button>
+  <button class="ghostBtn" id="stuckRestartBtn"></button>
+  <button class="ghostBtn" data-close="stuckOverlay" data-i18n="keepLooking"></button>
+</div></div>
+
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+/* ================= Animal Match Garden — core logic (pure, testable) ================= */
+var SAVE_KEY = "nightframe.animal-match.save.v1";
+
+function mulberry32(seed){
+  var a = seed >>> 0;
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function hashSeed(str){
+  var h = 2166136261;
+  for (var i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function shuffleArr(arr, rng){
+  for (var i = arr.length - 1; i > 0; i--){
+    var j = Math.floor(rng() * (i + 1)), t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+
+/* Animals: 20 common + 2 rare + 4 rainbow specials (any two rainbow match). */
+var ANIMALS = [
+  {id:"cat",     en:"Cat",     zh:"貓咪",   rarity:"common", tint:"#fff1de"},
+  {id:"dog",     en:"Dog",     zh:"狗狗",   rarity:"common", tint:"#f7ead9"},
+  {id:"rabbit",  en:"Rabbit",  zh:"兔子",   rarity:"common", tint:"#f3eafd"},
+  {id:"panda",   en:"Panda",   zh:"熊貓",   rarity:"common", tint:"#eef3ee"},
+  {id:"fox",     en:"Fox",     zh:"狐狸",   rarity:"common", tint:"#ffe9d9"},
+  {id:"penguin", en:"Penguin", zh:"企鵝",   rarity:"common", tint:"#e2eef7"},
+  {id:"frog",    en:"Frog",    zh:"青蛙",   rarity:"common", tint:"#e4f5dc"},
+  {id:"pig",     en:"Pig",     zh:"小豬",   rarity:"common", tint:"#ffe7ef"},
+  {id:"tiger",   en:"Tiger",   zh:"老虎",   rarity:"common", tint:"#ffedd6"},
+  {id:"lion",    en:"Lion",    zh:"獅子",   rarity:"common", tint:"#fdf0d3"},
+  {id:"monkey",  en:"Monkey",  zh:"猴子",   rarity:"common", tint:"#f6e8d8"},
+  {id:"owl",     en:"Owl",     zh:"貓頭鷹", rarity:"common", tint:"#efe6da"},
+  {id:"bear",    en:"Bear",    zh:"小熊",   rarity:"common", tint:"#f3e6d5"},
+  {id:"koala",   en:"Koala",   zh:"無尾熊", rarity:"common", tint:"#e8ecef"},
+  {id:"chick",   en:"Chick",   zh:"小雞",   rarity:"common", tint:"#fff6cf"},
+  {id:"mouse",   en:"Mouse",   zh:"老鼠",   rarity:"common", tint:"#eceff2"},
+  {id:"cow",     en:"Cow",     zh:"乳牛",   rarity:"common", tint:"#f2f2ee"},
+  {id:"sheep",   en:"Sheep",   zh:"綿羊",   rarity:"common", tint:"#f4f1e8"},
+  {id:"deer",    en:"Deer",    zh:"小鹿",   rarity:"common", tint:"#f8ecdc"},
+  {id:"raccoon", en:"Raccoon", zh:"浣熊",   rarity:"common", tint:"#e9edf0"},
+  {id:"unicorn", en:"Unicorn", zh:"獨角獸", rarity:"rare",   tint:"#ffeef7"},
+  {id:"dragon",  en:"Dragon",  zh:"小龍",   rarity:"rare",   tint:"#dcf5ec"},
+  {id:"r-cat",   en:"Rainbow Cat",    zh:"彩虹貓",   rarity:"rainbow", tint:"#fff0f6"},
+  {id:"r-rabbit",en:"Rainbow Rabbit", zh:"彩虹兔",   rarity:"rainbow", tint:"#f0f6ff"},
+  {id:"r-panda", en:"Rainbow Panda",  zh:"彩虹熊貓", rarity:"rainbow", tint:"#f2fff0"},
+  {id:"r-fox",   en:"Rainbow Fox",    zh:"彩虹狐",   rarity:"rainbow", tint:"#fff8e6"}
+];
+var ANIMAL_BY_ID = {};
+ANIMALS.forEach(function(a){ ANIMAL_BY_ID[a.id] = a; });
+var COMMON_IDS = ANIMALS.filter(function(a){return a.rarity==="common";}).map(function(a){return a.id;});
+var RAINBOW_IDS = ANIMALS.filter(function(a){return a.rarity==="rainbow";}).map(function(a){return a.id;});
+
+function matchKey(type){ return type.indexOf("r-") === 0 ? "rainbow" : type; }
+function tilesMatch(a, b){ return matchKey(a) === matchKey(b); }
+
+/* Layouts: original garden shapes. Coordinates in tile units; upper layers offset by half a tile. */
+function layerTiles(z, spec){
+  var out = [];
+  spec.forEach(function(row){
+    for (var i = 0; i < row[2]; i++) out.push({x: row[1] + i, y: row[0], z: z});
+  });
+  return out;
+}
+var LAYOUTS = {
+  easy: {cols:10, rows:5, par:240, shuffles:3, pos:
+    layerTiles(0, [[0,2,6],[1,1,8],[2,1,8],[3,1,8],[4,2,6]])
+    .concat(layerTiles(1, [[1.5,2.5,5],[2.5,2.5,5]]))
+    .concat(layerTiles(2, [[2,4,2]]))},
+  normal: {cols:12, rows:6, par:480, shuffles:3, pos:
+    layerTiles(0, [[0,2,8],[1,1,10],[2,0,12],[3,0,12],[4,1,10],[5,2,8]])
+    .concat(layerTiles(1, [[1.5,3,6],[2.5,2,8],[3.5,2,8],[4.5,3,6]]))
+    .concat(layerTiles(2, [[2,4,4],[3,4,4]]))},
+  hard: {cols:12, rows:8, par:900, shuffles:2, pos:
+    layerTiles(0, [[0,2,8],[1,1,10],[2,0,12],[3,0,12],[4,0,12],[5,0,12],[6,1,10],[7,2,8]])
+    .concat(layerTiles(1, [[1.5,3,6],[2.5,2,8],[3.5,2,8],[4.5,2,8],[5.5,3,6]]))
+    .concat(layerTiles(2, [[2.5,3,6],[3.5,3,6],[4.5,3,6]]))
+    .concat(layerTiles(3, [[3.5,4.5,3],[4.5,4.5,3]]))}
+};
+
+function rectsOverlap(a, b){
+  return Math.min(a.x+1, b.x+1) - Math.max(a.x, b.x) > 0.01 &&
+         Math.min(a.y+1, b.y+1) - Math.max(a.y, b.y) > 0.01;
+}
+/* A tile is free when nothing sits on top of it and its left or right side is open. */
+function isFree(tile, remaining){
+  var leftBlocked = false, rightBlocked = false;
+  for (var i = 0; i < remaining.length; i++){
+    var o = remaining[i];
+    if (o === tile || o.removed) continue;
+    if (o.z > tile.z && rectsOverlap(tile, o)) return false;
+    if (o.z === tile.z &&
+        Math.min(tile.y+1, o.y+1) - Math.max(tile.y, o.y) > 0.01){
+      if (Math.abs(o.x + 1 - tile.x) < 0.01) leftBlocked = true;
+      if (Math.abs(tile.x + 1 - o.x) < 0.01) rightBlocked = true;
+    }
+  }
+  return !leftBlocked || !rightBlocked;
+}
+function blockReason(tile, remaining){
+  var leftBlocked = false, rightBlocked = false;
+  for (var i = 0; i < remaining.length; i++){
+    var o = remaining[i];
+    if (o === tile || o.removed) continue;
+    if (o.z > tile.z && rectsOverlap(tile, o)) return "covered";
+    if (o.z === tile.z && Math.min(tile.y+1, o.y+1) - Math.max(tile.y, o.y) > 0.01){
+      if (Math.abs(o.x + 1 - tile.x) < 0.01) leftBlocked = true;
+      if (Math.abs(tile.x + 1 - o.x) < 0.01) rightBlocked = true;
+    }
+  }
+  return (leftBlocked && rightBlocked) ? "sides" : null;
+}
+function freeTiles(tiles){
+  var rem = tiles.filter(function(t){ return !t.removed; });
+  return rem.filter(function(t){ return isFree(t, rem); });
+}
+/* All currently removable matching pairs (as [tileA, tileB]); count = sum of C(n,2) per group. */
+function availablePairs(tiles){
+  var free = freeTiles(tiles), groups = {}, pairs = [];
+  free.forEach(function(t){
+    var k = matchKey(t.type);
+    (groups[k] = groups[k] || []).push(t);
+  });
+  Object.keys(groups).forEach(function(k){
+    var g = groups[k];
+    for (var i = 0; i < g.length; i++)
+      for (var j = i + 1; j < g.length; j++) pairs.push([g[i], g[j]]);
+  });
+  return pairs;
+}
+
+/* Reverse-removal pairing: repeatedly take two free positions. Assigning a matching
+   pair of animals to each removed couple guarantees at least one full solution.
+   Adjacency lists keep generation fast even for the 144-tile garden. */
+function reversePairPositions(positions, rng){
+  var n = positions.length, i, j;
+  var above = [], below = [], left = [], right = [];
+  for (i = 0; i < n; i++){ above.push([]); below.push([]); left.push([]); right.push([]); }
+  for (i = 0; i < n; i++){
+    for (j = 0; j < n; j++){
+      if (i === j) continue;
+      var a = positions[i], b = positions[j];
+      if (b.z > a.z && rectsOverlap(a, b)) above[i].push(j);
+      if (b.z < a.z && rectsOverlap(a, b)) below[i].push(j);
+      if (b.z === a.z && Math.min(a.y+1, b.y+1) - Math.max(a.y, b.y) > 0.01){
+        if (Math.abs(b.x + 1 - a.x) < 0.01) left[i].push(j);
+        if (Math.abs(a.x + 1 - b.x) < 0.01) right[i].push(j);
+      }
+    }
+  }
+  function anyAlive(list, alive){
+    for (var k = 0; k < list.length; k++) if (alive[list[k]]) return true;
+    return false;
+  }
+  for (var attempt = 0; attempt < 200; attempt++){
+    var alive = [], remaining = n, pairs = [], ok = true;
+    for (i = 0; i < n; i++) alive.push(true);
+    while (remaining > 0){
+      var free = [];
+      for (i = 0; i < n; i++){
+        if (!alive[i]) continue;
+        if (anyAlive(above[i], alive)) continue;
+        if (anyAlive(left[i], alive) && anyAlive(right[i], alive)) continue;
+        free.push(i);
+      }
+      if (free.length < 2){ ok = false; break; }
+      var pick = function(pool, exclude){
+        var best = -1, bs = -1;
+        for (var k = 0; k < pool.length; k++){
+          var idx = pool[k];
+          if (idx === exclude) continue;
+          var cover = 0;
+          for (var m = 0; m < below[idx].length; m++) if (alive[below[idx][m]]) cover++;
+          var score = rng() * 2 + positions[idx].z * 1.2 + cover * 0.7;
+          if (score > bs){ bs = score; best = idx; }
+        }
+        return best;
+      };
+      var p1 = pick(free, -1);
+      var p2 = pick(free, p1);
+      pairs.push([positions[p1], positions[p2]]);
+      alive[p1] = false; alive[p2] = false; remaining -= 2;
+    }
+    if (ok) return pairs;
+  }
+  return null;
+}
+
+function buildPairTypes(diff, pairCount, rng){
+  var list = [];
+  var rainbowPairs = diff === "hard" ? 2 : 1;
+  var rb = shuffleArr(RAINBOW_IDS.slice(), rng);
+  for (var i = 0; i < rainbowPairs; i++) list.push([rb[i*2], rb[i*2+1]]);
+  var rareChance = diff === "hard" ? 0.25 : 0.15;
+  if (rng() < rareChance) list.push(["unicorn", "unicorn"]);
+  if (rng() < rareChance) list.push(["dragon", "dragon"]);
+  while (list.length < pairCount){
+    var bag = shuffleArr(COMMON_IDS.slice(), rng);
+    for (var j = 0; j < bag.length && list.length < pairCount; j++)
+      list.push([bag[j], bag[j]]);
+  }
+  return shuffleArr(list, rng);
+}
+
+function generateBoard(diff, seed){
+  var layout = LAYOUTS[diff];
+  var rng = mulberry32(seed);
+  var positions = layout.pos.map(function(p, i){ return {id:i, x:p.x, y:p.y, z:p.z, type:null, removed:false}; });
+  var posPairs = reversePairPositions(positions, rng);
+  var pairTypes = buildPairTypes(diff, positions.length / 2, rng);
+  var solution = [];
+  posPairs.forEach(function(pair, i){
+    pair[0].type = pairTypes[i][0];
+    pair[1].type = pairTypes[i][1];
+    solution.push([pair[0].id, pair[1].id]);
+  });
+  return {diff:diff, seed:seed, cols:layout.cols, rows:layout.rows, tiles:positions, solution:solution};
+}
+
+/* Reassign the remaining animals so the board is guaranteed solvable again.
+   Remaining animals always partition into matching couples (pairs left together). */
+function shuffledTypes(tiles, rng){
+  var rem = tiles.filter(function(t){ return !t.removed; });
+  var groups = {};
+  rem.forEach(function(t){
+    var k = matchKey(t.type);
+    (groups[k] = groups[k] || []).push(t.type);
+  });
+  var couples = [];
+  Object.keys(groups).forEach(function(k){
+    var g = shuffleArr(groups[k].slice(), rng);
+    for (var i = 0; i + 1 < g.length; i += 2) couples.push([g[i], g[i+1]]);
+  });
+  if (couples.length * 2 !== rem.length) return null;
+  for (var attempt = 0; attempt < 60; attempt++){
+    var posPairs = reversePairPositions(rem, rng);
+    if (!posPairs) continue;
+    var assign = {}, changed = 0;
+    var shuffledCouples = shuffleArr(couples.slice(), rng);
+    posPairs.forEach(function(pair, i){
+      var flip = rng() < 0.5;
+      assign[pair[0].id] = shuffledCouples[i][flip ? 1 : 0];
+      assign[pair[1].id] = shuffledCouples[i][flip ? 0 : 1];
+      if (assign[pair[0].id] !== pair[0].type) changed++;
+      if (assign[pair[1].id] !== pair[1].type) changed++;
+    });
+    if (changed >= Math.min(4, rem.length)) return assign;
+  }
+  return null;
+}
+
+function starRating(diff, seconds, hints, shuffles){
+  var par = LAYOUTS[diff].par;
+  if (seconds <= par * 0.6 && hints === 0 && shuffles === 0) return 3;
+  if (seconds <= par && hints + shuffles <= 3) return 2;
+  return 1;
+}
+
+/* ---------- dates & streak ---------- */
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function dateStr(d){ return d.getFullYear() + "-" + pad2(d.getMonth()+1) + "-" + pad2(d.getDate()); }
+function parseDateStr(s){
+  if (typeof s !== "string") return null;
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if (!m) return null;
+  var y = +m[1], mo = +m[2], da = +m[3];
+  var d = new Date(Date.UTC(y, mo - 1, da));
+  if (d.getUTCFullYear() !== y || d.getUTCMonth() !== mo - 1 || d.getUTCDate() !== da) return null;
+  return d;
+}
+function addDaysStr(s, n){
+  var d = parseDateStr(s);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth()+1) + "-" + pad2(d.getUTCDate());
+}
+function diffDays(a, b){ /* b - a in whole days */
+  return Math.round((parseDateStr(b) - parseDateStr(a)) / 86400000);
+}
+var MILESTONES = [7, 30, 100, 365];
+
+/* The streak count is derived from valid-date records only: walk back
+   from `last` over consecutive check/freeze records and count the
+   check days (freeze days bridge but do not increment). An invalid
+   date (bad format or a nonexistent day such as 2026-02-30), a gap,
+   or no record on `last` itself derives 0 for that unsupported tail,
+   so a stored count can never be kept alive or inflated by records
+   that do not validly exist. */
+function derivedStreakCount(checkins, last){
+  if (!parseDateStr(last) || !Array.isArray(checkins)) return 0;
+  var byDate = {};
+  checkins.forEach(function(c){
+    if (c && parseDateStr(c.d) && (c.t === "check" || c.t === "freeze")){
+      if (!byDate[c.d] || c.t === "check") byDate[c.d] = c.t;
+    }
+  });
+  if (!byDate[last]) return 0;
+  var count = 0, d = last;
+  while (byDate[d]){
+    if (byDate[d] === "check") count += 1;
+    d = addDaysStr(d, -1);
+  }
+  return count;
+}
+/* Cap a streak object at what its valid records support. An invalid
+   `last` supports nothing: the count is dropped, not retained. */
+function capStreakToRecords(st){
+  if (!st.last) { st.count = 0; return 0; }
+  var derived = derivedStreakCount(st.checkins, st.last);
+  if (!parseDateStr(st.last) || derived === 0){
+    st.count = 0;
+    if (!parseDateStr(st.last)) st.last = null;
+    return 0;
+  }
+  if (st.count > derived) st.count = derived;
+  return st.count;
+}
+
+/* Auto-consume freeze cards for fully missed days before today. Never rolls back. */
+function settleStreak(st, today){
+  var events = {frozenUsed:0, broken:false};
+  if (!parseDateStr(today)) return events;
+  st.checkins = normalizeCheckins(Array.isArray(st.checkins) ? st.checkins : []);
+  var hadCount = st.count > 0;
+  capStreakToRecords(st);
+  if (hadCount && st.count === 0 && (!st.last || today > st.last))
+    events.broken = true;
+  if (!st.last || today <= st.last) return events;
+  var missed = diffDays(st.last, today) - 1; /* complete days with no check-in */
+  if (missed <= 0) return events;
+  if (missed <= st.freezes){
+    for (var i = 1; i <= missed; i++)
+      st.checkins.push({d:addDaysStr(st.last, i), t:"freeze"});
+    st.freezes -= missed;
+    st.last = addDaysStr(today, -1);
+    events.frozenUsed = missed;
+  } else if (st.count > 0){
+    st.count = 0;
+    events.broken = true;
+  }
+  return events;
+}
+function checkIn(st, today){
+  var events = {changed:false, freezeGranted:false, milestone:0};
+  if (!parseDateStr(today)) return events; /* an invalid date never checks in */
+  st.checkins = normalizeCheckins(Array.isArray(st.checkins) ? st.checkins : []);
+  capStreakToRecords(st);
+  if (st.last === today && st.count > 0) return events;
+  if (st.last && today < st.last) return events; /* old date never rolls the streak back */
+  if (st.last === today) st.last = null; /* unsupported last: today is a fresh check-in */
+  settleStreak(st, today);
+  if (st.last === today && st.count > 0) return events;
+  if (st.last && diffDays(st.last, today) === 1 && st.count > 0) st.count += 1;
+  else st.count = 1;
+  st.last = today;
+  st.checkins.push({d:today, t:"check"});
+  st.checkins = normalizeCheckins(st.checkins);
+  events.changed = true;
+  if (st.count % 7 === 0 && st.freezes < 2){ st.freezes += 1; events.freezeGranted = true; }
+  if (MILESTONES.indexOf(st.count) >= 0 && st.milestones.indexOf(st.count) < 0){
+    st.milestones.push(st.count);
+    events.milestone = st.count;
+  }
+  return events;
+}
+function streakEffective(st, today){
+  if (!parseDateStr(st.last) || !parseDateStr(today)) return 0;
+  var count = Math.min(st.count || 0, derivedStreakCount(st.checkins, st.last));
+  if (count <= 0) return 0;
+  if (today <= st.last) return count;
+  var missed = diffDays(st.last, today) - 1;
+  if (missed <= 0) return count;
+  return missed <= st.freezes ? count : 0;
+}
+
+/* ---------- save validation ---------- */
+var THEMES = ["garden", "sakura", "pond", "night"];
+function cleanInt(v, max){
+  if (typeof v !== "number" || !isFinite(v) || v < 0) return 0;
+  return Math.min(Math.floor(v), max || 1000000000);
+}
+function defaultSave(){
+  return {v:1, totalScore:0, bestScore:0, best:{easy:0, normal:0, hard:0, daily:0},
+    wins:0, games:0, totalMatches:0, maxCombo:0, hardWins:0, dailyWins:0,
+    lang:"en", sound:true, theme:"garden",
+    streak:{count:0, last:null, freezes:0, checkins:[], milestones:[]},
+    daily:[], animals:{}, history:[]};
+}
+/* Only version 1 is understood. Missing/unknown/string versions are rejected
+   wholesale (default in memory); the caller must not overwrite the stored
+   bytes, which may belong to a newer build. */
+function saveVersionOk(raw){
+  return !!raw && typeof raw === "object" && !Array.isArray(raw) && raw.v === 1;
+}
+/* Retention: keep the LATEST 400 dates. Always dedupe + sort by date first,
+   so an out-of-order or duplicated record can never push the newest day out. */
+function normalizeCheckins(list){
+  var byDate = {};
+  (list || []).forEach(function(c){
+    if (c && parseDateStr(c.d) && (c.t === "check" || c.t === "freeze")){
+      if (!byDate[c.d] || c.t === "check") byDate[c.d] = {d:c.d, t:c.t};
+    }
+  });
+  return Object.keys(byDate).sort().map(function(d){ return byDate[d]; }).slice(-400);
+}
+function normalizeDaily(list){
+  var byDate = {};
+  (list || []).forEach(function(r){
+    if (!r || !parseDateStr(r.d)) return;
+    var rec = {d:r.d, stars:Math.min(cleanInt(r.stars,3),3),
+      score:cleanInt(r.score), time:cleanInt(r.time, 86400)};
+    var old = byDate[r.d];
+    if (!old) byDate[r.d] = rec;
+    else { /* same day replayed/upgraded: keep the best of both */
+      if (rec.stars > old.stars) old.stars = rec.stars;
+      if (rec.score > old.score){ old.score = rec.score; old.time = rec.time; }
+    }
+  });
+  return Object.keys(byDate).sort().map(function(d){ return byDate[d]; }).slice(-400);
+}
+function normalizeHistory(list){
+  var out = [];
+  (list || []).forEach(function(r){
+    if (r && parseDateStr(r.d) && ["easy","normal","hard","daily"].indexOf(r.diff) >= 0)
+      out.push({d:r.d, diff:r.diff, score:cleanInt(r.score),
+        time:cleanInt(r.time, 86400), stars:Math.min(cleanInt(r.stars,3),3)});
+  });
+  out.sort(function(a,b){ return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+  return out.slice(-400);
+}
+function validateSave(raw){
+  var s = defaultSave();
+  if (!saveVersionOk(raw)) return s;
+  s.totalScore = cleanInt(raw.totalScore);
+  s.bestScore = cleanInt(raw.bestScore);
+  s.wins = cleanInt(raw.wins, 1000000);
+  s.games = cleanInt(raw.games, 1000000);
+  s.totalMatches = cleanInt(raw.totalMatches, 10000000);
+  s.maxCombo = cleanInt(raw.maxCombo, 10000);
+  s.hardWins = cleanInt(raw.hardWins, 1000000);
+  s.dailyWins = cleanInt(raw.dailyWins, 1000000);
+  if (raw.best && typeof raw.best === "object")
+    ["easy","normal","hard","daily"].forEach(function(k){ s.best[k] = cleanInt(raw.best[k]); });
+  if (raw.lang === "zh" || raw.lang === "en") s.lang = raw.lang;
+  if (typeof raw.sound === "boolean") s.sound = raw.sound;
+  if (THEMES.indexOf(raw.theme) >= 0) s.theme = raw.theme;
+  if (raw.streak && typeof raw.streak === "object"){
+    var st = raw.streak;
+    s.streak.count = cleanInt(st.count, 100000);
+    s.streak.freezes = Math.min(cleanInt(st.freezes, 2), 2);
+    if (parseDateStr(st.last)) s.streak.last = st.last;
+    if (Array.isArray(st.checkins))
+      s.streak.checkins = normalizeCheckins(st.checkins);
+    /* Invalid-date records were dropped above; the count is then capped
+       at what the remaining valid records derive. An invalid or
+       unsupported `last` keeps no streak at all. A genuinely broken
+       streak (count 0 with a supported last) keeps its last date. */
+    capStreakToRecords(s.streak);
+    if (s.streak.last &&
+        derivedStreakCount(s.streak.checkins, s.streak.last) === 0)
+      s.streak.last = null;
+    if (Array.isArray(st.milestones))
+      s.streak.milestones = MILESTONES.filter(function(m){ return st.milestones.indexOf(m) >= 0; });
+  }
+  if (Array.isArray(raw.daily)) s.daily = normalizeDaily(raw.daily);
+  if (raw.animals && typeof raw.animals === "object" && !Array.isArray(raw.animals))
+    ANIMALS.forEach(function(a){ s.animals[a.id] = cleanInt(raw.animals[a.id], 1000000); });
+  if (Array.isArray(raw.history)) s.history = normalizeHistory(raw.history);
+  return s;
+}
+function trimSave(s){
+  s.streak.checkins = normalizeCheckins(s.streak.checkins);
+  s.daily = normalizeDaily(s.daily);
+  s.history = normalizeHistory(s.history);
+  return s;
+}
+function cloneSave(s){ return validateSave(JSON.parse(JSON.stringify(s))); }
+/* Cross-tab merge: `base` is the last state both tabs agreed on, `mine` this
+   tab's in-memory save, `theirs` what another tab just stored. Additive
+   counters apply this tab's delta on top of theirs so concurrent matches in
+   two tabs are both kept; records union by date; the streak with the later
+   last-check-in wins so an older tab can never roll it back. */
+function mergeSaves(base, mine, theirs){
+  base = validateSave(base); mine = validateSave(mine); theirs = validateSave(theirs);
+  var out = cloneSave(theirs);
+  ["totalScore","wins","games","totalMatches","hardWins","dailyWins"].forEach(function(k){
+    out[k] = Math.max(theirs[k], theirs[k] + (mine[k] - base[k]));
+  });
+  out.bestScore = Math.max(mine.bestScore, theirs.bestScore);
+  out.maxCombo = Math.max(mine.maxCombo, theirs.maxCombo);
+  ["easy","normal","hard","daily"].forEach(function(k){
+    out.best[k] = Math.max(mine.best[k], theirs.best[k]);
+  });
+  ANIMALS.forEach(function(a){
+    var t = theirs.animals[a.id] || 0;
+    out.animals[a.id] = Math.max(t, t + ((mine.animals[a.id] || 0) - (base.animals[a.id] || 0)));
+  });
+  ["lang","sound","theme"].forEach(function(k){
+    if (mine[k] !== base[k]) out[k] = mine[k];
+  });
+  var mLast = mine.streak.last || "", tLast = theirs.streak.last || "";
+  /* Later last-check-in wins. On a tie, the side that actually changed
+     since base wins (a streak broken in one tab must not be resurrected
+     by a stale tab holding the old count); if both or neither changed,
+     the smaller count wins so a merge never inflates the streak. */
+  var winner = mLast > tLast ? mine.streak : tLast > mLast ? theirs.streak :
+    (mine.streak.count !== base.streak.count &&
+     theirs.streak.count === base.streak.count) ? mine.streak :
+    (theirs.streak.count !== base.streak.count &&
+     mine.streak.count === base.streak.count) ? theirs.streak :
+    (mine.streak.count <= theirs.streak.count ? mine.streak : theirs.streak);
+  out.streak.count = winner.count;
+  out.streak.last = winner.last;
+  if (mine.streak.freezes !== base.streak.freezes &&
+      theirs.streak.freezes === base.streak.freezes)
+    out.streak.freezes = mine.streak.freezes;
+  else if (theirs.streak.freezes !== base.streak.freezes &&
+           mine.streak.freezes === base.streak.freezes)
+    out.streak.freezes = theirs.streak.freezes;
+  else out.streak.freezes = Math.min(mine.streak.freezes, theirs.streak.freezes);
+  out.streak.checkins = normalizeCheckins(
+    theirs.streak.checkins.concat(mine.streak.checkins));
+  if (out.streak.count > 0) capStreakToRecords(out.streak);
+  out.streak.milestones = MILESTONES.filter(function(m){
+    return mine.streak.milestones.indexOf(m) >= 0 ||
+           theirs.streak.milestones.indexOf(m) >= 0;
+  });
+  out.daily = normalizeDaily(theirs.daily.concat(mine.daily));
+  /* history: theirs plus only the entries this tab added since base */
+  var baseCount = {};
+  base.history.forEach(function(r){
+    var k = JSON.stringify(r); baseCount[k] = (baseCount[k] || 0) + 1;
+  });
+  var extra = [];
+  mine.history.forEach(function(r){
+    var k = JSON.stringify(r);
+    if (baseCount[k] > 0){ baseCount[k] -= 1; return; }
+    extra.push(r);
+  });
+  out.history = normalizeHistory(theirs.history.concat(extra));
+  return trimSave(out);
+}
+/* A daily board belongs to the date it was dealt; the check-in and history
+   belong to the date it was actually cleared. Clearing yesterday's board
+   after midnight upgrades yesterday's daily record but checks in today. */
+function completionDates(boardDate, today){
+  return {dailyDate: parseDateStr(boardDate) ? boardDate : today,
+          checkinDate: today, historyDate: today};
+}
+
+var AnimalMatchLogic = {
+  mulberry32:mulberry32, hashSeed:hashSeed, ANIMALS:ANIMALS, ANIMAL_BY_ID:ANIMAL_BY_ID,
+  LAYOUTS:LAYOUTS, tilesMatch:tilesMatch, matchKey:matchKey, isFree:isFree,
+  blockReason:blockReason, freeTiles:freeTiles, availablePairs:availablePairs,
+  generateBoard:generateBoard, shuffledTypes:shuffledTypes, starRating:starRating,
+  dateStr:dateStr, parseDateStr:parseDateStr, addDaysStr:addDaysStr, diffDays:diffDays,
+  settleStreak:settleStreak, checkIn:checkIn, streakEffective:streakEffective,
+  derivedStreakCount:derivedStreakCount,
+  defaultSave:defaultSave, validateSave:validateSave, trimSave:trimSave, SAVE_KEY:SAVE_KEY,
+  saveVersionOk:saveVersionOk, mergeSaves:mergeSaves, cloneSave:cloneSave,
+  completionDates:completionDates, normalizeDaily:normalizeDaily,
+  normalizeCheckins:normalizeCheckins, normalizeHistory:normalizeHistory
+};
+if (typeof globalThis !== "undefined") globalThis.AnimalMatchLogic = AnimalMatchLogic;
+</script>
+<script>
+"use strict";
+/* ================= Program-drawn animal faces (original artwork) ================= */
+function eyes(x1, x2, y, r){
+  r = r || 4.2;
+  return '<circle cx="'+x1+'" cy="'+y+'" r="'+r+'" fill="#33302b"/>' +
+         '<circle cx="'+x2+'" cy="'+y+'" r="'+r+'" fill="#33302b"/>' +
+         '<circle cx="'+(x1+1.4)+'" cy="'+(y-1.4)+'" r="'+(r*0.36)+'" fill="#fff"/>' +
+         '<circle cx="'+(x2+1.4)+'" cy="'+(y-1.4)+'" r="'+(r*0.36)+'" fill="#fff"/>';
+}
+function blush(y, c){
+  c = c || "#f6a8b8";
+  return '<ellipse cx="24" cy="'+y+'" rx="6.5" ry="4" fill="'+c+'" opacity=".65"/>' +
+         '<ellipse cx="76" cy="'+y+'" rx="6.5" ry="4" fill="'+c+'" opacity=".65"/>';
+}
+function smile(y){
+  return '<path d="M44 '+y+' Q50 '+(y+5)+' 56 '+y+'" fill="none" stroke="#5b4a38" stroke-width="2.4" stroke-linecap="round"/>';
+}
+function muzzle(cx, cy, rx, ry, fill){
+  return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'"/>';
+}
+function noseTri(cx, cy, fill){
+  return '<path d="M'+(cx-4.5)+' '+cy+' L'+(cx+4.5)+' '+cy+' L'+cx+' '+(cy+5.5)+' Z" fill="'+fill+'"/>';
+}
+function whiskers(c){
+  c = c || "#b9a88f";
+  return '<g stroke="'+c+'" stroke-width="1.8" stroke-linecap="round">' +
+    '<path d="M8 58 L26 60"/><path d="M9 66 L26 64"/>' +
+    '<path d="M92 58 L74 60"/><path d="M91 66 L74 64"/></g>';
+}
+function triEars(fill, inner){
+  return '<path d="M22 34 L26 8 L44 24 Z" fill="'+fill+'"/>' +
+         '<path d="M78 34 L74 8 L56 24 Z" fill="'+fill+'"/>' +
+         '<path d="M27 28 L29 16 L38 23 Z" fill="'+inner+'"/>' +
+         '<path d="M73 28 L71 16 L62 23 Z" fill="'+inner+'"/>';
+}
+function roundEars(fill, inner, r){
+  r = r || 12;
+  return '<circle cx="24" cy="24" r="'+r+'" fill="'+fill+'"/>' +
+         '<circle cx="76" cy="24" r="'+r+'" fill="'+fill+'"/>' +
+         '<circle cx="24" cy="24" r="'+(r*0.55)+'" fill="'+inner+'"/>' +
+         '<circle cx="76" cy="24" r="'+(r*0.55)+'" fill="'+inner+'"/>';
+}
+function faceEllipse(fill, rx, ry, cy){
+  return '<ellipse cx="50" cy="'+(cy||56)+'" rx="'+(rx||36)+'" ry="'+(ry||33)+'" fill="'+fill+'"/>';
+}
+
+var FACE_BUILDERS = {
+  cat: function(){
+    return triEars("#f2a03d","#f7c8c8") + faceEllipse("#f6ad4a") +
+      '<g stroke="#d97f22" stroke-width="3.4" stroke-linecap="round">' +
+      '<path d="M40 28 L40 36"/><path d="M50 26 L50 35"/><path d="M60 28 L60 36"/></g>' +
+      muzzle(50,70,17,12,"#fff3e0") + eyes(37,63,54) + noseTri(50,64,"#e56b8c") +
+      smile(72) + whiskers() + blush(66);
+  },
+  dog: function(){
+    return '<ellipse cx="15" cy="52" rx="11" ry="24" fill="#8a5a33" transform="rotate(10 15 52)"/>' +
+      '<ellipse cx="85" cy="52" rx="11" ry="24" fill="#8a5a33" transform="rotate(-10 85 52)"/>' +
+      faceEllipse("#dda15e") +
+      '<ellipse cx="64" cy="50" rx="14" ry="13" fill="#b97e42"/>' +
+      muzzle(50,71,18,13,"#fdf0da") + eyes(37,63,54) +
+      '<ellipse cx="50" cy="64" rx="6.5" ry="5" fill="#40342a"/>' +
+      '<path d="M50 69 L50 74 M50 74 Q44 79 39 75 M50 74 Q56 79 61 75" fill="none" stroke="#5b4a38" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M45 78 Q50 88 55 78 Q50 75 45 78Z" fill="#ef8fae"/>' + blush(66);
+  },
+  rabbit: function(){
+    return '<ellipse cx="35" cy="20" rx="9" ry="20" fill="#e8e2f2" transform="rotate(-9 35 20)"/>' +
+      '<ellipse cx="65" cy="20" rx="9" ry="20" fill="#e8e2f2" transform="rotate(9 65 20)"/>' +
+      '<ellipse cx="35" cy="21" rx="4.5" ry="14" fill="#f4b8cc" transform="rotate(-9 35 21)"/>' +
+      '<ellipse cx="65" cy="21" rx="4.5" ry="14" fill="#f4b8cc" transform="rotate(9 65 21)"/>' +
+      faceEllipse("#f7f3fc") + eyes(38,62,56) + noseTri(50,64,"#ef8fae") +
+      '<rect x="44" y="72" width="12" height="9" rx="2.5" fill="#fff" stroke="#d8cfe4" stroke-width="1.6"/>' +
+      '<path d="M50 72 L50 81" stroke="#d8cfe4" stroke-width="1.6"/>' + whiskers("#cbbfd9") + blush(67);
+  },
+  panda: function(){
+    return '<circle cx="23" cy="23" r="13" fill="#33302b"/><circle cx="77" cy="23" r="13" fill="#33302b"/>' +
+      faceEllipse("#fdfdf8") +
+      '<ellipse cx="36" cy="52" rx="9" ry="12" fill="#33302b" transform="rotate(-18 36 52)"/>' +
+      '<ellipse cx="64" cy="52" rx="9" ry="12" fill="#33302b" transform="rotate(18 64 52)"/>' +
+      '<circle cx="37" cy="51" r="3.6" fill="#fff"/><circle cx="63" cy="51" r="3.6" fill="#fff"/>' +
+      '<circle cx="37" cy="51" r="1.9" fill="#33302b"/><circle cx="63" cy="51" r="1.9" fill="#33302b"/>' +
+      '<ellipse cx="50" cy="65" rx="5.5" ry="4.2" fill="#33302b"/>' + smile(72) + blush(68,"#f2b8c6");
+  },
+  fox: function(){
+    return '<path d="M20 36 L24 6 L46 24 Z" fill="#e8762c"/><path d="M80 36 L76 6 L54 24 Z" fill="#e8762c"/>' +
+      '<path d="M24 6 L28 18 L20 26 Z" fill="#40342a"/><path d="M76 6 L72 18 L80 26 Z" fill="#40342a"/>' +
+      faceEllipse("#f08a3c") +
+      '<path d="M16 58 Q28 90 50 90 Q72 90 84 58 Q70 72 50 72 Q30 72 16 58Z" fill="#fff6ea"/>' +
+      eyes(37,63,52) + '<ellipse cx="50" cy="70" rx="5.5" ry="4.4" fill="#40342a"/>' + smile(78) + blush(64);
+  },
+  penguin: function(){
+    return faceEllipse("#3c4a5a",37,36,55) +
+      '<path d="M50 26 Q76 30 76 56 Q76 84 50 88 Q24 84 24 56 Q24 30 50 26Z" fill="#f4f9fc"/>' +
+      eyes(38,62,52) +
+      '<path d="M42 62 L58 62 L50 71 Z" fill="#f2a03d"/>' + blush(64,"#f4b8cc");
+  },
+  frog: function(){
+    return '<circle cx="32" cy="28" r="12" fill="#69b84f"/><circle cx="68" cy="28" r="12" fill="#69b84f"/>' +
+      '<circle cx="32" cy="28" r="8" fill="#fff"/><circle cx="68" cy="28" r="8" fill="#fff"/>' +
+      faceEllipse("#7cc75e",38,31,60) +
+      '<circle cx="32" cy="29" r="4" fill="#33302b"/><circle cx="68" cy="29" r="4" fill="#33302b"/>' +
+      '<circle cx="33.4" cy="27.6" r="1.5" fill="#fff"/><circle cx="69.4" cy="27.6" r="1.5" fill="#fff"/>' +
+      '<ellipse cx="50" cy="74" rx="20" ry="11" fill="#e8f7d8"/>' +
+      '<path d="M34 66 Q50 78 66 66" fill="none" stroke="#3f7031" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<circle cx="44" cy="60" r="1.8" fill="#4c8a3a"/><circle cx="56" cy="60" r="1.8" fill="#4c8a3a"/>' + blush(70);
+  },
+  pig: function(){
+    return '<path d="M24 34 L28 14 L44 26 Z" fill="#f4a9bf"/><path d="M76 34 L72 14 L56 26 Z" fill="#f4a9bf"/>' +
+      faceEllipse("#f8c3d2") + eyes(37,63,52) +
+      '<ellipse cx="50" cy="68" rx="14" ry="10.5" fill="#f29db6"/>' +
+      '<ellipse cx="45" cy="68" rx="2.6" ry="4" fill="#c95f84"/><ellipse cx="55" cy="68" rx="2.6" ry="4" fill="#c95f84"/>' +
+      blush(64,"#ef8fae");
+  },
+  tiger: function(){
+    return roundEars("#f08a2c","#f7c8c8",11) + faceEllipse("#f6a03c") +
+      '<g stroke="#40342a" stroke-width="3.6" stroke-linecap="round">' +
+      '<path d="M50 24 L50 34"/><path d="M38 27 L41 36"/><path d="M62 27 L59 36"/>' +
+      '<path d="M16 52 L26 55"/><path d="M17 64 L27 63"/><path d="M84 52 L74 55"/><path d="M83 64 L73 63"/></g>' +
+      muzzle(50,71,17,12,"#fff6ea") + eyes(37,63,54) + noseTri(50,64,"#c95f6e") + smile(73) + blush(67);
+  },
+  lion: function(){
+    var mane = "";
+    for (var i = 0; i < 12; i++){
+      var a = i * Math.PI / 6;
+      mane += '<circle cx="'+(50+Math.cos(a)*34).toFixed(1)+'" cy="'+(55+Math.sin(a)*34).toFixed(1)+'" r="13" fill="#c97b2e"/>';
+    }
+    return mane + faceEllipse("#f2c078",31,29,56) +
+      muzzle(50,70,15,11,"#fdf0da") + eyes(39,61,53) + noseTri(50,63,"#a8573c") + smile(72) + blush(65);
+  },
+  monkey: function(){
+    return '<circle cx="15" cy="54" r="11" fill="#9a6a42"/><circle cx="85" cy="54" r="11" fill="#9a6a42"/>' +
+      '<circle cx="15" cy="54" r="5.5" fill="#e8c39a"/><circle cx="85" cy="54" r="5.5" fill="#e8c39a"/>' +
+      faceEllipse("#9a6a42") +
+      '<ellipse cx="50" cy="58" rx="27" ry="26" fill="#f0d3ac"/>' +
+      eyes(39,61,52) +
+      '<ellipse cx="50" cy="71" rx="15" ry="10" fill="#e8c39a"/>' +
+      '<circle cx="45" cy="67" r="2" fill="#8a5a33"/><circle cx="55" cy="67" r="2" fill="#8a5a33"/>' +
+      '<path d="M41 74 Q50 80 59 74" fill="none" stroke="#8a5a33" stroke-width="2.4" stroke-linecap="round"/>' + blush(63);
+  },
+  owl: function(){
+    return '<path d="M24 34 L20 12 L40 24 Z" fill="#8a6544"/><path d="M76 34 L80 12 L60 24 Z" fill="#8a6544"/>' +
+      faceEllipse("#a67c52",36,35,56) +
+      '<path d="M50 30 Q74 34 74 56 Q74 82 50 86 Q26 82 26 56 Q26 34 50 30Z" fill="#f3e4c8"/>' +
+      '<circle cx="37" cy="52" r="11" fill="#fff"/><circle cx="63" cy="52" r="11" fill="#fff"/>' +
+      '<circle cx="37" cy="52" r="5.4" fill="#33302b"/><circle cx="63" cy="52" r="5.4" fill="#33302b"/>' +
+      '<circle cx="38.8" cy="50.2" r="1.9" fill="#fff"/><circle cx="64.8" cy="50.2" r="1.9" fill="#fff"/>' +
+      '<path d="M44 64 L56 64 L50 72 Z" fill="#f2a03d"/>' + blush(68);
+  },
+  bear: function(){
+    return roundEars("#8a5a33","#d9ae7e",12) + faceEllipse("#a06a3c") +
+      muzzle(50,70,17,12,"#ecd3ac") + eyes(37,63,53) +
+      '<ellipse cx="50" cy="63" rx="6.5" ry="5" fill="#40342a"/>' + smile(72) + blush(65);
+  },
+  koala: function(){
+    var fluff = "";
+    [[14,38],[12,52],[16,66],[86,38],[88,52],[84,66]].forEach(function(p){
+      fluff += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="10" fill="#c7ced4"/>';
+    });
+    return fluff + faceEllipse("#aeb8c0") + eyes(34,66,53) +
+      '<ellipse cx="50" cy="63" rx="9" ry="13" fill="#4c565e"/>' +
+      '<path d="M43 79 Q50 84 57 79" fill="none" stroke="#5b666e" stroke-width="2.4" stroke-linecap="round"/>' + blush(68);
+  },
+  chick: function(){
+    return '<path d="M50 24 Q44 10 36 8 Q44 18 46 24Z" fill="#f2c53d"/>' +
+      '<path d="M52 23 Q54 8 62 5 Q60 17 56 24Z" fill="#f2c53d"/>' +
+      faceEllipse("#ffd94d") + eyes(37,63,53) +
+      '<path d="M42 63 L58 63 L50 72 Z" fill="#f28c28"/>' + blush(66,"#f6a85e");
+  },
+  mouse: function(){
+    return '<circle cx="22" cy="26" r="15" fill="#9aa3ab"/><circle cx="78" cy="26" r="15" fill="#9aa3ab"/>' +
+      '<circle cx="22" cy="26" r="8.5" fill="#f4b8cc"/><circle cx="78" cy="26" r="8.5" fill="#f4b8cc"/>' +
+      faceEllipse("#c3cbd1") +
+      '<path d="M30 68 Q50 94 70 68 Q50 78 30 68Z" fill="#eef1f3"/>' +
+      eyes(37,63,53) + '<circle cx="50" cy="69" r="4.6" fill="#ef8fae"/>' +
+      '<rect x="45" y="76" width="10" height="7.5" rx="2" fill="#fff" stroke="#c3cbd1" stroke-width="1.4"/>' +
+      whiskers("#9aa3ab") + blush(64);
+  },
+  cow: function(){
+    return '<path d="M24 30 Q12 22 14 10 Q26 14 30 24Z" fill="#e8dcc0"/>' +
+      '<path d="M76 30 Q88 22 86 10 Q74 14 70 24Z" fill="#e8dcc0"/>' +
+      '<ellipse cx="14" cy="48" rx="10" ry="7" fill="#f4c3d2" transform="rotate(-24 14 48)"/>' +
+      '<ellipse cx="86" cy="48" rx="10" ry="7" fill="#f4c3d2" transform="rotate(24 86 48)"/>' +
+      faceEllipse("#fdfdf8") +
+      '<ellipse cx="30" cy="44" rx="11" ry="9" fill="#4c4c4c"/><ellipse cx="72" cy="36" rx="8" ry="6.5" fill="#4c4c4c"/>' +
+      '<path d="M42 26 Q50 18 58 26 Q50 30 42 26Z" fill="#4c4c4c"/>' +
+      eyes(38,62,54) +
+      '<ellipse cx="50" cy="72" rx="19" ry="12" fill="#f8c3d2"/>' +
+      '<ellipse cx="43" cy="72" rx="3" ry="4.4" fill="#c95f84"/><ellipse cx="57" cy="72" rx="3" ry="4.4" fill="#c95f84"/>';
+  },
+  sheep: function(){
+    var wool = "";
+    [[28,32],[42,24],[58,24],[72,32],[20,46],[80,46],[34,20],[66,20],[50,18]].forEach(function(p){
+      wool += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="12" fill="#f4f1e8"/>';
+    });
+    return '<ellipse cx="16" cy="58" rx="9" ry="6" fill="#8a7a68" transform="rotate(-30 16 58)"/>' +
+      '<ellipse cx="84" cy="58" rx="9" ry="6" fill="#8a7a68" transform="rotate(30 84 58)"/>' +
+      '<ellipse cx="50" cy="62" rx="27" ry="27" fill="#a08a72"/>' + wool +
+      eyes(40,60,60) + noseTri(50,68,"#6e5c4a") + smile(76) + blush(70);
+  },
+  deer: function(){
+    return '<g stroke="#9a6a42" stroke-width="4.4" fill="none" stroke-linecap="round">' +
+      '<path d="M32 28 Q24 14 16 12"/><path d="M27 20 L18 20"/><path d="M30 24 L24 12"/>' +
+      '<path d="M68 28 Q76 14 84 12"/><path d="M73 20 L82 20"/><path d="M70 24 L76 12"/></g>' +
+      '<ellipse cx="16" cy="46" rx="11" ry="6.5" fill="#c98d54" transform="rotate(-28 16 46)"/>' +
+      '<ellipse cx="84" cy="46" rx="11" ry="6.5" fill="#c98d54" transform="rotate(28 84 46)"/>' +
+      faceEllipse("#d9a05e") +
+      '<circle cx="38" cy="36" r="3" fill="#fff3e0"/><circle cx="50" cy="32" r="3.4" fill="#fff3e0"/><circle cx="62" cy="36" r="3" fill="#fff3e0"/>' +
+      muzzle(50,71,16,12,"#fdf0da") + eyes(37,63,54) +
+      '<ellipse cx="50" cy="64" rx="6" ry="4.6" fill="#8a4a3c"/>' + smile(73) + blush(66);
+  },
+  raccoon: function(){
+    return triEars("#7d8891","#c3cbd1") + faceEllipse("#a7b1b9") +
+      '<path d="M16 52 Q50 38 84 52 Q84 66 68 64 Q56 62 50 56 Q44 62 32 64 Q16 66 16 52Z" fill="#3f474e"/>' +
+      '<circle cx="37" cy="53" r="4" fill="#fff"/><circle cx="63" cy="53" r="4" fill="#fff"/>' +
+      '<circle cx="37" cy="53" r="2.1" fill="#33302b"/><circle cx="63" cy="53" r="2.1" fill="#33302b"/>' +
+      muzzle(50,73,15,11,"#eef1f3") + '<ellipse cx="50" cy="67" rx="5.4" ry="4.2" fill="#33302b"/>' + smile(76) + blush(70);
+  },
+  unicorn: function(){
+    return '<circle cx="20" cy="52" r="12" fill="#f4a9c9"/><circle cx="16" cy="68" r="10" fill="#a9d3f4"/>' +
+      '<circle cx="80" cy="52" r="12" fill="#b8e6b0"/><circle cx="84" cy="68" r="10" fill="#f9d976"/>' +
+      '<path d="M26 32 L30 12 L42 26 Z" fill="#fdf2f7"/><path d="M74 32 L70 12 L58 26 Z" fill="#fdf2f7"/>' +
+      faceEllipse("#fff7fb") +
+      '<path d="M50 2 L58 28 L42 28 Z" fill="#f2b134"/>' +
+      '<path d="M45.5 17 L54.5 17 M43.5 23 L56.5 23" stroke="#d98a12" stroke-width="2.4"/>' +
+      '<path d="M34 30 Q50 20 66 30 Q58 36 50 33 Q42 36 34 30Z" fill="#f4a9c9"/>' +
+      eyes(37,63,54) +
+      '<g stroke="#33302b" stroke-width="2.2" stroke-linecap="round">' +
+      '<path d="M31 49 L27 45"/><path d="M69 49 L73 45"/></g>' +
+      muzzle(50,71,15,11,"#ffe3ef") +
+      '<circle cx="45" cy="68" r="2" fill="#e56b8c"/><circle cx="55" cy="68" r="2" fill="#e56b8c"/>' +
+      smile(75) + blush(65);
+  },
+  dragon: function(){
+    return '<path d="M30 30 Q18 16 12 18 Q20 30 26 36Z" fill="#f2e3b8"/>' +
+      '<path d="M70 30 Q82 16 88 18 Q80 30 74 36Z" fill="#f2e3b8"/>' +
+      '<path d="M16 52 L4 44 L10 62 Z" fill="#4fb08a"/><path d="M84 52 L96 44 L90 62 Z" fill="#4fb08a"/>' +
+      faceEllipse("#63c79b") +
+      '<path d="M38 26 L44 14 L50 25 L56 14 L62 26 Q50 31 38 26Z" fill="#f2b134"/>' +
+      eyes(37,63,52) +
+      muzzle(50,70,19,13,"#dcf5ec") +
+      '<circle cx="43" cy="65" r="2.4" fill="#2f7d5e"/><circle cx="57" cy="65" r="2.4" fill="#2f7d5e"/>' +
+      '<path d="M38 74 Q50 81 62 74" fill="none" stroke="#2f7d5e" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M42 76 L45 76 L43.5 82 Z" fill="#fff"/><path d="M55 76 L58 76 L56.5 82 Z" fill="#fff"/>' + blush(64,"#f4a9c9");
+  }
+};
+function rainbowOverlay(){
+  return '<g fill="none" stroke-linecap="round">' +
+    '<path d="M18 34 Q50 2 82 34" stroke="#ef6b8c" stroke-width="5"/>' +
+    '<path d="M24 36 Q50 10 76 36" stroke="#f2b134" stroke-width="5"/>' +
+    '<path d="M30 38 Q50 18 70 38" stroke="#5db8d6" stroke-width="5"/></g>' +
+    '<path d="M14 44 l2.2 4.6 4.6 2.2 -4.6 2.2 -2.2 4.6 -2.2 -4.6 -4.6 -2.2 4.6 -2.2Z" fill="#f2b134"/>' +
+    '<path d="M86 44 l2.2 4.6 4.6 2.2 -4.6 2.2 -2.2 4.6 -2.2 -4.6 -4.6 -2.2 4.6 -2.2Z" fill="#ef7aa0"/>';
+}
+function animalSVG(id){
+  var base = id.indexOf("r-") === 0 ? id.slice(2) : id;
+  var inner = (FACE_BUILDERS[base] || FACE_BUILDERS.cat)();
+  if (id.indexOf("r-") === 0) inner += rainbowOverlay();
+  return '<svg viewBox="0 0 100 96" aria-hidden="true">' + inner + '</svg>';
+}
+function flameSVG(off){
+  return '<svg class="flame' + (off ? " off" : "") + '" viewBox="0 0 30 38" aria-hidden="true">' +
+    '<path d="M15 1 Q19 9 24 14 Q29 20 27 27 Q25 35 15 36 Q5 35 3 27 Q1 20 6 14 Q8 18 10 19 Q9 10 15 1Z" fill="#f2812c"/>' +
+    '<path d="M15 14 Q19 19 20 24 Q21 31 15 32 Q9 31 10 24 Q11 19 15 14Z" fill="#f7c948"/></svg>';
+}
+</script>
+<script>
+"use strict";
+/* ================= UI ================= */
+var L = AnimalMatchLogic;
+var I18N = {
+en:{tagline:"Match the animals, clear the garden. Two of a kind — but only tiles with a free side can play!",
+ totalScore:"Lifetime Total", totalSub:"every match adds up, forever", streak:"Day Streak", bestScore:"Best Game",
+ winsSub:function(n){return n+" wins";}, freezeSub:function(n){return n+" freeze card"+(n===1?"":"s");},
+ chooseDiff:"Choose your garden", daily:"Daily Challenge", codex:"Animals", calendar:"Streak", how:"How to Play", share:"Share",
+ tableTheme:"Garden Table", easy:"Easy", normal:"Normal", hard:"Hard",
+ diffMeta:function(t,l){return t+" tiles · "+l+" layers";}, diffBest:function(n){return "Best "+n;},
+ dailyMeta:function(d){return d+" · same garden for everyone today · 48 tiles";},
+ dailyDone:"Cleared today — replay to chase 3 stars!", dailyTodo:"Clear it to check in for today.",
+ score:"Score", tilesLeft:"Tiles", pairsAvail:"Pairs", back:"‹ Menu", hint:"Hint", shuffle:"Shuffle", undo:"Undo", restart:"Restart",
+ hintCost:"−30 pts", shuffleLeft:function(n){return n+" left · −80";}, undoCost:"−20 pts", restartSub:"new garden",
+ combo:function(n){return "Combo ×"+n;}, continueGame:"▶ Continue your game",
+ mascotNew:"Hi, I'm <b>Bao the panda</b>! Pick a garden and match the animals. Clearing a game checks you in for the day.",
+ mascotTodo:function(n){return "Your <b>"+n+"-day streak</b> is warm and waiting. One clear today keeps the flame alive — no pressure, just one garden.";},
+ mascotDone:function(n){return "Checked in today — <b>"+n+"-day streak</b>! Bao is proud of you. Play more if you like, rest if you don't.";},
+ mascotFrozen:function(n){return "A freeze card protected your streak while you were away. <b>"+n+" days</b> and counting — welcome back!";},
+ mascotBroken:"A fresh start is a fine start. Clear one garden today and light a brand-new flame with Bao.",
+ howTitle:"How to Play", gotIt:"Got it!", close:"Close",
+ howBody:'<ul><li>Tap two <b>matching animals</b> to clear them. Same animal, same face.</li>'+
+  '<li>A tile can be picked only when <b>nothing sits on top of it</b> and its <b>left or right side is open</b>. Bright tiles are free; dimmed tiles are blocked.</li>'+
+  '<li><b>Rainbow animals</b> are special: any two rainbow animals match each other, whatever species they are.</li>'+
+  '<li><b>Unicorn</b> and <b>Dragon</b> are rare visitors — they do not appear in every garden. Catch them for your collection!</li>'+
+  '<li>Match quickly in a row to build a <b>combo</b> for bonus points. Every match adds to your lifetime total right away.</li>'+
+  '<li>Stuck? Use a <b>hint</b>, <b>shuffle</b> (limited), or <b>undo</b>. Every garden is guaranteed solvable.</li>'+
+  '<li>Clear the <b>Daily Challenge</b> (or any game) to check in and grow your streak. Every 7 streak days earns a <b>freeze card</b> (max 2) that auto-protects a missed day.</li></ul>',
+ codexTitle:"Animal Collection", codexProgress:function(a,b){return "You have matched "+a+" of "+b+" animals. Rare friends appear only sometimes — keep playing!";},
+ matchedCount:function(n){return "×"+n+" matched";}, notYet:"Not met yet",
+ rarityCommon:"Common", rarityRare:"Rare", rarityRainbow:"Rainbow",
+ calTitle:"Your Streak", calSummary:function(n,f){return "Current streak: "+n+" days · Freeze cards: "+f+" / 2. Earn one freeze card every 7 streak days; it auto-covers a missed day.";},
+ calLegend:"🔥 checked in · ❄️ freeze card used · gold ring = today. Milestones at 7 / 30 / 100 / 365 days.",
+ mileDays:function(n){return n+" days";},
+ stuckTitle:"No moves left", stuckBody:"No matching pair is free right now. Shuffle the remaining animals (the new layout is still guaranteed solvable), undo your last match, or start a fresh garden.",
+ keepLooking:"Keep looking", stuckShuffle:"Shuffle the animals", stuckUndo:"Undo last match", stuckRestart:"Start a fresh garden",
+ blockedCovered:"That animal has a friend sitting on top — clear the top one first.",
+ blockedSides:"Both sides are blocked. Free one side first.",
+ mismatch:"Those two don't match. Same animal, same face!",
+ matched:function(name,pts){return "Matched "+name+"! +"+pts;},
+ rainbowMatch:function(pts){return "Rainbow match! Any two rainbow animals pair up. +"+pts;},
+ rareMatch:function(name,pts){return "Rare friend! You matched the "+name+". +"+pts;},
+ hintMsg:"Hint: these two can match.", noHint:"No pair is available — try a shuffle.",
+ shuffled:"Shuffled! Still guaranteed solvable.", shuffleNone:"No shuffles left in this game.",
+ undone:"Undone. The pair is back.", undoNone:"Nothing to undo yet.",
+ newGameMsg:"Find two matching animals with a free side. Bright tiles can play!",
+ winTitle:"Garden cleared!", winAgain:"Play again", winMenu:"Back to menu", winShare:"Share result card",
+ newRecord:"🏆 New best score!", timeLab:"Time", scoreLab:"Score", bestLab:"Best", streakLab:"Streak",
+ winNote:function(n){return "Checked in for today — "+n+"-day streak!";},
+ freezeGranted:"❄️ You earned a freeze card!", milestone:function(n){return "🎉 "+n+"-day milestone reached!";},
+ themeGarden:"Bamboo Garden", themeSakura:"Sakura", themePond:"Moonlit Pond", themeNight:"Starry Night",
+ themeLocked:function(n){return "Win "+n+" games to unlock";},
+ shareText:function(total,streak){return "I'm playing Animal Match Garden — lifetime total "+total+" pts, "+streak+"-day streak! Match the animals, clear the garden.";},
+ shareWinText:function(score,stars){return "I cleared the garden in Animal Match Garden — "+score+" pts, "+stars+" stars!";},
+ copied:"Share card saved & text copied!", downloaded:"Share card downloaded!",
+ copiedText:"Text copied — paste it anywhere to share!",
+ shareFailed:"Sharing isn't available here. Screenshot this screen to share your garden!",
+ saveBlocked:"This save uses an unsupported version, so it was left untouched and progress won't be stored.",
+ saveFailed:"⚠️ Progress couldn't be saved — storage is full or blocked. Keep this tab open; saving retries on your next action.",
+ newDay:"🌅 A new day in the garden! Today's daily challenge is ready.",
+ soundOn:"🔊 Sound", soundOff:"🔇 Muted", langBtn:"🌐 中文",
+ dailyMode:"Daily Challenge", modeName:function(d){return {easy:"Easy Garden",normal:"Normal Garden",hard:"Hard Garden"}[d];},
+ tileFree:function(name){return name+", free to pick";}, tileBlocked:function(name){return name+", blocked";}
+},
+zh:{tagline:"配對動物、清空花園。兩張相同才能消除——只有左右至少一邊空著的牌能選喔！",
+ totalScore:"歷史累計總分", totalSub:"每消一對就入帳，永遠保留", streak:"連勝天數", bestScore:"單局最高分",
+ winsSub:function(n){return "已通關 "+n+" 次";}, freezeSub:function(n){return "凍結卡 ×"+n;},
+ chooseDiff:"選擇花園", daily:"每日挑戰", codex:"動物圖鑑", calendar:"連勝", how:"玩法說明", share:"分享",
+ tableTheme:"花園牌桌", easy:"簡單", normal:"普通", hard:"困難",
+ diffMeta:function(t,l){return t+" 張牌 · "+l+" 層";}, diffBest:function(n){return "最高 "+n;},
+ dailyMeta:function(d){return d+" · 今天全世界同一座花園 · 48 張";},
+ dailyDone:"今天已通關——再玩一次挑戰三星！", dailyTodo:"通關就能完成今天的報到。",
+ score:"分數", tilesLeft:"剩餘牌", pairsAvail:"可消對數", back:"‹ 主選單", hint:"提示", shuffle:"洗牌", undo:"復原", restart:"重開",
+ hintCost:"−30 分", shuffleLeft:function(n){return "剩 "+n+" 次 · −80";}, undoCost:"−20 分", restartSub:"換一座花園",
+ combo:function(n){return "連消 ×"+n;}, continueGame:"▶ 繼續這一局",
+ mascotNew:"嗨，我是<b>熊貓阿寶</b>！選一座花園來配對動物，通關就能完成今天的報到喔。",
+ mascotTodo:function(n){return "你的 <b>"+n+" 天連勝</b>正暖暖地等你。今天通關一座花園就能保住火焰——不急，一座就好。";},
+ mascotDone:function(n){return "今天已報到——<b>連勝 "+n+" 天</b>！阿寶以你為榮。想玩再玩，想休息就休息。";},
+ mascotFrozen:function(n){return "你不在的時候，凍結卡幫你保住了連勝。<b>"+n+" 天</b>繼續累積，歡迎回來！";},
+ mascotBroken:"重新開始也是很好的開始。今天通關一座花園，和阿寶一起點亮新的火焰吧。",
+ howTitle:"玩法說明", gotIt:"知道了！", close:"關閉",
+ howBody:'<ul><li>點兩張<b>相同的動物</b>就能消除，相同動物、相同表情。</li>'+
+  '<li>只有<b>上面沒壓牌</b>、而且<b>左右至少一邊空著</b>的牌才能選。亮的牌可以選，變暗的牌被擋住了。</li>'+
+  '<li><b>彩虹動物</b>是特殊牌：任兩張彩虹動物都能互相配對，不管是什麼動物。</li>'+
+  '<li><b>獨角獸</b>和<b>小龍</b>是稀有訪客，不是每座花園都會出現，遇到就收進圖鑑！</li>'+
+  '<li>快速連續消除可以累積<b>連消 combo</b> 加分，每消一對分數立刻進歷史累計總分。</li>'+
+  '<li>卡住了可以用<b>提示</b>、<b>洗牌</b>（次數有限）或<b>復原</b>。每一座花園都保證有解。</li>'+
+  '<li>通關<b>每日挑戰</b>（或任何一局）就能報到累積連勝；每連勝 7 天得一張<b>凍結卡</b>（上限 2 張），斷一天會自動消耗保護連勝。</li></ul>',
+ codexTitle:"動物圖鑑", codexProgress:function(a,b){return "你已消除過 "+a+" / "+b+" 種動物。稀有朋友偶爾才出現，繼續玩吧！";},
+ matchedCount:function(n){return "消除 ×"+n;}, notYet:"尚未相遇",
+ rarityCommon:"常見", rarityRare:"稀有", rarityRainbow:"彩虹",
+ calTitle:"連勝報到", calSummary:function(n,f){return "目前連勝 "+n+" 天 · 凍結卡 "+f+" / 2。每連勝 7 天得一張凍結卡，斷一天自動消耗保護。";},
+ calLegend:"🔥 已報到 · ❄️ 凍結卡保護 · 金圈＝今天。里程碑：7 / 30 / 100 / 365 天。",
+ mileDays:function(n){return n+" 天";},
+ stuckTitle:"沒有可消的對了", stuckBody:"目前沒有能配對的自由牌。可以洗牌重排剩下的動物（洗完仍保證有解）、復原上一步，或換一座新花園。",
+ keepLooking:"再看看", stuckShuffle:"洗牌重排", stuckUndo:"復原上一步", stuckRestart:"換一座新花園",
+ blockedCovered:"這隻動物上面壓著朋友，先消上面那張吧。",
+ blockedSides:"左右兩邊都被擋住了，先空出一邊吧。",
+ mismatch:"這兩張不一樣喔，相同動物才能配對！",
+ matched:function(name,pts){return "消除了"+name+"！+"+pts;},
+ rainbowMatch:function(pts){return "彩虹配對！任兩張彩虹動物都能配。+"+pts;},
+ rareMatch:function(name,pts){return "稀有朋友！你消除了"+name+"。+"+pts;},
+ hintMsg:"提示：這兩張可以配對。", noHint:"目前沒有可消的對，試試洗牌吧。",
+ shuffled:"洗牌完成，仍然保證有解！", shuffleNone:"這一局的洗牌次數用完了。",
+ undone:"已復原，這一對回來了。", undoNone:"還沒有可以復原的步驟。",
+ newGameMsg:"找兩張相同、且左右有空邊的動物。亮的牌可以選！",
+ winTitle:"花園清空了！", winAgain:"再玩一局", winMenu:"回主選單", winShare:"分享成績圖卡",
+ newRecord:"🏆 新的最高分！", timeLab:"時間", scoreLab:"分數", bestLab:"最高分", streakLab:"連勝",
+ winNote:function(n){return "今天已報到——連勝 "+n+" 天！";},
+ freezeGranted:"❄️ 你得到一張凍結卡！", milestone:function(n){return "🎉 達成 "+n+" 天里程碑！";},
+ themeGarden:"竹林花園", themeSakura:"櫻花", themePond:"月光池塘", themeNight:"星空夜",
+ themeLocked:function(n){return "通關 "+n+" 次解鎖";},
+ shareText:function(total,streak){return "我在玩《動物連連看 Animal Match Garden》——歷史累計 "+total+" 分，連勝 "+streak+" 天！配對動物、清空花園。";},
+ shareWinText:function(score,stars){return "我在《動物連連看》清空了花園——"+score+" 分、"+stars+" 顆星！";},
+ copied:"圖卡已存、文字已複製！", downloaded:"圖卡已下載！",
+ copiedText:"文字已複製——貼到任何地方就能分享！",
+ shareFailed:"這裡無法使用分享功能，截圖這個畫面就能分享你的花園！",
+ saveBlocked:"這個存檔是未支援的版本，已保留原檔不覆寫，本次進度不會儲存。",
+ saveFailed:"⚠️ 進度未能保存——儲存空間已滿或被阻擋。請先不要關閉此分頁，下一個動作會自動重試保存。",
+ newDay:"🌅 花園迎來新的一天！今天的每日挑戰準備好了。",
+ soundOn:"🔊 音效", soundOff:"🔇 靜音", langBtn:"🌐 EN",
+ dailyMode:"每日挑戰", modeName:function(d){return {easy:"簡單花園",normal:"普通花園",hard:"困難花園"}[d];},
+ tileFree:function(name){return name+"，可以選";}, tileBlocked:function(name){return name+"，被擋住";}
+}};
+function t(key){
+  var v = I18N[save.lang][key];
+  if (typeof v === "function") return v.apply(null, Array.prototype.slice.call(arguments, 1));
+  return v;
+}
+function animalName(id){ var a = L.ANIMAL_BY_ID[id]; return save.lang === "zh" ? a.zh : a.en; }
+function fmt(n){ return n.toLocaleString("en-US"); }
+function fmtTime(sec){
+  sec = Math.max(0, Math.floor(sec));
+  return Math.floor(sec/60) + ":" + (sec%60<10?"0":"") + (sec%60);
+}
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+/* ---------- save ---------- */
+/* saveBlocked: stored bytes exist but are corrupt or an unknown version.
+   We play with defaults in memory and NEVER write, so a newer build's save
+   (or a recoverable corrupt one) is not masked by this build.
+   baseSave: last state known to be in storage, for cross-tab delta merge. */
+var save, baseSave = null, saveBlocked = false;
+function readStored(){
+  var rawText;
+  try { rawText = localStorage.getItem(L.SAVE_KEY); }
+  catch(e){ return {state:"unavailable"}; }
+  if (rawText == null) return {state:"empty"};
+  var raw;
+  try { raw = JSON.parse(rawText); }
+  catch(e){ return {state:"blocked"}; }
+  if (!L.saveVersionOk(raw)) return {state:"blocked"};
+  return {state:"ok", save:L.validateSave(raw)};
+}
+function loadSave(){
+  var stored = readStored();
+  if (stored.state === "ok"){ save = stored.save; baseSave = L.cloneSave(save); }
+  else if (stored.state === "empty" || stored.state === "unavailable"){
+    save = L.defaultSave(); baseSave = L.cloneSave(save);
+  }
+  else { save = L.defaultSave(); baseSave = L.cloneSave(save); saveBlocked = true; }
+}
+/* Shared save transaction lock (same pattern as Merge Towers R2.5.1):
+   every save runs as one transaction under an exclusive Web Lock whose
+   name contains this game's save key, and transactions also queue
+   locally so this tab's own saves never interleave. Inside the lock
+   the stored save is re-read and merged before writing, so two tabs
+   saving at the same moment serialize instead of racing: neither
+   tab's delta is lost, a settlement queued while waiting for the lock
+   is written once from the latest live state (repeat persist() calls
+   coalesce into the queued transaction), and a stale tab cannot
+   resurrect state another tab already settled.
+   Degraded mode: without the Web Locks API the local queue still
+   serializes this tab (single-tab play is unaffected), but that is
+   NOT strict cross-tab atomicity and is never claimed as such;
+   saveLockDegraded records when this fallback is in effect. */
+var SAVE_LOCK_NAME = L.SAVE_KEY + ":save-transaction";
+var saveTxChain = Promise.resolve();
+var saveLockDegraded = !(typeof navigator !== "undefined" &&
+  navigator.locks && navigator.locks.request);
+function withSaveLock(fn){
+  function run(){
+    var ran = false;
+    function guarded(){ ran = true; return fn(); }
+    try {
+      if (typeof navigator !== "undefined" &&
+          navigator.locks && navigator.locks.request){
+        return navigator.locks.request(SAVE_LOCK_NAME, guarded).catch(function(err){
+          if (ran) throw err;
+          saveLockDegraded = true;
+          return fn();
+        });
+      }
+    } catch(e){}
+    saveLockDegraded = true;
+    return fn();
+  }
+  var result = saveTxChain.then(run, run);
+  saveTxChain = result.then(function(){}, function(){});
+  return result;
+}
+/* Resolves to whether the save was actually persisted, so a failed
+   write (quota, blocked storage, unknown-version save) is never
+   reported as saved. The merged candidate is committed to `save`
+   and baseSave only after the write succeeds: on failure both stay
+   at their pre-transaction values, so the next persist() re-merges
+   the same delta against the same baseline exactly once — never
+   lost, never double-counted. A failed write also raises a visible
+   banner (bilingual, sticky) that stays until a write succeeds. */
+var persistQueued = null;
+var saveWarnKey = null;
+function showSaveWarn(key){
+  saveWarnKey = key;
+  var el = $("saveWarn");
+  if (el){ el.textContent = t(key); el.classList.add("on"); }
+}
+function clearSaveWarn(){
+  saveWarnKey = null;
+  var el = $("saveWarn");
+  if (el){ el.textContent = ""; el.classList.remove("on"); }
+}
+/* Canonical comparison: a fresh defaultSave (sparse animals) and its
+   validated clone (animals filled) are the same save. */
+function sameSave(a, b){
+  return JSON.stringify(L.cloneSave(a)) === JSON.stringify(L.cloneSave(b));
+}
+function persist(){
+  if (persistQueued) return persistQueued;
+  if (saveBlocked){ showSaveWarn("saveBlocked"); return Promise.resolve(false); }
+  var p = withSaveLock(function(){
+    persistQueued = null;
+    if (saveBlocked){ showSaveWarn("saveBlocked"); return false; }
+    L.trimSave(save);
+    var stored = readStored();
+    if (stored.state === "blocked"){
+      saveBlocked = true; showSaveWarn("saveBlocked"); return false;
+    }
+    if (stored.state === "unavailable"){
+      /* cannot see what is stored: writing blind could clobber another
+         tab or a newer build. Keep the baseline, retry next persist. */
+      showSaveWarn("saveFailed"); return false;
+    }
+    var candidate = save;
+    if (stored.state === "ok" &&
+        JSON.stringify(stored.save) !== JSON.stringify(baseSave)){
+      /* another tab wrote since we last synced: merge instead of
+         overwriting — into a candidate, not yet into `save`, so a
+         failed write below leaves the pre-merge delta intact. */
+      candidate = L.mergeSaves(baseSave, save, stored.save);
+      L.trimSave(candidate);
+    }
+    if (stored.state === "ok" && sameSave(candidate, stored.save)){
+      save = candidate;
+      baseSave = L.cloneSave(save);
+      clearSaveWarn();
+      return true; /* already persisted byte-for-byte in meaning */
+    }
+    if (stored.state === "empty" && sameSave(candidate, baseSave)){
+      clearSaveWarn();
+      return true; /* cleared elsewhere / nothing new: do not resurrect */
+    }
+    try {
+      localStorage.setItem(L.SAVE_KEY, JSON.stringify(candidate));
+    } catch(e){ showSaveWarn("saveFailed"); return false; }
+    save = candidate;
+    baseSave = L.cloneSave(save);
+    clearSaveWarn();
+    return true;
+  }).then(function(v){ return v; }, function(){ showSaveWarn("saveFailed"); return false; });
+  persistQueued = p;
+  return p;
+}
+L.SAVE_LOCK_NAME = SAVE_LOCK_NAME;
+L.persistSave = persist;
+L.withSaveLock = withSaveLock;
+L.isSaveLockDegraded = function(){ return saveLockDegraded; };
+loadSave();
+var todayStr = L.dateStr(new Date());
+var settleEvents = L.settleStreak(save.streak, todayStr);
+if (settleEvents.frozenUsed || settleEvents.broken) persist();
+/* The page may stay open across midnight: never trust a cached date.
+   Called on a timer, on visibility return, and before dealing/settling. */
+function refreshToday(announce){
+  var actual = L.dateStr(new Date());
+  if (actual === todayStr) return todayStr;
+  var forward = actual > todayStr;
+  todayStr = actual;
+  settleEvents = L.settleStreak(save.streak, todayStr);
+  if (settleEvents.frozenUsed || settleEvents.broken) persist();
+  if (document.getElementById("menuScreen").classList.contains("on")) renderMenu();
+  else if (typeof game !== "undefined" && game) updateChips();
+  if (announce && forward) toast(t("newDay"));
+  return todayStr;
+}
+
+/* ---------- sound (synthesized tile clacks & chimes) ---------- */
+var audioCtx = null;
+function ensureAudio(){
+  if (!save.sound) return null;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  } catch(e){ return null; }
+}
+function clack(freq, gain, dur){
+  var ctx = ensureAudio(); if (!ctx) return;
+  var t0 = ctx.currentTime;
+  var osc = ctx.createOscillator(), g = ctx.createGain();
+  osc.type = "triangle"; osc.frequency.setValueAtTime(freq, t0);
+  osc.frequency.exponentialRampToValueAtTime(freq * 0.55, t0 + dur);
+  g.gain.setValueAtTime(gain, t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  osc.connect(g); g.connect(ctx.destination);
+  osc.start(t0); osc.stop(t0 + dur + 0.02);
+  var len = Math.floor(ctx.sampleRate * 0.03);
+  var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  var data = buf.getChannelData(0);
+  for (var i = 0; i < len; i++) data[i] = (Math.random()*2-1) * (1 - i/len);
+  var src = ctx.createBufferSource(); src.buffer = buf;
+  var bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 2600; bp.Q.value = 1.2;
+  var ng = ctx.createGain(); ng.gain.value = gain * 0.7;
+  src.connect(bp); bp.connect(ng); ng.connect(ctx.destination);
+  src.start(t0);
+}
+function sndSelect(){ clack(880, 0.12, 0.09); }
+function sndMatch(combo){ clack(620 + Math.min(combo,8) * 60, 0.2, 0.16);
+  setTimeout(function(){ clack(930 + Math.min(combo,8) * 60, 0.16, 0.2); }, 70); }
+function sndBad(){ clack(220, 0.1, 0.14); }
+function sndWin(){ [523,659,784,1047,1319].forEach(function(f,i){
+  setTimeout(function(){ clack(f, 0.18, 0.3); }, i * 130); }); }
+
+/* ---------- themes ---------- */
+var THEME_DEFS = [
+  {id:"garden", wins:0,  table1:"#7fbf5f", table2:"#4e9440", edge:"#3c7a33", dot:"#5da84c"},
+  {id:"sakura", wins:3,  table1:"#f2b8cc", table2:"#e58bb0", edge:"#c96b92", dot:"#ef9dbd"},
+  {id:"pond",   wins:10, table1:"#6fb7c9", table2:"#3f87a0", edge:"#2f6a80", dot:"#5aa7bd"},
+  {id:"night",  wins:25, table1:"#4a4a7a", table2:"#2e2e55", edge:"#1e1e3d", dot:"#55558c"}
+];
+function applyTheme(){
+  var def = THEME_DEFS.filter(function(x){ return x.id === save.theme; })[0] || THEME_DEFS[0];
+  if (save.wins < def.wins) def = THEME_DEFS[0];
+  var r = document.documentElement.style;
+  r.setProperty("--table1", def.table1);
+  r.setProperty("--table2", def.table2);
+  r.setProperty("--tableEdge", def.edge);
+}
+
+/* ---------- toast ---------- */
+var toastTimer = null;
+function toast(msg){
+  var el = $("toast");
+  el.textContent = msg;
+  el.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("on"); }, 2600);
+}
+</script>
+<script>
+"use strict";
+/* ================= menu ================= */
+var game = null; /* current game state */
+var calCursor = null; /* {y, m} */
+
+function dailyRecord(date){
+  var found = null;
+  save.daily.forEach(function(r){ if (r.d === date) found = r; });
+  return found;
+}
+function renderStaticText(){
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    el.textContent = t(el.getAttribute("data-i18n"));
+  });
+  document.documentElement.lang = save.lang === "zh" ? "zh-Hant" : "en";
+  $("soundBtn").textContent = save.sound ? t("soundOn") : t("soundOff");
+  $("langBtn").textContent = t("langBtn");
+  $("langBtn").setAttribute("aria-label",
+    save.lang === "zh" ? "切換為英文 (Switch to English)" : "Switch to Chinese （中文）");
+  $("howBody").innerHTML = t("howBody");
+  $("backBtn").textContent = t("back");
+  if (saveWarnKey) $("saveWarn").textContent = t(saveWarnKey);
+}
+function renderMenu(){
+  refreshToday(false);
+  renderStaticText();
+  $("mascotFace").innerHTML = animalSVG("panda");
+  $("dailyFace").innerHTML = animalSVG("unicorn");
+  var streak = L.streakEffective(save.streak, todayStr);
+  var checkedToday = save.streak.last === todayStr;
+  var msg;
+  if (checkedToday) msg = t("mascotDone", streak);
+  else if (settleEvents.frozenUsed > 0 && streak > 0) msg = t("mascotFrozen", streak);
+  else if (streak > 0) msg = t("mascotTodo", streak);
+  else if (save.streak.checkins.length > 0) msg = t("mascotBroken");
+  else msg = t("mascotNew");
+  $("mascotMsg").innerHTML = msg;
+  $("totalScore").textContent = fmt(save.totalScore);
+  $("flameIco").innerHTML = flameSVG(streak === 0);
+  $("streakNum").textContent = streak;
+  $("freezeSub").textContent = "❄️ " + t("freezeSub", save.streak.freezes);
+  $("bestScore").textContent = fmt(save.bestScore);
+  $("winsSub").textContent = t("winsSub", save.wins);
+  var cont = $("continueBtn");
+  if (game && !game.finished){
+    cont.style.display = "block";
+    cont.textContent = t("continueGame") + " · " + gameTitle() + " · " + fmt(game.score);
+  } else cont.style.display = "none";
+  /* difficulty cards */
+  var faces = {easy:"rabbit", normal:"cat", hard:"tiger"};
+  var grid = $("diffGrid");
+  grid.innerHTML = "";
+  ["easy","normal","hard"].forEach(function(diff){
+    var layout = L.LAYOUTS[diff];
+    var layers = Math.max.apply(null, layout.pos.map(function(p){return p.z;})) + 1;
+    var btn = document.createElement("button");
+    btn.className = "diffBtn";
+    btn.innerHTML = '<div class="face">' + animalSVG(faces[diff]) + '</div>' +
+      '<div class="name">' + esc(t(diff)) + '</div>' +
+      '<div class="meta">' + esc(t("diffMeta", layout.pos.length, layers)) + '</div>' +
+      (save.best[diff] ? '<div class="best">' + esc(t("diffBest", fmt(save.best[diff]))) + '</div>' : '');
+    btn.addEventListener("click", function(){ startGame(diff, false); });
+    grid.appendChild(btn);
+  });
+  /* daily */
+  var rec = dailyRecord(todayStr);
+  $("dailyMeta").textContent = t("dailyMeta", todayStr) + " · " + (rec ? t("dailyDone") : t("dailyTodo"));
+  $("dailyStars").textContent = rec ? "★★★".slice(0, rec.stars) + "☆☆☆".slice(0, 3 - rec.stars) : "";
+  /* themes */
+  var row = $("themeRow");
+  row.innerHTML = "";
+  THEME_DEFS.forEach(function(def){
+    var locked = save.wins < def.wins;
+    var btn = document.createElement("button");
+    btn.className = "themeBtn" + (save.theme === def.id && !locked ? " sel" : "") + (locked ? " locked" : "");
+    var label = t("theme" + def.id.charAt(0).toUpperCase() + def.id.slice(1));
+    btn.innerHTML = '<span class="dot" style="background:' + def.dot + '"></span>' + esc(label) +
+      (locked ? ' 🔒' : '');
+    btn.title = locked ? t("themeLocked", def.wins) : label;
+    btn.addEventListener("click", function(){
+      if (locked){ toast(t("themeLocked", def.wins)); sndBad(); return; }
+      save.theme = def.id; persist(); applyTheme(); renderMenu(); sndSelect();
+    });
+    row.appendChild(btn);
+  });
+  applyTheme();
+}
+function showScreen(name){
+  $("menuScreen").classList.toggle("on", name === "menu");
+  $("gameScreen").classList.toggle("on", name === "game");
+  window.scrollTo(0, 0);
+}
+
+/* ================= game ================= */
+function gameTitle(){
+  if (!game) return "";
+  return game.isDaily ? t("dailyMode") : t("modeName", game.diff);
+}
+function startGame(diff, isDaily, seedOverride, boardDate){
+  refreshToday(false);
+  /* boardDate pins a restarted daily to the date it was dealt, even if the
+     restart happens after midnight; a fresh daily uses the real today. */
+  var dealtDate = boardDate || todayStr;
+  var seed = seedOverride != null ? seedOverride :
+    isDaily ? L.hashSeed("animal-daily-" + dealtDate) :
+    (Math.floor(Math.random() * 4294967295) >>> 0);
+  var board = L.generateBoard(diff, seed);
+  game = {
+    diff: diff, isDaily: !!isDaily, seed: seed, date: dealtDate,
+    cols: board.cols, rows: board.rows, tiles: board.tiles,
+    selectedId: null, hintIds: [], score: 0, combo: 0, lastMatchAt: 0,
+    shufflesLeft: L.LAYOUTS[diff].shuffles, hintsUsed: 0, shufflesUsed: 0,
+    history: [], credited: {}, elapsed: 0, runningSince: Date.now(),
+    finished: false, animating: false
+  };
+  save.games += 1; persist();
+  showScreen("game");
+  renderBoard();
+  setMsg(t("newGameMsg"));
+  updateChips();
+}
+function tileEl(id){ return $("board").querySelector('[data-tile="' + id + '"]'); }
+function renderBoard(){
+  var board = $("board");
+  board.innerHTML = "";
+  board.style.aspectRatio = game.cols + " / " + (game.rows * 1.3);
+  board.parentElement.style.setProperty("--board-ar", game.cols / (game.rows * 1.3));
+  board.style.setProperty("--lab", (27 / game.cols) + "cqw");
+  var sorted = game.tiles.slice().sort(function(a,b){
+    return a.z - b.z || a.y - b.y || a.x - b.x;
+  });
+  sorted.forEach(function(tile){
+    var btn = document.createElement("button");
+    btn.className = "tile";
+    btn.setAttribute("data-tile", tile.id);
+    btn.style.left = (tile.x / game.cols * 100) + "%";
+    btn.style.top = (tile.y / game.rows * 100) + "%";
+    btn.style.width = (100 / game.cols) + "%";
+    btn.style.height = (100 / game.rows) + "%";
+    var tx = -tile.z * 3, ty = -tile.z * 4;
+    btn.style.setProperty("--tx", tx + "px");
+    btn.style.setProperty("--ty", ty + "px");
+    btn.style.transform = "translate(" + tx + "px," + ty + "px)";
+    btn.style.zIndex = tile.z * 100 + Math.round(tile.y * 2);
+    btn.innerHTML = tileFaceHTML(tile);
+    btn.addEventListener("click", function(){ onTileTap(tile.id); });
+    board.appendChild(btn);
+  });
+  refreshTileStates();
+}
+function tileFaceHTML(tile){
+  var a = L.ANIMAL_BY_ID[tile.type];
+  /* short label so long names stay whole on a 360px hard board;
+     the full name remains in the tile's aria-label and the codex */
+  var label = tile.type.indexOf("r-") === 0
+    ? (save.lang === "zh" ? "彩虹" : "Rainbow") : animalName(tile.type);
+  var scale = label.length >= 7 ? 0.66 : label.length === 6 ? 0.78 : 1;
+  var labStyle = scale < 1 ? ' style="font-size:calc(var(--lab,9px)*' + scale + ')"' : "";
+  return '<span class="body" style="background:linear-gradient(160deg,#fffef8,' + a.tint + ' 60%,#f3e8cf)">' +
+    '<span class="face">' + animalSVG(tile.type) + '</span>' +
+    '<span class="lab"' + labStyle + '>' + esc(label) + '</span></span>';
+}
+function refreshTileStates(){
+  var rem = game.tiles.filter(function(x){ return !x.removed; });
+  game.tiles.forEach(function(tile){
+    var el = tileEl(tile.id);
+    if (!el) return;
+    if (tile.removed){ el.style.display = "none"; return; }
+    el.style.display = "";
+    var free = L.isFree(tile, rem);
+    el.classList.toggle("free", free);
+    el.classList.toggle("blocked", !free);
+    el.classList.toggle("rainbow", tile.type.indexOf("r-") === 0);
+    el.classList.toggle("selected", game.selectedId === tile.id);
+    el.classList.toggle("hinted", game.hintIds.indexOf(tile.id) >= 0);
+    el.setAttribute("aria-label", free ? t("tileFree", animalName(tile.type))
+                                       : t("tileBlocked", animalName(tile.type)));
+  });
+}
+function remainingCount(){ return game.tiles.filter(function(x){ return !x.removed; }).length; }
+function elapsedSec(){
+  if (!game) return 0;
+  var s = game.elapsed;
+  if (game.runningSince && !game.finished) s += (Date.now() - game.runningSince) / 1000;
+  return s;
+}
+function updateChips(){
+  if (!game) return;
+  $("modeTitle").textContent = gameTitle() + (game.isDaily ? " · " + (game.date || todayStr) : "");
+  $("chipScore").textContent = fmt(game.score);
+  $("chipTime").textContent = fmtTime(elapsedSec());
+  $("chipTiles").textContent = remainingCount();
+  $("chipPairs").textContent = game.finished ? 0 : L.availablePairs(game.tiles).length;
+  var combo = $("chipCombo");
+  if (game.combo >= 2){
+    combo.style.display = "";
+    combo.className = "chip comboHot";
+    combo.textContent = "🔥 " + t("combo", game.combo);
+  } else combo.style.display = "none";
+  $("hintBtn").innerHTML = "💡 " + esc(t("hint")) + "<small>" + esc(t("hintCost")) + "</small>";
+  $("shuffleBtn").innerHTML = "🔀 " + esc(t("shuffle")) + "<small>" + esc(t("shuffleLeft", game.shufflesLeft)) + "</small>";
+  $("shuffleBtn").disabled = game.shufflesLeft <= 0 || game.finished;
+  $("undoBtn").innerHTML = "↩️ " + esc(t("undo")) + "<small>" + esc(t("undoCost")) + "</small>";
+  $("undoBtn").disabled = game.history.length === 0 || game.finished;
+  $("restartBtn").innerHTML = "🌱 " + esc(t("restart")) + "<small>" + esc(t("restartSub")) + "</small>";
+}
+function setMsg(msg){ $("gameMsg").textContent = msg; }
+
+function onTileTap(id){
+  if (!game || game.finished || game.animating) return;
+  var tile = game.tiles[id];
+  if (tile.removed) return;
+  game.hintIds = [];
+  var rem = game.tiles.filter(function(x){ return !x.removed; });
+  if (!L.isFree(tile, rem)){
+    var el = tileEl(id);
+    el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+    setMsg(L.blockReason(tile, rem) === "covered" ? t("blockedCovered") : t("blockedSides"));
+    sndBad();
+    refreshTileStates();
+    return;
+  }
+  if (game.selectedId === null || game.selectedId === id){
+    game.selectedId = game.selectedId === id ? null : id;
+    sndSelect();
+    refreshTileStates();
+    return;
+  }
+  var first = game.tiles[game.selectedId];
+  if (L.tilesMatch(first.type, tile.type)){
+    doMatch(first, tile);
+  } else {
+    [first.id, id].forEach(function(tid){
+      var el = tileEl(tid);
+      el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+    });
+    game.selectedId = id;
+    game.combo = 0;
+    setMsg(t("mismatch"));
+    sndBad();
+    refreshTileStates(); updateChips();
+  }
+}
+function doMatch(a, b){
+  var now = Date.now();
+  game.combo = (now - game.lastMatchAt < 10000 && game.lastMatchAt > 0) ? game.combo + 1 : 1;
+  game.lastMatchAt = now;
+  var gained = 100 + (game.combo - 1) * 25 + (a.z >= 2 && b.z >= 2 ? 20 : 0);
+  game.score += gained;
+  var pairKey = Math.min(a.id,b.id) + "-" + Math.max(a.id,b.id);
+  if (!game.credited[pairKey]){
+    game.credited[pairKey] = 1;
+    save.totalScore += gained;
+  }
+  save.totalMatches += 1;
+  if (game.combo > save.maxCombo) save.maxCombo = game.combo;
+  [a, b].forEach(function(tile){
+    save.animals[tile.type] = (save.animals[tile.type] || 0) + 1;
+  });
+  persist();
+  game.history.push({a:a.id, b:b.id, gained:gained});
+  a.removed = true; b.removed = true;
+  game.selectedId = null;
+  game.animating = true;
+  sndMatch(game.combo);
+  var isRainbow = a.type.indexOf("r-") === 0;
+  var isRare = L.ANIMAL_BY_ID[a.type].rarity === "rare";
+  if (isRainbow) setMsg(t("rainbowMatch", gained));
+  else if (isRare) setMsg(t("rareMatch", animalName(a.type), gained));
+  else setMsg(t("matched", animalName(a.type), gained) +
+    (game.combo >= 2 ? "  🔥 " + t("combo", game.combo) : ""));
+  animateRemoval(a, b, gained);
+  setTimeout(function(){
+    game.animating = false;
+    refreshTileStates(); updateChips();
+    afterMove();
+  }, 380);
+  updateChips();
+}
+function animateRemoval(a, b, gained){
+  var board = $("board");
+  [a, b].forEach(function(tile, idx){
+    var el = tileEl(tile.id);
+    if (!el) return;
+    el.classList.add("removing");
+    el.style.zIndex = 150;
+    var dir = idx === 0 ? -1 : 1;
+    if (el.animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      el.animate([
+        {transform:"translate(" + (-tile.z*3) + "px," + (-tile.z*4) + "px) scale(1)", opacity:1},
+        {transform:"translate(" + (dir*46 - tile.z*3) + "px," + (-64 - tile.z*4) + "px) scale(1.18) rotate(" + (dir*10) + "deg)", opacity:0}
+      ], {duration:380, easing:"ease-out", fill:"forwards"});
+    } else el.style.opacity = "0";
+    /* petals */
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      var colors = ["#f4a9c9","#f9d976","#a5dd96","#a9d3f4"];
+      for (var i = 0; i < 6; i++){
+        var p = document.createElement("span");
+        p.className = "petal";
+        p.style.background = colors[i % colors.length];
+        p.style.left = ((tile.x + 0.5) / game.cols * 100) + "%";
+        p.style.top = ((tile.y + 0.5) / game.rows * 100) + "%";
+        board.appendChild(p);
+        var ang = Math.random() * Math.PI * 2, dist = 34 + Math.random() * 42;
+        if (p.animate) p.animate([
+          {transform:"translate(0,0) rotate(0deg)", opacity:1},
+          {transform:"translate(" + Math.cos(ang)*dist + "px," + (Math.sin(ang)*dist + 26) + "px) rotate(220deg)", opacity:0}
+        ], {duration:620, easing:"ease-out", fill:"forwards"});
+        (function(el2){ setTimeout(function(){ el2.remove(); }, 660); })(p);
+      }
+    }
+  });
+  var pts = document.createElement("span");
+  pts.className = "floatPts";
+  pts.textContent = "+" + gained;
+  pts.style.left = (((a.x + b.x) / 2 + 0.5) / game.cols * 100) + "%";
+  pts.style.top = (((a.y + b.y) / 2 + 0.5) / game.rows * 100) + "%";
+  board.appendChild(pts);
+  if (pts.animate) pts.animate([
+    {transform:"translate(-50%,-50%)", opacity:1},
+    {transform:"translate(-50%,-160%)", opacity:0}
+  ], {duration:750, easing:"ease-out", fill:"forwards"});
+  setTimeout(function(){ pts.remove(); }, 790);
+}
+function afterMove(){
+  if (remainingCount() === 0){ winGame(); return; }
+  if (L.availablePairs(game.tiles).length === 0){
+    sndBad();
+    $("stuckShuffleBtn").textContent = "🔀 " + t("stuckShuffle") + " (" + game.shufflesLeft + ")";
+    $("stuckShuffleBtn").disabled = game.shufflesLeft <= 0;
+    $("stuckUndoBtn").textContent = "↩️ " + t("stuckUndo");
+    $("stuckUndoBtn").disabled = game.history.length === 0;
+    $("stuckRestartBtn").textContent = "🌱 " + t("stuckRestart");
+    $("stuckBody").textContent = t("stuckBody");
+    openOverlay("stuckOverlay");
+  }
+}
+function winGame(){
+  game.finished = true;
+  var dates = L.completionDates(game.date, refreshToday(false));
+  var secs = Math.round(elapsedSec());
+  game.elapsed = secs; game.runningSince = null;
+  var par = L.LAYOUTS[game.diff].par;
+  var timeBonus = Math.max(0, Math.min(300, par - secs));
+  game.score += timeBonus;
+  save.totalScore += timeBonus;
+  var stars = L.starRating(game.diff, secs, game.hintsUsed, game.shufflesUsed);
+  var modeKey = game.isDaily ? "daily" : game.diff;
+  var isRecord = game.score > save.bestScore;
+  if (game.score > save.best[modeKey]) save.best[modeKey] = game.score;
+  if (isRecord) save.bestScore = game.score;
+  save.wins += 1;
+  if (game.diff === "hard" && !game.isDaily) save.hardWins += 1;
+  if (game.isDaily){
+    save.dailyWins += 1;
+    var rec = dailyRecord(dates.dailyDate);
+    if (rec){
+      if (stars > rec.stars) rec.stars = stars;
+      if (game.score > rec.score){ rec.score = game.score; rec.time = secs; }
+    } else save.daily.push({d:dates.dailyDate, stars:stars, score:game.score, time:secs});
+  }
+  save.history.push({d:dates.historyDate, diff:modeKey, score:game.score, time:secs, stars:stars});
+  var ev = L.checkIn(save.streak, dates.checkinDate);
+  persist();
+  sndWin();
+  confetti();
+  $("winTitle").textContent = "🎉 " + t("winTitle");
+  $("winStars").innerHTML = "★".repeat(stars) + '<span class="dim">' + "★".repeat(3 - stars) + "</span>";
+  $("winRecord").textContent = isRecord ? t("newRecord") : "";
+  var cells = [
+    [t("scoreLab"), fmt(game.score)], [t("timeLab"), fmtTime(secs)],
+    [t("bestLab"), fmt(save.bestScore)],
+    [t("streakLab"), "🔥 " + L.streakEffective(save.streak, todayStr)]
+  ];
+  $("winGrid").innerHTML = cells.map(function(c){
+    return '<div class="cell"><div class="lab">' + esc(c[0]) + '</div><div class="val">' + esc(c[1]) + "</div></div>";
+  }).join("");
+  var notes = [t("winNote", L.streakEffective(save.streak, todayStr))];
+  if (timeBonus > 0) notes.push("⏱ +" + timeBonus);
+  if (ev.freezeGranted) notes.push(t("freezeGranted"));
+  if (ev.milestone) notes.push(t("milestone", ev.milestone));
+  $("winNote").textContent = notes.join(" · ");
+  $("winAgainBtn").textContent = "▶ " + t("winAgain");
+  $("winShareBtn").textContent = "💌 " + t("winShare");
+  $("winMenuBtn").textContent = t("winMenu");
+  game.lastStars = stars;
+  updateChips();
+  setTimeout(function(){ openOverlay("winOverlay"); }, 450);
+}
+</script>
+<script>
+"use strict";
+/* ================= controls ================= */
+function openOverlay(id){ $(id).classList.add("on"); }
+function closeOverlay(id){ $(id).classList.remove("on"); }
+document.querySelectorAll("[data-close]").forEach(function(btn){
+  btn.addEventListener("click", function(){ closeOverlay(btn.getAttribute("data-close")); });
+});
+document.querySelectorAll(".overlay").forEach(function(ov){
+  ov.addEventListener("click", function(e){ if (e.target === ov) ov.classList.remove("on"); });
+});
+
+$("hintBtn").addEventListener("click", function(){
+  if (!game || game.finished || game.animating) return;
+  var pairs = L.availablePairs(game.tiles);
+  if (!pairs.length){ setMsg(t("noHint")); sndBad(); return; }
+  var pair = pairs[Math.floor(Math.random() * pairs.length)];
+  game.hintIds = [pair[0].id, pair[1].id];
+  game.hintsUsed += 1;
+  game.score = Math.max(0, game.score - 30);
+  setMsg("💡 " + t("hintMsg") + " (" + animalName(pair[0].type) + ")");
+  sndSelect();
+  refreshTileStates(); updateChips();
+  setTimeout(function(){
+    if (game){ game.hintIds = []; refreshTileStates(); }
+  }, 2800);
+});
+function doShuffle(){
+  if (!game || game.finished || game.animating) return false;
+  if (game.shufflesLeft <= 0){ setMsg(t("shuffleNone")); sndBad(); return false; }
+  var assign = L.shuffledTypes(game.tiles, Math.random);
+  if (!assign){ setMsg(t("noHint")); return false; }
+  game.tiles.forEach(function(tile){
+    if (!tile.removed && assign[tile.id]){
+      tile.type = assign[tile.id];
+      var el = tileEl(tile.id);
+      if (el) el.innerHTML = tileFaceHTML(tile);
+    }
+  });
+  game.shufflesLeft -= 1;
+  game.shufflesUsed += 1;
+  game.score = Math.max(0, game.score - 80);
+  game.selectedId = null; game.hintIds = []; game.combo = 0;
+  setMsg("🔀 " + t("shuffled"));
+  clack(520, 0.16, 0.18);
+  refreshTileStates(); updateChips();
+  return true;
+}
+$("shuffleBtn").addEventListener("click", doShuffle);
+function doUndo(){
+  if (!game || game.finished || game.animating) return false;
+  var last = game.history.pop();
+  if (!last){ setMsg(t("undoNone")); sndBad(); return false; }
+  [last.a, last.b].forEach(function(id){
+    game.tiles[id].removed = false;
+    var el = tileEl(id);
+    if (el){
+      el.classList.remove("removing");
+      el.style.opacity = "";
+      if (el.getAnimations) el.getAnimations().forEach(function(an){ an.cancel(); });
+    }
+  });
+  game.score = Math.max(0, game.score - last.gained - 20);
+  game.combo = 0; game.selectedId = null; game.hintIds = [];
+  setMsg("↩️ " + t("undone"));
+  sndSelect();
+  refreshTileStates(); updateChips();
+  return true;
+}
+$("undoBtn").addEventListener("click", doUndo);
+$("restartBtn").addEventListener("click", function(){
+  if (!game) return;
+  startGame(game.diff, game.isDaily, game.isDaily ? game.seed : undefined, game.isDaily ? game.date : undefined);
+});
+$("backBtn").addEventListener("click", function(){
+  if (game && !game.finished && game.runningSince){
+    game.elapsed = elapsedSec(); game.runningSince = null;
+  }
+  renderMenu(); showScreen("menu");
+});
+$("continueBtn").addEventListener("click", function(){
+  if (!game) return;
+  refreshToday(false);
+  game.runningSince = Date.now();
+  showScreen("game");
+  renderBoard(); updateChips();
+});
+$("dailyBtn").addEventListener("click", function(){ startGame("easy", true); });
+$("stuckShuffleBtn").addEventListener("click", function(){
+  if (doShuffle()) closeOverlay("stuckOverlay");
+});
+$("stuckUndoBtn").addEventListener("click", function(){
+  if (doUndo()) closeOverlay("stuckOverlay");
+});
+$("stuckRestartBtn").addEventListener("click", function(){
+  closeOverlay("stuckOverlay");
+  if (game) startGame(game.diff, game.isDaily, game.isDaily ? game.seed : undefined, game.isDaily ? game.date : undefined);
+});
+$("winAgainBtn").addEventListener("click", function(){
+  closeOverlay("winOverlay");
+  if (game) startGame(game.diff, game.isDaily, game.isDaily ? game.seed : undefined, game.isDaily ? game.date : undefined);
+});
+$("winMenuBtn").addEventListener("click", function(){
+  closeOverlay("winOverlay");
+  renderMenu(); showScreen("menu");
+});
+$("winShareBtn").addEventListener("click", function(){
+  shareCard(game ? t("shareWinText", fmt(game.score), game.lastStars || 1) : null,
+            game ? game.score : null, game ? game.lastStars : null);
+});
+$("shareBtn").addEventListener("click", function(){ shareCard(null, null, null); });
+$("langBtn").addEventListener("click", function(){
+  save.lang = save.lang === "en" ? "zh" : "en";
+  persist(); renderMenu();
+  if (game && $("gameScreen").classList.contains("on")){
+    renderStaticText(); renderBoard(); updateChips(); setMsg(t("newGameMsg"));
+  }
+  sndSelect();
+});
+$("soundBtn").addEventListener("click", function(){
+  save.sound = !save.sound; persist(); renderStaticText();
+  if (save.sound) sndSelect();
+});
+
+/* ================= codex ================= */
+$("codexBtn").addEventListener("click", function(){
+  var met = L.ANIMALS.filter(function(a){ return (save.animals[a.id] || 0) > 0; }).length;
+  $("codexProgress").textContent = t("codexProgress", met, L.ANIMALS.length);
+  var grid = $("codexGrid");
+  grid.innerHTML = "";
+  L.ANIMALS.forEach(function(a){
+    var count = save.animals[a.id] || 0;
+    var card = document.createElement("div");
+    card.className = "animalCard" + (count ? "" : " locked");
+    var rarityLab = a.rarity === "rare" ? t("rarityRare") :
+                    a.rarity === "rainbow" ? t("rarityRainbow") : t("rarityCommon");
+    card.innerHTML = '<div class="face">' + animalSVG(a.id) + "</div>" +
+      '<div class="nm">' + esc(count ? animalName(a.id) : "？？？") + "</div>" +
+      '<span class="rarity ' + a.rarity + '">' + esc(rarityLab) + "</span>" +
+      '<div class="cnt">' + esc(count ? t("matchedCount", count) : t("notYet")) + "</div>";
+    grid.appendChild(card);
+  });
+  openOverlay("codexOverlay");
+});
+
+/* ================= calendar ================= */
+$("calBtn").addEventListener("click", function(){
+  refreshToday(false);
+  var now = new Date();
+  calCursor = {y: now.getFullYear(), m: now.getMonth()};
+  renderCalendar();
+  openOverlay("calOverlay");
+});
+$("calPrev").addEventListener("click", function(){
+  calCursor.m -= 1;
+  if (calCursor.m < 0){ calCursor.m = 11; calCursor.y -= 1; }
+  renderCalendar();
+});
+$("calNext").addEventListener("click", function(){
+  calCursor.m += 1;
+  if (calCursor.m > 11){ calCursor.m = 0; calCursor.y += 1; }
+  renderCalendar();
+});
+function renderCalendar(){
+  var streak = L.streakEffective(save.streak, todayStr);
+  $("calSummary").textContent = t("calSummary", streak, save.streak.freezes);
+  $("calLegend").textContent = t("calLegend");
+  var mile = $("mileRow");
+  mile.innerHTML = "";
+  [7,30,100,365].forEach(function(m){
+    var got = save.streak.milestones.indexOf(m) >= 0 || streak >= m;
+    var div = document.createElement("div");
+    div.className = "mile" + (got ? " got" : "");
+    div.innerHTML = (got ? "🏆" : "🔥") + " " + m + "<small>" + esc(t("mileDays", m)) + "</small>";
+    mile.appendChild(div);
+  });
+  var monthNames = save.lang === "zh"
+    ? ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"]
+    : ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  $("calMonth").textContent = calCursor.y + " · " + monthNames[calCursor.m];
+  var marks = {};
+  save.streak.checkins.forEach(function(c){ marks[c.d] = c.t; });
+  var first = new Date(calCursor.y, calCursor.m, 1);
+  var daysInMonth = new Date(calCursor.y, calCursor.m + 1, 0).getDate();
+  var grid = $("calGrid");
+  grid.innerHTML = "";
+  var dow = save.lang === "zh" ? ["日","一","二","三","四","五","六"]
+                               : ["Su","Mo","Tu","We","Th","Fr","Sa"];
+  dow.forEach(function(d){
+    var el = document.createElement("div");
+    el.className = "dow"; el.textContent = d; grid.appendChild(el);
+  });
+  for (var i = 0; i < first.getDay(); i++){
+    var blank = document.createElement("div");
+    blank.className = "calDay empty"; grid.appendChild(blank);
+  }
+  for (var day = 1; day <= daysInMonth; day++){
+    var ds = calCursor.y + "-" + (calCursor.m+1<10?"0":"") + (calCursor.m+1) + "-" + (day<10?"0":"") + day;
+    var cell = document.createElement("div");
+    cell.className = "calDay" + (ds === todayStr ? " today" : "") +
+      (marks[ds] === "check" ? " checked" : marks[ds] === "freeze" ? " frozen" : "");
+    var mark = marks[ds] === "check" ? "🔥" : marks[ds] === "freeze" ? "❄️" : "";
+    cell.innerHTML = "<span>" + day + '</span><span class="mark">' + mark + "</span>";
+    grid.appendChild(cell);
+  }
+}
+$("howBtn").addEventListener("click", function(){ openOverlay("howOverlay"); });
+
+/* ================= confetti petals ================= */
+function confetti(){
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var cv = $("confetti"), ctx = cv.getContext("2d");
+  cv.width = window.innerWidth; cv.height = window.innerHeight;
+  cv.style.display = "block";
+  var colors = ["#f4a9c9","#f9d976","#a5dd96","#a9d3f4","#ef7aa0"];
+  var parts = [];
+  for (var i = 0; i < 110; i++) parts.push({
+    x: Math.random()*cv.width, y: -30 - Math.random()*cv.height*0.4,
+    w: 7+Math.random()*8, vy: 2+Math.random()*3, vx: -1+Math.random()*2,
+    rot: Math.random()*Math.PI, vr: -0.08+Math.random()*0.16,
+    c: colors[i % colors.length]
+  });
+  var start = Date.now();
+  (function frame(){
+    var tNow = Date.now() - start;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    parts.forEach(function(p){
+      p.y += p.vy; p.x += p.vx + Math.sin((tNow/300) + p.rot) * 0.8; p.rot += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.c;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.w/2, p.w/3.2, 0, 0, Math.PI*2);
+      ctx.fill(); ctx.restore();
+    });
+    if (tNow < 2600) requestAnimationFrame(frame);
+    else { cv.style.display = "none"; ctx.clearRect(0,0,cv.width,cv.height); }
+  })();
+}
+
+/* ================= share card (canvas, no external links) ================= */
+function svgImage(id){
+  return new Promise(function(resolve){
+    var ns = ["http", ":", "//www.w3.org/2000/svg"].join("");
+    var svg = animalSVG(id).replace("<svg ", '<svg xmlns="' + ns + '" width="400" height="384" ');
+    var url = URL.createObjectURL(new Blob([svg], {type:"image/svg+xml"}));
+    var img = new Image();
+    img.onload = function(){ resolve({img:img, url:url}); };
+    img.onerror = function(){ resolve(null); };
+    img.src = url;
+  });
+}
+function shareCard(customText, gameScore, stars){
+  refreshToday(false);
+  var streak = L.streakEffective(save.streak, todayStr);
+  var text = customText || t("shareText", fmt(save.totalScore), streak);
+  var cv = document.createElement("canvas");
+  cv.width = 1080; cv.height = 1350;
+  var ctx = cv.getContext("2d");
+  var grad = ctx.createLinearGradient(0, 0, 0, 1350);
+  grad.addColorStop(0, "#eaf6e3"); grad.addColorStop(1, "#bfe3a8");
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.fillStyle = "#7fbf5f";
+  ctx.beginPath(); ctx.ellipse(540, 1420, 760, 320, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#2c3a26"; ctx.textAlign = "center";
+  ctx.font = "900 84px system-ui, sans-serif";
+  ctx.fillText("Animal Match Garden", 540, 150);
+  ctx.font = "800 56px system-ui, sans-serif"; ctx.fillStyle = "#2f7d32";
+  ctx.fillText("動物連連看", 540, 232);
+  var ids = ["panda","cat","rabbit","fox","unicorn"];
+  Promise.all(ids.map(svgImage)).then(function(imgs){
+    imgs.forEach(function(res, i){
+      if (!res) return;
+      var x = 70 + i * 196, y = i === 2 ? 300 : 340;
+      ctx.fillStyle = "#fffdf4";
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x, y, 176, 200, 28); else ctx.rect(x, y, 176, 200);
+      ctx.fill();
+      ctx.strokeStyle = "#d9c9a3"; ctx.lineWidth = 5; ctx.stroke();
+      ctx.drawImage(res.img, x + 14, y + 18, 148, 142);
+      URL.revokeObjectURL(res.url);
+    });
+    ctx.fillStyle = "#2c3a26";
+    if (gameScore != null){
+      ctx.font = "900 64px system-ui, sans-serif";
+      ctx.fillText(t("scoreLab") + "  " + fmt(gameScore), 540, 700);
+      ctx.font = "900 92px system-ui, sans-serif"; ctx.fillStyle = "#e8a20c";
+      ctx.fillText("★".repeat(stars || 1) + "☆".repeat(3 - (stars || 1)), 540, 820);
+    } else {
+      ctx.font = "800 48px system-ui, sans-serif"; ctx.fillStyle = "#64755c";
+      ctx.fillText(t("totalScore"), 540, 680);
+      ctx.font = "900 130px system-ui, sans-serif"; ctx.fillStyle = "#d98a12";
+      ctx.fillText(fmt(save.totalScore), 540, 815);
+    }
+    ctx.font = "900 58px system-ui, sans-serif"; ctx.fillStyle = "#2c3a26";
+    ctx.fillText("🔥 " + streak + " · " + t("streak"), 540, 950);
+    ctx.font = "700 42px system-ui, sans-serif"; ctx.fillStyle = "#3c5a34";
+    ctx.fillText(save.lang === "zh" ? "配對動物 · 清空花園" : "Match the animals · Clear the garden", 540, 1060);
+    function copyTextOnly(){
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(
+          function(){ toast(t("copiedText")); },
+          function(){ toast(t("shareFailed")); });
+      } else toast(t("shareFailed"));
+    }
+    cv.toBlob(function(blob){
+      if (!blob){ copyTextOnly(); return; }
+      var file = null;
+      try { file = new File([blob], "animal-match-garden.png", {type:"image/png"}); }
+      catch(e){ file = null; }
+      function fallback(){
+        var downloaded = false;
+        try {
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "animal-match-garden.png";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+          downloaded = true;
+        } catch(e){ downloaded = false; }
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(
+            function(){ toast(downloaded ? t("copied") : t("copiedText")); },
+            function(){ toast(downloaded ? t("downloaded") : t("shareFailed")); });
+        } else toast(downloaded ? t("downloaded") : t("shareFailed"));
+      }
+      var canShareFile = false;
+      try { canShareFile = !!(file && navigator.canShare && navigator.canShare({files:[file]})); }
+      catch(e){ canShareFile = false; }
+      if (canShareFile){
+        navigator.share({files:[file], text:text}).catch(function(err){
+          if (err && err.name === "AbortError") return; /* user cancelled: say nothing */
+          fallback();
+        });
+      } else if (navigator.share){
+        navigator.share({text:text}).catch(function(err){
+          if (err && err.name === "AbortError") return;
+          fallback();
+        });
+      } else fallback();
+    }, "image/png");
+  });
+}
+
+/* ================= timer & lifecycle ================= */
+setInterval(function(){
+  refreshToday(true); /* catches midnight while the page stays open */
+  if (game && !game.finished && $("gameScreen").classList.contains("on"))
+    $("chipTime").textContent = fmtTime(elapsedSec());
+}, 500);
+document.addEventListener("visibilitychange", function(){
+  if (!document.hidden) refreshToday(true);
+  if (!game || game.finished) return;
+  if (document.hidden && game.runningSince){
+    game.elapsed = elapsedSec(); game.runningSince = null;
+  } else if (!document.hidden && !game.runningSince &&
+             $("gameScreen").classList.contains("on")){
+    game.runningSince = Date.now();
+  }
+});
+/* Another tab saved: adopt its state (merging any unsynced local delta)
+   instead of letting this tab's stale copy overwrite it later. Adoption
+   runs inside the same save transaction lock and re-reads the current
+   stored save there, so it can neither interleave with a queued local
+   save nor merge from a superseded storage-event snapshot. */
+window.addEventListener("storage", function(e){
+  if (e.key !== L.SAVE_KEY) return;
+  withSaveLock(function(){
+    var langBefore = save.lang;
+    var stored = readStored();
+    if (stored.state === "empty"){ /* cleared elsewhere: respect it, don't resurrect */
+      save = L.defaultSave(); baseSave = L.cloneSave(save); saveBlocked = false;
+      clearSaveWarn();
+    } else if (stored.state === "blocked"){
+      saveBlocked = true; showSaveWarn("saveBlocked"); toast(t("saveBlocked")); return;
+    } else if (stored.state === "ok"){
+      var theirs = stored.save;
+      save = sameSave(save, baseSave)
+        ? theirs : L.mergeSaves(baseSave, save, theirs);
+      baseSave = L.cloneSave(theirs);
+      saveBlocked = false;
+      if (!sameSave(save, theirs)) persist();
+      else clearSaveWarn(); /* another tab's write already covers us */
+    } else return; /* storage unavailable: keep the live state */
+    refreshToday(false);
+    applyTheme();
+    if ($("menuScreen").classList.contains("on")) renderMenu();
+    else if (game){
+      if (save.lang !== langBefore){ renderStaticText(); renderBoard(); }
+      updateChips();
+    }
+  }).then(function(){}, function(){});
+});
+
+/* ================= init ================= */
+renderMenu();
+showScreen("menu");
+if (saveBlocked){ showSaveWarn("saveBlocked"); toast(t("saveBlocked")); }
+</script>
+</body>
+</html>
