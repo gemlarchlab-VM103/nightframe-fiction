@@ -8,7 +8,7 @@ const en=document.documentElement.lang==='en',t=(zh,eng)=>en?eng:zh;
 const el=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};
 const btn=(text)=>{const b=el('button',text);b.type='button';return b};
 let token='',state=null,busy=false,signinLoaded=false;
-const row=el('div');row.className='nf-engage-row';const like=btn(t('♡ 按讚','♡ Like')),follow=btn(t('＋ 訂閱','＋ Follow')),bell=btn(t('🔕 更新提醒','🔕 Update alerts')),sign=btn(t('使用 Google 登入','Sign in with Google')),logout=btn(t('登出','Sign out')),remove=btn(t('清除我的互動紀錄','Delete my interactions'));logout.hidden=true;remove.hidden=true;
+const row=el('div');row.className='nf-engage-row';const like=btn(t('♡ 按讚','♡ Like')),follow=btn(t('＋ 訂閱','＋ Follow')),bell=btn(t('🔕 更新提醒','🔕 Update alerts')),sign=btn(t('使用 Google 登入','Sign in with Google')),logout=btn(t('登出','Sign out')),remove=btn(t('清除全站互動紀錄','Delete all site interactions'));logout.hidden=true;remove.hidden=true;
 const loginBox=el('div'),status=el('p');status.setAttribute('role','status');
 const count=el('p',t('正在讀取讚數…','Loading likes…'));count.setAttribute('aria-live','polite');
 const note=el('p',t('閱讀與遊玩不需登入。按讚及訂閱以 Google 帳號去重，可取消；計算的是帳號數，不等於獨立真人數。Google 登入憑證僅於當頁短暫用於核對，不保存姓名或電子郵件。資料庫保存去識別帳號鍵與互動狀態，可取消或清除。站內更新清單不等同背景推播；真正通知尚未啟用。','Reading and playing do not require sign-in. Likes and follows are per Google account, reversible; counts are not unique humans. The Google credential is used transiently on this page to verify identity; names and email addresses are not stored. Pseudonymous keys and interactions can be deleted. The on-site list is not background push; notifications are not yet enabled.'));
