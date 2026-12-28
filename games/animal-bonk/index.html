@@ -1,2 +1,1819 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>NightFrame Studio｜遊戲館暫停開放</title><style>html{color-scheme:dark}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111827;color:#eef2ff;font:16px/1.7 system-ui,sans-serif}main{box-sizing:border-box;width:min(92%,42rem);padding:2rem;border:1px solid #475569;border-radius:20px;background:#1e293b}h1{line-height:1.4;font-size:1.65rem}p{color:#cbd5e1}a{color:#a5d8ff;text-decoration:underline}small{color:#94a3b8}</style></head><body><main><small>NightFrame Studio · Game Hall</small><h1>遊戲館暫停開放</h1><p>我們正在進行遊戲名稱、素材來源及發行權利的確認。公開試玩與安裝暫停，既有裝置的本機存檔不會由本站清除。</p><p lang="en">The game hall is temporarily closed while we review titles, asset provenance, and publication rights. Existing local saves are not cleared by this page.</p><p><a href="/nightframe-fiction/">返回 NightFrame Studio / Home</a></p></main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="/nightframe-fiction/games/icons/animal-bonk-192.png"><link rel="apple-touch-icon" href="/nightframe-fiction/games/icons/animal-bonk-180.png">
+<title>NF Animal Bonk · 動物打地鼠</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --bg1:#bfe8ff;--bg2:#e8f9d8;--card:#ffffffee;--ink:#24351c;--muted:#5d7350;
+    --green:#3f9e2c;--green-d:#2c7a1e;--soil:#8a5a33;--soil-d:#5f3c20;--gold:#ffb400;
+    --red:#e5484d;--chip:#f0f7e4;--line:#d8e8c4;--shadow:0 10px 28px rgba(46,90,30,.18);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg1:#10233a;--bg2:#17301c;--card:#1d2b1fee;--ink:#eef7e2;--muted:#b5c9a4;
+      --chip:#2a3d27;--line:#3a5233;--shadow:0 10px 28px rgba(0,0,0,.45)}
+  }
+  html,body{margin:0;padding:0}
+  body{
+    font-family:ui-rounded,"Avenir Next Rounded","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    color:var(--ink);min-height:100vh;
+    background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 46%,#9ed97a 100%);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  @media (prefers-color-scheme:dark){body{background:linear-gradient(180deg,var(--bg1),var(--bg2) 60%,#22401f)}}
+  .wrap{max-width:880px;margin:0 auto;padding:14px 14px 34px}
+  button{font-family:inherit;cursor:pointer;min-height:36px}
+  /* ---------- top bar ---------- */
+  .topbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);
+    border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px;box-shadow:var(--shadow)}
+  .pill .flame{font-size:19px;filter:drop-shadow(0 2px 3px rgba(255,120,0,.5))}
+  .pill small{color:var(--muted);font-weight:700}
+  .spacer{flex:1}
+  .iconbtn{background:var(--card);border:2px solid var(--line);color:var(--ink);border-radius:999px;
+    padding:6px 14px;font-weight:800;font-size:14px;box-shadow:var(--shadow)}
+  .iconbtn:active{transform:scale(.95)}
+  .lang-btn{background:var(--green);border:2px solid var(--green-d);color:#fff;border-radius:999px;
+    padding:8px 18px;font-weight:900;font-size:16px;min-height:42px;box-shadow:var(--shadow);
+    letter-spacing:.02em;white-space:nowrap}
+  .lang-btn:active{transform:scale(.95)}
+  .lang-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .intro-lang-row{display:flex;justify-content:flex-end;margin-bottom:2px}
+  .intro-lang-row .lang-btn{padding:7px 16px;font-size:15px;min-height:40px}
+  /* ---------- title / totals ---------- */
+  .title{text-align:center;margin:10px 0 2px}
+  .title h1{margin:0;font-size:clamp(34px,8vw,54px);font-weight:900;letter-spacing:.5px;line-height:1.05;
+    color:#2c7a1e;text-shadow:0 3px 0 #ffffffcc,0 6px 14px rgba(46,90,30,.25)}
+  @media (prefers-color-scheme:dark){.title h1{color:#a8e063;text-shadow:0 3px 0 rgba(0,0,0,.4)}}
+  .title p{margin:4px 0 0;color:var(--muted);font-weight:700;font-size:15px}
+  .totals{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+  .total-card{background:var(--card);border:2px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+    padding:10px 20px;text-align:center;min-width:150px}
+  .total-card.hero{border-color:var(--gold);background:linear-gradient(180deg,#fff8e1,var(--card))}
+  @media (prefers-color-scheme:dark){.total-card.hero{background:linear-gradient(180deg,#4a3a10,var(--card))}}
+  .total-card .num{font-size:34px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+  .total-card.hero .num{font-size:42px;color:#d98e00}
+  .total-card .lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+  /* ---------- mode + HUD ---------- */
+  .modes{display:flex;gap:8px;justify-content:center;margin:16px 0 10px;flex-wrap:wrap}
+  .mode-btn{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+    padding:9px 18px;font-weight:900;font-size:15px;box-shadow:var(--shadow)}
+  .mode-btn.on{background:var(--green);border-color:var(--green-d);color:#fff}
+  .mode-btn:disabled{opacity:.55;cursor:default}
+  .hud{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:stretch}
+  .hud .cell{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px 16px;
+    text-align:center;min-width:96px;box-shadow:var(--shadow)}
+  .hud .v{font-size:26px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+  .hud .k{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .hud .combo-cell .v{color:#e8730c}
+  .combo-bar{height:5px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}
+  .combo-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb400,#ff6a00);border-radius:3px}
+  .timebar{max-width:640px;margin:10px auto 0;height:14px;border-radius:8px;background:var(--card);
+    border:2px solid var(--line);overflow:hidden}
+  .timebar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#57c93e,#2c7a1e);
+    border-radius:6px;transition:width .12s linear}
+  .timebar.low i{background:linear-gradient(90deg,#ffb400,#e5484d)}
+  /* ---------- board ---------- */
+  .board-wrap{position:relative;max-width:640px;margin:12px auto 0}
+  .board{position:relative;border-radius:26px;padding:34px 16px 20px;overflow:hidden;touch-action:none;
+    background:
+      radial-gradient(ellipse 340px 90px at 18% 0%,rgba(255,255,255,.55),transparent 70%),
+      linear-gradient(180deg,#a5dd8e 0%,#7cc75e 34%,#5cab42 100%);
+    border:3px solid #4c9433;box-shadow:var(--shadow),inset 0 -18px 30px rgba(30,80,20,.25);
+    cursor:none;user-select:none;-webkit-user-select:none}
+  @media (prefers-color-scheme:dark){.board{background:linear-gradient(180deg,#3d6b34,#2c5525 40%,#22451d);border-color:#2c5525}}
+  .board.shake{animation:shake .35s}
+  @keyframes shake{0%,100%{transform:translate(0)}20%{transform:translate(-6px,2px)}40%{transform:translate(6px,-2px)}60%{transform:translate(-4px,-1px)}80%{transform:translate(4px,1px)}}
+  .fence{position:absolute;top:6px;left:10px;right:10px;height:22px;pointer-events:none;opacity:.9;
+    background:
+      repeating-linear-gradient(90deg,#c98d54 0 14px,transparent 14px 44px),
+      linear-gradient(180deg,transparent 8px,#b57a42 8px 13px,transparent 13px);
+    border-radius:4px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;position:relative;z-index:2}
+  .hole{position:relative;border:0;background:none;padding:0;height:118px;min-height:118px;cursor:none}
+  .board.advanced .hole{height:96px;min-height:96px}
+  .pit{position:absolute;left:2%;right:2%;bottom:8px;top:6px;overflow:hidden;border-radius:0 0 50% 50%/0 0 26px 26px}
+  .char{position:absolute;left:50%;bottom:21px;width:82%;max-width:104px;transform:translate(-50%,112%);
+    transition:transform .16s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+  .char svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+  .hole.up .char{transform:translate(-50%,0)}
+  .hole.dizzy .char{transform:translate(-50%,6%) rotate(-4deg)}
+  .hole.sink .char{transform:translate(-50%,112%);transition-duration:.22s}
+  .mound{position:absolute;left:0;right:0;bottom:0;height:44px;pointer-events:none;z-index:3}
+  .mound::before{content:"";position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(ellipse at 50% 32%,#2e1c0e 0 34%,#54351a 42%,var(--soil) 58%,#a06a3a 82%,#7c4f26 100%);
+    box-shadow:inset 0 6px 10px rgba(0,0,0,.55),0 4px 6px rgba(40,70,20,.35)}
+  .mound::after{content:"";position:absolute;left:8%;right:8%;bottom:-3px;height:14px;border-radius:50%;
+    background:radial-gradient(ellipse at 50% 0%,rgba(90,160,60,.0),rgba(60,120,40,.45));}
+  .carrot-deco{position:absolute;z-index:1;pointer-events:none;font-size:0}
+  .stars{position:absolute;left:50%;top:2px;transform:translateX(-50%);z-index:5;pointer-events:none;
+    display:none;width:90px;height:34px}
+  .hole.dizzy .stars{display:block}
+  .stars span{position:absolute;font-size:19px;color:#ffd21f;text-shadow:0 1px 2px rgba(0,0,0,.4);
+    animation:orbit .7s linear infinite}
+  .stars span:nth-child(1){left:2px;top:12px;animation-delay:0s}
+  .stars span:nth-child(2){left:36px;top:0;animation-delay:.23s}
+  .stars span:nth-child(3){right:2px;top:12px;animation-delay:.46s}
+  @keyframes orbit{0%{transform:translateY(0) rotate(0) scale(1)}50%{transform:translateY(-9px) rotate(40deg) scale(1.25)}100%{transform:translateY(0) rotate(0) scale(1)}}
+  .float-score{position:absolute;z-index:8;font-weight:900;font-size:24px;pointer-events:none;
+    text-shadow:0 2px 0 rgba(255,255,255,.85),0 3px 6px rgba(0,0,0,.3);animation:floatUp .85s ease-out forwards;
+    transform:translate(-50%,-50%)}
+  @keyframes floatUp{0%{opacity:0;margin-top:8px}15%{opacity:1}100%{opacity:0;margin-top:-52px}}
+  .puff{position:absolute;z-index:7;pointer-events:none;width:70px;height:70px;border-radius:50%;
+    transform:translate(-50%,-50%);animation:puff .45s ease-out forwards}
+  @keyframes puff{0%{opacity:.95;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(-50%,-70%) scale(1.5)}}
+  .hammer{position:absolute;z-index:20;width:74px;height:74px;pointer-events:none;left:0;top:0;
+    transform:translate(-18%,-78%) rotate(18deg);transform-origin:32% 82%;opacity:0;transition:opacity .15s}
+  .hammer.show{opacity:1}
+  .hammer.bonk{animation:bonk .18s ease-out}
+  @keyframes bonk{0%{transform:translate(-18%,-78%) rotate(18deg)}45%{transform:translate(-18%,-70%) rotate(-38deg)}100%{transform:translate(-18%,-78%) rotate(18deg)}}
+  .hammer svg{width:100%;height:100%;filter:drop-shadow(0 5px 5px rgba(0,0,0,.3))}
+  /* overlay on board */
+  .overlay{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;
+    background:rgba(24,48,16,.45);backdrop-filter:blur(2px);border-radius:26px;padding:16px}
+  .overlay.hidden{display:none}
+  .panel{background:var(--card);border:3px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+    padding:22px 24px;text-align:center;max-width:420px;width:100%;position:relative;max-height:100%;overflow-y:auto}
+  .panel h2{margin:0 0 6px;font-size:30px;font-weight:900}
+  .panel p{margin:6px 0;color:var(--muted);font-weight:700;line-height:1.5}
+  .big-btn{display:inline-block;border:0;border-radius:999px;padding:14px 38px;font-size:21px;font-weight:900;
+    color:#fff;background:linear-gradient(180deg,#57c93e,#2c7a1e);box-shadow:0 6px 0 #1e5a13,0 12px 20px rgba(44,122,30,.35);
+    margin-top:12px;min-height:52px}
+  .big-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #1e5a13}
+  .ghost-btn{display:inline-block;border:2px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:11px 24px;font-size:16px;font-weight:900;margin-top:12px;min-height:48px}
+  .btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .record-badge{display:none;background:linear-gradient(90deg,#ffb400,#ff6a00);color:#fff;font-weight:900;
+    border-radius:999px;padding:6px 18px;font-size:17px;margin:8px auto 2px;width:fit-content;
+    animation:pop .5s cubic-bezier(.34,1.8,.64,1)}
+  .record-badge.show{display:block}
+  @keyframes pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
+  .final-score{font-size:58px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+  .star-row{font-size:38px;letter-spacing:6px;line-height:1.2}
+  .star-row .off{opacity:.25;filter:grayscale(1)}
+  .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .confetti span{position:absolute;top:-24px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(460px) rotate(560deg);opacity:.9}}
+  .share-preview{max-width:230px;width:70%;border-radius:14px;border:2px solid var(--line);margin-top:10px;display:none}
+  /* ---------- sections below ---------- */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:22px auto 0}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px 18px}
+  .card.wide{grid-column:1/-1}
+  .card h3{margin:0 0 8px;font-size:19px;font-weight:900}
+  .card p{margin:6px 0;color:var(--muted);font-weight:600;line-height:1.55;font-size:14.5px}
+  .daily-stars{font-size:26px;letter-spacing:4px}
+  .daily-stars .off{opacity:.25;filter:grayscale(1)}
+  .streak-head{display:flex;align-items:center;gap:12px}
+  .streak-flame{font-size:44px;line-height:1;filter:drop-shadow(0 3px 5px rgba(255,120,0,.55))}
+  .streak-num{font-size:38px;font-weight:900;line-height:1}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+  .cal .dow{text-align:center;font-size:11px;font-weight:800;color:var(--muted);padding:2px 0}
+  .cal .day{text-align:center;font-size:13px;font-weight:700;padding:6px 0;border-radius:9px;background:var(--chip);color:var(--muted)}
+  .cal .day.done{background:#ffe3b3;color:#8a4d00}
+  .cal .day.frozen{background:#d3ecff;color:#155a8a}
+  .cal .day.today{outline:2.5px solid var(--green);outline-offset:-2px;color:var(--ink)}
+  .cal .day.blank{background:transparent}
+  .miles{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .mile{font-size:12.5px;font-weight:800;border-radius:999px;padding:5px 11px;background:var(--chip);color:var(--muted);border:2px solid var(--line)}
+  .mile.got{background:#fff0c9;color:#8a5a00;border-color:var(--gold)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .legend .item{text-align:center;width:104px}
+  .legend .art{height:78px;display:flex;align-items:flex-end;justify-content:center}
+  .legend .art svg{height:78px;width:auto}
+  .legend .cap{font-size:13px;font-weight:800;line-height:1.35;margin-top:2px}
+  .legend .cap small{display:block;color:var(--muted);font-weight:700}
+  .codex{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .codex .slot{background:var(--chip);border:2px solid var(--line);border-radius:16px;padding:10px 6px 8px;text-align:center}
+  .codex .slot .art{height:74px;display:flex;align-items:flex-end;justify-content:center}
+  .codex .slot .art svg{height:74px;width:auto}
+  .codex .slot.locked .art svg{filter:brightness(0) opacity(.32)}
+  .codex .nm{font-size:13.5px;font-weight:900;margin-top:3px}
+  .codex .meta{font-size:11.5px;color:var(--muted);font-weight:700}
+  .rarity{font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+  .rarity.common{color:#4c9433}.rarity.rare{color:#2470c9}.rarity.legendary{color:#d98e00}
+  .foot{text-align:center;color:var(--muted);font-weight:700;font-size:13px;margin-top:22px;line-height:1.6}
+  /* ---------- intro modal / countdown / penalty toast ---------- */
+  .modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
+    background:rgba(20,40,14,.55);backdrop-filter:blur(3px);padding:14px;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .modal.hidden{display:none}
+  .modal .panel{max-width:520px;max-height:92vh;text-align:left}
+  .modal .panel h2{text-align:center}
+  .modal .story{text-align:center}
+  .intro-grid{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 0 4px}
+  .intro-grid .item{text-align:center;width:88px}
+  .intro-grid .art{height:66px;display:flex;align-items:flex-end;justify-content:center}
+  .intro-grid .art svg{height:66px;width:auto}
+  .intro-grid .cap{font-size:12.5px;font-weight:800;line-height:1.35;margin-top:2px}
+  .intro-grid .cap small{display:block;color:var(--muted);font-weight:700}
+  .intro-grid .item.no .cap{color:#c22f36}
+  .intro-rules{margin:10px 0 0;padding-left:22px;color:var(--ink);font-weight:700;line-height:1.65;font-size:15px}
+  .intro-warn{margin-top:12px;background:#fff0f0;border:2px solid #ffb3b8;color:#8a1f28;border-radius:14px;
+    padding:10px 14px;font-weight:900;line-height:1.55;font-size:15px;text-align:center}
+  @media (prefers-color-scheme:dark){.intro-warn{background:#3d1d22;border-color:#7a3540;color:#ffc9ce}}
+  .modal .btn-row{margin-top:6px}
+  .count-overlay{position:absolute;inset:0;z-index:32;display:flex;align-items:center;justify-content:center;
+    background:rgba(24,48,16,.35);border-radius:26px;pointer-events:none}
+  .count-overlay.hidden{display:none}
+  .count-num{font-size:110px;font-weight:900;color:#fff;line-height:1;
+    text-shadow:0 5px 0 rgba(44,122,30,.8),0 10px 26px rgba(0,0,0,.4);animation:pop .45s cubic-bezier(.34,1.8,.64,1)}
+  .count-warn{position:absolute;left:10px;right:10px;bottom:12px;text-align:center;
+    background:#c22f36;color:#fff;font-weight:900;font-size:clamp(16px,4.4vw,21px);
+    border-radius:999px;padding:11px 14px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  .penalty-toast{position:absolute;left:50%;top:40px;transform:translateX(-50%);z-index:40;
+    background:#c22f36;color:#fff;font-weight:900;font-size:clamp(14px,3.8vw,18px);
+    border-radius:999px;padding:10px 18px;box-shadow:0 8px 22px rgba(0,0,0,.4);display:none;pointer-events:none;
+    max-width:94%;width:max-content;text-align:center;line-height:1.4}
+  .penalty-toast.show{display:block;animation:pop .35s cubic-bezier(.34,1.8,.64,1)}
+  @media (max-width:560px){
+    .wrap{padding:10px 10px 30px}
+    #langBtn{margin-left:auto}
+    .cards{grid-template-columns:1fr}
+    .codex{grid-template-columns:repeat(3,1fr)}
+    .hole{height:104px;min-height:104px}
+    .board.advanced .hole{height:88px;min-height:88px}
+    .board{padding:32px 10px 16px}
+    .hud .cell{min-width:78px;padding:6px 10px}
+    .hud .v{font-size:22px}
+    .totals{flex-wrap:nowrap;gap:7px}
+    .total-card{flex:1;min-width:0;padding:8px 6px}
+    .total-card .num{font-size:23px}.total-card.hero .num{font-size:28px}
+    .total-card .lbl{font-size:9.5px;letter-spacing:.04em}
+    .mode-btn{padding:8px 13px;font-size:14px}
+    .title h1{font-size:36px}
+    .hammer{width:62px;height:62px}
+    .panel{padding:16px 16px}
+    .panel h2{font-size:26px}
+    .final-score{font-size:46px}
+    .overlay{padding:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .stars span,.confetti span{animation:none}
+    .char{transition-duration:.05s}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="pill" id="streakPill"><span class="flame">🔥</span><span id="streakPillNum">0</span><small data-i18n="dayStreak">day streak</small></span>
+    <span class="pill" id="freezePill" title="Streak freeze">🧊 <span id="freezeNum">0</span></span>
+    <span class="spacer"></span>
+    <button class="iconbtn" id="howBtn">❓ <span data-i18n="howBtn">How to play</span></button>
+    <button class="iconbtn" id="soundBtn" aria-label="Sound on/off">🔊</button>
+    <button class="lang-btn" id="langBtn" aria-label="Switch to Chinese">🌐 中文</button>
+  </div>
+
+  <div class="title">
+    <h1 id="gameTitle">NF Animal Bonk</h1>
+    <p data-i18n="tagline">Bonk the carrot-stealing critters — the bunny owns the garden, don't hit her!</p>
+  </div>
+
+  <div class="totals">
+    <div class="total-card hero">
+      <div class="num" id="cumulativeNum">0</div>
+      <div class="lbl" data-i18n="lifetimeTotal">Lifetime total points</div>
+    </div>
+    <div class="total-card">
+      <div class="num" id="bestNum">0</div>
+      <div class="lbl" data-i18n="bestScore">Best score</div>
+    </div>
+    <div class="total-card">
+      <div class="num" id="gamesNum">0</div>
+      <div class="lbl" data-i18n="roundsPlayed">Rounds played</div>
+    </div>
+  </div>
+
+  <div class="modes" role="tablist" aria-label="Mode">
+    <button class="mode-btn on" data-mode="classic" data-i18n="modeClassic">Classic 3×3</button>
+    <button class="mode-btn" data-mode="advanced" data-i18n="modeAdvanced">Advanced 12 holes</button>
+    <button class="mode-btn" data-mode="daily" data-i18n="modeDaily">📅 Daily Challenge</button>
+  </div>
+
+  <div class="hud">
+    <div class="cell"><div class="v" id="scoreVal">0</div><div class="k" data-i18n="score">Score</div></div>
+    <div class="cell"><div class="v" id="timeVal">60</div><div class="k" data-i18n="seconds">Seconds</div></div>
+    <div class="cell combo-cell"><div class="v" id="comboVal">×1</div><div class="k"><span data-i18n="combo">Combo</span> <span id="comboCount"></span></div>
+      <div class="combo-bar"><i id="comboBar"></i></div></div>
+    <div class="cell"><div class="v" id="bonkVal">0</div><div class="k" data-i18n="bonks">Bonks</div></div>
+  </div>
+  <div class="timebar" id="timeBarWrap"><i id="timeBar"></i></div>
+
+  <div class="board-wrap">
+    <div class="board" id="board">
+      <div class="fence"></div>
+      <div class="grid" id="grid"></div>
+      <div class="hammer" id="hammer" aria-hidden="true"></div>
+      <div class="overlay" id="startOverlay">
+        <div class="panel">
+          <h2 id="startTitle">Ready?</h2>
+          <p id="startDesc"></p>
+          <button class="big-btn" id="startBtn" data-i18n="start">▶ Start · 60s</button>
+          <p id="dailyNote" style="display:none"></p>
+        </div>
+      </div>
+      <div class="overlay hidden" id="overOverlay">
+        <div class="panel">
+          <div class="confetti" id="confetti"></div>
+          <h2 data-i18n="timesUp">Time's up!</h2>
+          <div class="record-badge" id="recordBadge" data-i18n="newRecord">🏆 NEW RECORD!</div>
+          <div class="final-score" id="finalScore">0</div>
+          <div class="star-row" id="finalStars" style="display:none"></div>
+          <p id="finalDetail"></p>
+          <p id="finalStreak"></p>
+          <div class="btn-row">
+            <button class="big-btn" id="againBtn" data-i18n="playAgain">↻ Play again</button>
+            <button class="ghost-btn" id="shareBtn" data-i18n="shareCard">🎴 Share card</button>
+          </div>
+          <img class="share-preview" id="sharePreview" alt="Share card preview">
+          <div class="btn-row" id="shareRow" style="display:none">
+            <button class="ghost-btn" id="nativeShareBtn" data-i18n="shareNative">📤 Share…</button>
+            <button class="ghost-btn" id="downloadBtn" data-i18n="downloadPng">⬇ Download PNG</button>
+            <button class="ghost-btn" id="copyBtn" data-i18n="copyText">📋 Copy text</button>
+          </div>
+          <p id="shareMsg"></p>
+        </div>
+      </div>
+      <div class="count-overlay hidden" id="countOverlay">
+        <div class="count-num" id="countNum">3</div>
+        <div class="count-warn" id="countWarn">🐰 Don't bonk the bunny! 🦨 Don't bonk the skunk!</div>
+      </div>
+      <div class="penalty-toast" id="penaltyToast" role="alert"></div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="introModal" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="panel">
+      <div class="intro-lang-row"><button class="lang-btn" id="introLangBtn" aria-label="Switch to Chinese">🌐 中文</button></div>
+      <h2 id="introTitle">🥕 How to play</h2>
+      <p class="story" id="introStory"></p>
+      <div class="intro-grid" id="introGrid"></div>
+      <ul class="intro-rules" id="introRules"></ul>
+      <div class="intro-warn" id="introWarn"></div>
+      <div class="btn-row"><button class="big-btn" id="introCloseBtn">Got it — let's play!</button></div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3 data-i18n="dailyTitle">📅 Daily Challenge</h3>
+      <p id="dailyInfo"></p>
+      <div class="daily-stars" id="dailyStars"></div>
+      <p id="dailyBest"></p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="streakTitle">🔥 Check-in streak</h3>
+      <div class="streak-head">
+        <div class="streak-flame">🔥</div>
+        <div>
+          <div class="streak-num"><span id="streakNum">0</span> <span style="font-size:16px" data-i18n="days">days</span></div>
+          <p style="margin:2px 0" id="streakHint"></p>
+        </div>
+      </div>
+      <div class="cal" id="calendar"></div>
+      <div class="miles" id="milestones"></div>
+      <p id="freezeInfo"></p>
+    </div>
+    <div class="card wide">
+      <h3 data-i18n="howTitle">How to play</h3>
+      <div class="legend" id="legend"></div>
+      <p data-i18n="howText" style="text-align:center"></p>
+    </div>
+    <div class="card wide">
+      <h3><span data-i18n="codexTitle">📖 Animal Codex</span> · <span id="codexCount"></span></h3>
+      <p data-i18n="codexHint"></p>
+      <div class="codex" id="codex"></div>
+    </div>
+  </div>
+
+  <p class="foot" data-i18n="foot"></p>
+</div>
+<script>
+"use strict";
+/* ================= NF Animal Bonk — original program-drawn art, zero external assets ================= */
+var SAVE_KEY = "nightframe.animal-bonk.save.v1";
+var LEGACY_SAVE_KEY = "nightframe." + ["gob","lin"].join("") + "-bonk.save.v1"; /* pre-retheme save, migrated on load */
+var GAME_MS = 60000;
+
+var VARIANTS = [
+  {id:"sprout",  en:"Sprout Hamster", zh:"嫩芽倉鼠",     rarity:"common",    fur:"#8a9a5b", belly:"#e6eecb", hat:"helmet", hatColor:"#3f9e2c", weight:16},
+  {id:"carrot",  en:"Carrot Hamster", zh:"蘿蔔倉鼠", rarity:"common",    fur:"#a9744f", belly:"#f3dfc2", hat:"cap",    hatColor:"#f2762e", weight:16},
+  {id:"muddy",   en:"Muddy Marmot",   zh:"泥巴土撥鼠",   rarity:"common",    fur:"#7a5a3a", belly:"#e8d3ae", hat:"beanie", hatColor:"#8a5a33", weight:15},
+  {id:"daisy",   en:"Daisy Hedgehog", zh:"雛菊刺蝟",     rarity:"common",    fur:"#9c8a70", belly:"#f7ecd2", hat:"flower", hatColor:"#ff8fb3", weight:14},
+  {id:"berry",   en:"Berry Squirrel", zh:"莓果松鼠",     rarity:"common",    fur:"#8e6bb5", belly:"#eadff7", hat:"cap",    hatColor:"#6d3fa0", weight:14},
+  {id:"sunny",   en:"Sunny Marmot",   zh:"晴天土撥鼠",     rarity:"common",    fur:"#c2a15c", belly:"#fbeecb", hat:"straw",  hatColor:"#f2c94c", weight:13},
+  {id:"frost",   en:"Frost Hamster",  zh:"霜霜倉鼠",     rarity:"rare",      fur:"#7fb3d9", belly:"#e3f2fc", hat:"beanie", hatColor:"#2470c9", weight:6},
+  {id:"ember",   en:"Ember Squirrel", zh:"火苗松鼠",     rarity:"rare",      fur:"#c95f4a", belly:"#fbe0d3", hat:"helmet", hatColor:"#e5484d", weight:6},
+  {id:"shadow",  en:"Shadow Mole",    zh:"夜影鼴鼠",     rarity:"rare",      fur:"#4a4a63", belly:"#c9c9dd", hat:"hood",   hatColor:"#2e2e44", weight:5},
+  {id:"guard",   en:"Guard Marmot",   zh:"衛兵土撥鼠", rarity:"rare",      fur:"#6b8e5a", belly:"#eef3d8", hat:"helmet", hatColor:"#3457d5", weight:5},
+  {id:"goldking",en:"Golden Hamster", zh:"金色倉鼠",   rarity:"legendary", fur:"#f2b705", belly:"#fff3c4", hat:"crown",  hatColor:"#ffcf3f", weight:0},
+  {id:"rainbow", en:"Rainbow Hamster",zh:"彩虹倉鼠",     rarity:"legendary", fur:"#b58ad9", belly:"#fdeef7", hat:"rainbow",hatColor:"#ff6a9d", weight:1.6}
+];
+var VARIANT_BY_ID = {};
+VARIANTS.forEach(function(v){ VARIANT_BY_ID[v.id] = v; });
+
+/* ---------- pure helpers (unit-tested) ---------- */
+function hashSeed(str){
+  var h = 2166136261;
+  for (var i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function mulberry32(seed){
+  var a = seed >>> 0;
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function comboMultiplier(combo){
+  if (combo >= 20) return 4;
+  if (combo >= 12) return 3;
+  if (combo >= 5) return 2;
+  return 1;
+}
+function dailyStars(score){
+  if (score >= 2000) return 3;
+  if (score >= 1200) return 2;
+  if (score >= 600) return 1;
+  return 0;
+}
+function dateStr(d){
+  var m = d.getMonth()+1, day = d.getDate();
+  return d.getFullYear() + "-" + (m<10?"0":"") + m + "-" + (day<10?"0":"") + day;
+}
+function parseDateStr(s){
+  if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  var p = s.split("-"), y=+p[0], m=+p[1], d=+p[2];
+  var dt = new Date(y, m-1, d);
+  if (dt.getFullYear()!==y || dt.getMonth()!==m-1 || dt.getDate()!==d) return null;
+  return dt;
+}
+function addDays(s, n){
+  var d = parseDateStr(s); if (!d) return null;
+  d.setDate(d.getDate()+n); return dateStr(d);
+}
+function dayGap(a, b){ /* whole days from a to b */
+  var da = parseDateStr(a), db = parseDateStr(b);
+  if (!da || !db) return null;
+  return Math.round((db - da) / 86400000);
+}
+/* Streak as displayed on `today`, without mutating: still alive while
+   today is inside the chain (incl. clock moved back), while the last
+   check-in was yesterday, or while held freeze cards can cover every
+   fully-missed day before today. */
+function effectiveStreak(streak, today){
+  if (!streak || !streak.lastDate || !(streak.count > 0) || !parseDateStr(today)) return 0;
+  var gap = dayGap(streak.lastDate, today);
+  if (gap === null) return 0;
+  if (gap <= 0) return streak.count|0;
+  return (gap - 1) <= (streak.freezes|0) ? streak.count|0 : 0;
+}
+/* Check-in: returns {streak, usedFreeze, usedFreezeCount, awardedFreeze,
+   freezeFull, already, oldDate} — pure, input not mutated.
+   Freeze cards bridge fully-missed days one card per day; frozen days
+   preserve the streak but never add to the count. If the missed days
+   outnumber the cards held, no card is wasted and the streak restarts
+   at 1. A date at/before the last check-in never rolls the streak
+   back, re-grants a card, or refunds one. Every 7th streak day earns
+   one card, held max 3. */
+function applyCheckin(streak, today){
+  var s = {
+    count: Math.max(0, streak.count|0),
+    lastDate: parseDateStr(streak.lastDate) ? streak.lastDate : null,
+    checkins: cleanDateList(streak.checkins), frozen: cleanDateList(streak.frozen),
+    freezes: Math.min(3, Math.max(0, streak.freezes|0))
+  };
+  var out = {streak:s, usedFreeze:false, usedFreezeCount:0, awardedFreeze:false,
+    freezeFull:false, already:false, oldDate:false};
+  if (!parseDateStr(today)) return out;
+  if (s.lastDate === today){ out.already = true; return out; }
+  var gap = s.lastDate ? dayGap(s.lastDate, today) : null;
+  if (gap !== null && gap < 0){ out.oldDate = true; return out; }
+  if (!s.lastDate || s.count <= 0){
+    s.count = 1; /* no live chain to protect: never spend a freeze */
+  } else if (gap === 1){
+    s.count += 1;
+  } else {
+    var missed = gap - 1;
+    if (s.freezes >= missed){
+      s.freezes -= missed;
+      out.usedFreeze = true; out.usedFreezeCount = missed;
+      for (var i = 1; i <= missed; i++){
+        var d = addDays(s.lastDate, i);
+        if (s.checkins.indexOf(d) < 0 && s.frozen.indexOf(d) < 0) s.frozen.push(d);
+      }
+      s.frozen.sort();
+      s.count += 1; /* frozen days preserve, never add */
+    } else {
+      s.count = 1; /* cards kept, not wasted on a lost chain */
+    }
+  }
+  s.lastDate = today;
+  if (s.checkins.indexOf(today) < 0) s.checkins.push(today);
+  s.checkins.sort();
+  s.checkins = s.checkins.slice(-400);
+  s.frozen = s.frozen.slice(-400);
+  if (s.count > 0 && s.count % 7 === 0){
+    if (s.freezes < 3){ s.freezes += 1; out.awardedFreeze = true; }
+    else out.freezeFull = true;
+  }
+  return out;
+}
+function pickVariant(rng){
+  var total = 0, i;
+  for (i=0;i<VARIANTS.length;i++) total += VARIANTS[i].weight;
+  var r = rng() * total;
+  for (i=0;i<VARIANTS.length;i++){ r -= VARIANTS[i].weight; if (r <= 0) return VARIANTS[i].id; }
+  return "sprout";
+}
+/* Deterministic spawn schedule. Same seed => identical sequence (daily challenge).
+   A hole is never reused while its previous guest is still up, so the visible
+   sequence does not depend on how fast the player bonks. */
+function buildSchedule(rng, holes, advanced){
+  var events = [], t = 350, lastUpUntil = [];
+  for (var h=0;h<holes;h++) lastUpUntil.push(0);
+  while (t < GAME_MS - 500){
+    var frac = t / GAME_MS;
+    var interval = (920 - 490*frac) * (advanced ? 0.9 : 1);
+    var upMs = (1280 - 580*frac) * (advanced ? 0.92 : 1);
+    var hole = Math.floor(rng() * holes);
+    var guard = 0;
+    while (lastUpUntil[hole] > t && guard < holes){ hole = (hole+1) % holes; guard++; }
+    var roll = rng(), type;
+    if (roll < 0.07) type = "golden";
+    else if (roll < 0.15) type = "skunk";
+    else if (roll < 0.22) type = "rabbit";
+    else type = "mole";
+    var variant = type === "golden" ? "goldking" : (type === "mole" ? pickVariant(rng) : null);
+    events.push({at: Math.round(t), hole: hole, type: type, variant: variant, upMs: Math.round(upMs)});
+    lastUpUntil[hole] = t + upMs;
+    t += interval * (0.82 + rng()*0.36);
+  }
+  return events;
+}
+
+/* ---------- save: strict validation ---------- */
+function defaultSave(){
+  return {v:1, best:0, cumulative:0, games:0, totalBonks:0, goldenBonks:0,
+    unlocked:[], counts:{}, daily:{date:null, stars:0, bestScore:0},
+    streak:{count:0, lastDate:null, checkins:[], frozen:[], freezes:1},
+    sound:true, lang:"en", mode:"classic", seenIntro:false};
+}
+function cleanInt(x, min, max){
+  if (typeof x !== "number" || !isFinite(x)) return min;
+  x = Math.floor(x);
+  return x < min ? min : (x > max ? max : x);
+}
+function cleanDateList(x){
+  if (!Array.isArray(x)) return [];
+  var seen = {}, out = [];
+  x.forEach(function(s){
+    if (parseDateStr(s) && !seen[s]){ seen[s]=1; out.push(s); }
+  });
+  out.sort();
+  return out.slice(-400);
+}
+function sanitizeSave(raw){
+  var s = defaultSave();
+  if (!raw || typeof raw !== "object" || Array.isArray(raw) || raw.v !== 1) return s;
+  s.best = cleanInt(raw.best, 0, 10000000);
+  s.cumulative = cleanInt(raw.cumulative, 0, 1000000000);
+  s.games = cleanInt(raw.games, 0, 1000000);
+  s.totalBonks = cleanInt(raw.totalBonks, 0, 10000000);
+  s.goldenBonks = cleanInt(raw.goldenBonks, 0, 10000000);
+  /* Codex: only real variant ids survive (own-property check, so
+     "constructor"/"__proto__"/HTML strings are dropped), de-duplicated
+     and normalised to variant order — unlocked can never exceed the
+     codex total, and counts are kept only for unlocked variants. */
+  var unlockedSet = {};
+  if (Array.isArray(raw.unlocked)){
+    raw.unlocked.forEach(function(id){
+      if (typeof id === "string" &&
+          Object.prototype.hasOwnProperty.call(VARIANT_BY_ID, id)) unlockedSet[id] = 1;
+    });
+  }
+  s.unlocked = VARIANTS.filter(function(v){ return unlockedSet[v.id]; })
+    .map(function(v){ return v.id; });
+  if (raw.counts && typeof raw.counts === "object" && !Array.isArray(raw.counts)){
+    s.unlocked.forEach(function(id){
+      s.counts[id] = cleanInt(raw.counts[id], 0, 1000000);
+    });
+  }
+  if (raw.daily && typeof raw.daily === "object" && !Array.isArray(raw.daily)){
+    s.daily.date = parseDateStr(raw.daily.date) ? raw.daily.date : null;
+    s.daily.stars = cleanInt(raw.daily.stars, 0, 3);
+    s.daily.bestScore = cleanInt(raw.daily.bestScore, 0, 10000000);
+    if (!s.daily.date){ s.daily.stars = 0; s.daily.bestScore = 0; }
+  }
+  if (raw.streak && typeof raw.streak === "object" && !Array.isArray(raw.streak)){
+    s.streak.count = cleanInt(raw.streak.count, 0, 100000);
+    s.streak.lastDate = parseDateStr(raw.streak.lastDate) ? raw.streak.lastDate : null;
+    s.streak.checkins = cleanDateList(raw.streak.checkins);
+    s.streak.frozen = cleanDateList(raw.streak.frozen);
+    s.streak.freezes = cleanInt(raw.streak.freezes, 0, 3);
+    if (!s.streak.lastDate){
+      s.streak.count = 0; s.streak.checkins = []; s.streak.frozen = [];
+    } else {
+      /* Dates after the last check-in cannot belong to this chain;
+         a day is either checked in or frozen, never both. */
+      var last = s.streak.lastDate;
+      s.streak.checkins = s.streak.checkins.filter(function(d){ return d <= last; });
+      s.streak.frozen = s.streak.frozen.filter(function(d){
+        return d <= last && s.streak.checkins.indexOf(d) < 0;
+      });
+    }
+  }
+  s.sound = raw.sound !== false;
+  s.lang = raw.lang === "zh" ? "zh" : "en";
+  s.mode = ["classic","advanced","daily"].indexOf(raw.mode) >= 0 ? raw.mode : "classic";
+  s.seenIntro = raw.seenIntro === true;
+  return s;
+}
+function cloneSave(s){ return JSON.parse(JSON.stringify(s)); }
+/* Merge this tab's save into the stored one so two tabs cannot erase
+   each other's progress: counters and codex counts add only this
+   tab's delta since `baseline` (the last state this tab knows was
+   stored), best/unlocked take the union/max, daily and streak take
+   the later date, and settings change only if this tab changed them. */
+function mergeSave(stored, current, baseline){
+  var base = baseline || stored;
+  var m = cloneSave(stored);
+  m.best = Math.max(stored.best, current.best);
+  [["cumulative",1000000000],["games",1000000],
+   ["totalBonks",10000000],["goldenBonks",10000000]].forEach(function(f){
+    var delta = Math.max(0, current[f[0]] - base[f[0]]);
+    m[f[0]] = Math.min(f[1], stored[f[0]] + delta);
+  });
+  var unlockedSet = {};
+  stored.unlocked.concat(current.unlocked).forEach(function(id){ unlockedSet[id] = 1; });
+  m.counts = {};
+  VARIANTS.forEach(function(v){
+    var delta = Math.max(0, (current.counts[v.id]||0) - (base.counts[v.id]||0));
+    var n = Math.min(1000000, (stored.counts[v.id]||0) + delta);
+    if (n > 0) unlockedSet[v.id] = 1;
+    if (unlockedSet[v.id]) m.counts[v.id] = n;
+  });
+  m.unlocked = VARIANTS.filter(function(v){ return unlockedSet[v.id]; })
+    .map(function(v){ return v.id; });
+  if (!stored.daily.date || (current.daily.date && current.daily.date > stored.daily.date)){
+    m.daily = cloneSave(current.daily);
+  } else if (current.daily.date === stored.daily.date){
+    m.daily = {date:stored.daily.date,
+      stars:Math.max(stored.daily.stars, current.daily.stars),
+      bestScore:Math.max(stored.daily.bestScore, current.daily.bestScore)};
+  }
+  var a = stored.streak, b = current.streak, win;
+  if (!a.lastDate) win = b;
+  else if (!b.lastDate) win = a;
+  else if (a.lastDate !== b.lastDate) win = a.lastDate > b.lastDate ? a : b;
+  else if (a.count !== b.count) win = a.count > b.count ? a : b;
+  else win = a.freezes >= b.freezes ? a : b;
+  m.streak = {count:win.count, lastDate:win.lastDate, checkins:[], frozen:[],
+    freezes:win.freezes};
+  if (win.lastDate){
+    m.streak.checkins = cleanDateList(a.checkins.concat(b.checkins))
+      .filter(function(d){ return d <= win.lastDate; });
+    m.streak.frozen = cleanDateList(a.frozen.concat(b.frozen))
+      .filter(function(d){
+        return d <= win.lastDate && m.streak.checkins.indexOf(d) < 0;
+      });
+  }
+  ["lang","sound","mode"].forEach(function(k){
+    if (current[k] !== base[k]) m[k] = current[k];
+  });
+  m.seenIntro = stored.seenIntro || current.seenIntro;
+  return m;
+}
+var lastPersistedSave = null;
+var legacyMigrationPending = false;
+function loadSave(){
+  try {
+    var txt = localStorage.getItem(SAVE_KEY);
+    if (txt !== null){
+      /* New key exists: it always wins — the legacy save is never
+         consulted, let alone allowed to overwrite it. */
+      try { return sanitizeSave(JSON.parse(txt)); }
+      catch(e){ return defaultSave(); }
+    }
+    var legacy = localStorage.getItem(LEGACY_SAVE_KEY);
+    if (legacy !== null){
+      /* Read-only migration: the new key is written later, inside the
+         save-lock transaction (see below), so a tab that loaded first
+         cannot clobber progress another tab saved meanwhile. The
+         legacy key stays byte-identical — never deleted or rewritten. */
+      var migrated;
+      try { migrated = sanitizeSave(JSON.parse(legacy)); }
+      catch(e){ return defaultSave(); }
+      legacyMigrationPending = true;
+      return migrated;
+    }
+    return defaultSave();
+  } catch(e){ return defaultSave(); }
+}
+/* Cross-tab transaction lock (same mechanism as Merge Towers R2.5.1):
+   every operation that reads or writes the save — round settlement,
+   every general progress save, storage-event sync, and the legacy
+   migration write — runs as one transaction under the same exclusive
+   lock, and each transaction re-reads and merges the stored save
+   before it writes. Two tabs saving at the same moment therefore
+   serialize instead of both merging against the same stale copy and
+   the later write erasing the earlier tab's delta (double-counted
+   settlement, resurrected freeze card, lost codex/cumulative).
+   Transactions also queue locally, so this tab's own operations never
+   interleave with each other. The lock name includes the save key.
+   Degraded mode: without the Web Locks API the local queue still
+   serializes this tab (single-tab play is unaffected), but that is
+   NOT strict cross-tab atomicity and is never claimed as such;
+   saveLockDegraded records when this fallback is in effect. */
+var SAVE_LOCK_NAME = SAVE_KEY + ".tx";
+var saveTxChain = Promise.resolve();
+var saveLockDegraded = false;
+function withSaveLock(fn){
+  function run(){
+    var ran = false;
+    function guarded(){ ran = true; return fn(); }
+    try {
+      if (typeof navigator !== "undefined" && navigator.locks && navigator.locks.request){
+        return navigator.locks.request(SAVE_LOCK_NAME, guarded).catch(function(err){
+          if (ran) throw err;
+          saveLockDegraded = true;
+          return fn();
+        });
+      }
+    } catch(e){}
+    saveLockDegraded = true;
+    return fn();
+  }
+  var result = saveTxChain.then(run, run);
+  saveTxChain = result.then(function(){}, function(){});
+  return result;
+}
+function isSaveLockDegraded(){ return saveLockDegraded; }
+/* Re-read the stored save inside a transaction and merge it with this
+   tab's unsaved delta. Returns "ok" (merged), "absent", "corrupt"
+   (foreign value under our key: recover by writing this tab's save),
+   "newer" (a newer save version: never overwrite it), or "error"
+   (storage unreadable: do not write blind). */
+function refreshSaveFromStorageLocked(){
+  var txt;
+  try { txt = localStorage.getItem(SAVE_KEY); } catch(e){ return "error"; }
+  if (txt === null) return "absent";
+  var raw = null;
+  try { raw = JSON.parse(txt); } catch(e){}
+  if (raw && typeof raw === "object" && typeof raw.v === "number" && raw.v > 1)
+    return "newer";
+  if (!raw || typeof raw !== "object" || raw.v !== 1) return "corrupt";
+  var stored = sanitizeSave(raw);
+  save = mergeSave(stored, save, lastPersistedSave || stored);
+  lastPersistedSave = cloneSave(stored);
+  return "ok";
+}
+/* The one synchronous write, called only inside a save-lock
+   transaction after the stored save has been merged in. Returns
+   whether the save was actually persisted, so callers never claim
+   "saved" for a write that failed (quota, blocked storage). */
+function writeSaveLocked(){
+  try {
+    var txt = localStorage.getItem(SAVE_KEY);
+    if (txt !== null){
+      var raw = null;
+      try { raw = JSON.parse(txt); } catch(e){}
+      if (raw && typeof raw === "object" && typeof raw.v === "number" && raw.v > 1)
+        return false; /* a newer save version: never overwrite it */
+    }
+    localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+    lastPersistedSave = cloneSave(save);
+    return true;
+  } catch(e){ return false; }
+}
+function saveWriteAllowed(state){
+  return state === "ok" || state === "absent" || state === "corrupt";
+}
+/* General progress save: queued as a save-lock transaction that
+   re-reads/merges before writing. Calls made while a save is already
+   queued coalesce into it — the queued transaction writes the latest
+   live state when it runs. Resolves to whether the write persisted. */
+var persistQueued = null;
+function persistSave(){
+  if (persistQueued) return persistQueued;
+  var p = withSaveLock(function(){
+    persistQueued = null;
+    var state = refreshSaveFromStorageLocked();
+    if (!saveWriteAllowed(state)) return false;
+    return writeSaveLocked();
+  });
+  persistQueued = p;
+  return p;
+}
+/* Round settlement as one transaction: re-read/merge first, then
+   apply this round's counters, daily record, and check-in (freeze
+   cards included) onto the merged save, then write. Two tabs
+   settling at the same moment each count their own round exactly
+   once, and a freeze card consumed by one tab cannot be consumed
+   again or resurrected by the other. A duplicate settlement request
+   while one is already waiting for the lock is ignored. Resolves to
+   {isRecord, stars, check, persisted}; persisted is false when the
+   write failed or a newer save version must not be overwritten, so
+   the result panel never claims the round was saved. */
+var settleInFlight = null;
+function settleRound(r){
+  if (settleInFlight) return settleInFlight;
+  var p = withSaveLock(function(){
+    var state = refreshSaveFromStorageLocked();
+    var isRecord = r.score > save.best;
+    save.games += 1;
+    save.cumulative += r.score;
+    save.totalBonks += r.bonks;
+    save.goldenBonks += r.golden;
+    if (isRecord) save.best = r.score;
+    var stars = null;
+    if (r.mode === "daily"){
+      stars = dailyStars(r.score);
+      /* Settle into the start date's record; a later date's record
+         (clock moved back / another tab) is never overwritten. */
+      if (!save.daily.date || r.runDate > save.daily.date)
+        save.daily = {date:r.runDate, stars:0, bestScore:0};
+      if (save.daily.date === r.runDate){
+        save.daily.stars = Math.max(save.daily.stars, stars);
+        save.daily.bestScore = Math.max(save.daily.bestScore, r.score);
+      }
+    }
+    var check = applyCheckin(save.streak, r.runDate);
+    save.streak = check.streak;
+    var persisted = saveWriteAllowed(state) && writeSaveLocked();
+    return {isRecord:isRecord, stars:stars, check:check, persisted:persisted};
+  });
+  settleInFlight = p;
+  p.then(function(){ if (settleInFlight === p) settleInFlight = null; },
+         function(){ if (settleInFlight === p) settleInFlight = null; });
+  return p;
+}
+
+/* ---------- program-drawn SVG art ---------- */
+function hatSVG(v){
+  var c = v.hatColor;
+  switch(v.hat){
+    case "helmet": return '<path d="M22 34a28 24 0 0 1 56 0z" fill="'+c+'"/><rect x="16" y="32" width="68" height="8" rx="4" fill="'+c+'"/><rect x="44" y="8" width="12" height="12" rx="3" fill="'+c+'"/><ellipse cx="38" cy="22" rx="9" ry="5" fill="#ffffff" opacity=".45"/>';
+    case "cap": return '<path d="M24 36a26 22 0 0 1 52 0z" fill="'+c+'"/><path d="M70 34q22 2 24 10q-14 4-26-2z" fill="'+c+'"/><circle cx="50" cy="15" r="5" fill="'+c+'"/>';
+    case "beanie": return '<path d="M23 38a27 24 0 0 1 54 0z" fill="'+c+'"/><rect x="20" y="34" width="60" height="11" rx="5.5" fill="'+c+'" opacity=".82"/><circle cx="50" cy="11" r="7" fill="#ffffff" opacity=".9"/>';
+    case "straw": return '<ellipse cx="50" cy="36" rx="42" ry="9" fill="'+c+'"/><path d="M30 35a20 15 0 0 1 40 0z" fill="'+c+'"/><path d="M30 32h40" stroke="#c98d2e" stroke-width="4"/>';
+    case "flower": return '<g><circle cx="72" cy="20" r="8" fill="'+c+'"/><circle cx="84" cy="27" r="8" fill="'+c+'"/><circle cx="79" cy="38" r="8" fill="'+c+'"/><circle cx="67" cy="36" r="8" fill="'+c+'"/><circle cx="64" cy="25" r="8" fill="'+c+'"/><circle cx="74" cy="29" r="6" fill="#ffd21f"/></g>';
+    case "hood": return '<path d="M16 78V44a34 32 0 0 1 68 0v34l-12-8V46a22 20 0 0 0-44 0v24z" fill="'+c+'"/>';
+    case "crown": return '<path d="M26 34l-4-20 16 10 12-18 12 18 16-10-4 20z" fill="'+c+'" stroke="#d98e00" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="26" r="4" fill="#e5484d"/><circle cx="34" cy="28" r="3" fill="#2470c9"/><circle cx="66" cy="28" r="3" fill="#3f9e2c"/>';
+    case "rainbow": return '<path d="M23 40a27 25 0 0 1 54 0z" fill="#ff6a9d"/><path d="M29 40a21 19 0 0 1 42 0z" fill="#ffb400"/><path d="M35 40a15 13 0 0 1 30 0z" fill="#57c93e"/><path d="M41 40a9 8 0 0 1 18 0z" fill="#4aa3ff"/><rect x="20" y="36" width="60" height="10" rx="5" fill="#7a4fd0"/>';
+  }
+  return "";
+}
+function animalSVG(variantId, dizzy){
+  var v = VARIANT_BY_ID[variantId] || VARIANTS[0];
+  var eyes = dizzy
+    ? '<g stroke="#2b2118" stroke-width="3.4" stroke-linecap="round"><path d="M32 52l9 9M41 52l-9 9"/><path d="M59 52l9 9M68 52l-9 9"/></g>'
+    : '<circle cx="37" cy="56" r="4.6" fill="#2b2118"/><circle cx="63" cy="56" r="4.6" fill="#2b2118"/><circle cx="38.6" cy="54.4" r="1.6" fill="#fff"/><circle cx="64.6" cy="54.4" r="1.6" fill="#fff"/>';
+  var mouth = dizzy
+    ? '<path d="M42 84q4-4 8 0t8 0" fill="none" stroke="#2b2118" stroke-width="2.6" stroke-linecap="round"/>'
+    : '<path d="M42 80q8 7 16 0" fill="none" stroke="#2b2118" stroke-width="2.6" stroke-linecap="round"/>';
+  return '<svg viewBox="0 0 100 108" role="img" aria-label="'+v.en+'">'
+    + '<circle cx="23" cy="36" r="13" fill="'+v.fur+'"/><circle cx="77" cy="36" r="13" fill="'+v.fur+'"/>'
+    + '<circle cx="23" cy="37" r="6.5" fill="#f2b8c6"/><circle cx="77" cy="37" r="6.5" fill="#f2b8c6"/>'
+    + '<ellipse cx="50" cy="96" rx="30" ry="17" fill="'+v.fur+'"/>'
+    + '<ellipse cx="50" cy="99" rx="17" ry="11" fill="'+v.belly+'"/>'
+    + '<circle cx="50" cy="58" r="33" fill="'+v.fur+'"/>'
+    + '<ellipse cx="50" cy="72" rx="19" ry="14" fill="'+v.belly+'"/>'
+    + '<ellipse cx="50" cy="66" rx="6.5" ry="4.8" fill="#e56b8c"/>'
+    + eyes + mouth
+    + '<rect x="45" y="83" width="10" height="9" rx="2" fill="#ffffff" stroke="#d8cfc0"/>'
+    + '<circle cx="27" cy="68" r="5.5" fill="#ffb3c2" opacity=".75"/><circle cx="73" cy="68" r="5.5" fill="#ffb3c2" opacity=".75"/>'
+    + '<g transform="rotate(24 82 92)"><path d="M82 84l7 24-13 2z" fill="#f2762e"/><path d="M82 84q-2-10-8-13M82 84q1-11 7-15M82 84q5-9 12-10" stroke="#3f9e2c" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>'
+    + '<ellipse cx="20" cy="94" rx="8" ry="6" fill="'+v.fur+'"/><ellipse cx="80" cy="94" rx="8" ry="6" fill="'+v.fur+'"/>'
+    + hatSVG(v)
+    + '</svg>';
+}
+function rabbitSVG(dizzy){
+  var eyes = dizzy
+    ? '<g stroke="#4a3a44" stroke-width="3.2" stroke-linecap="round"><path d="M34 60l8 8M42 60l-8 8"/><path d="M58 60l8 8M66 60l-8 8"/></g>'
+    : '<circle cx="38" cy="64" r="4.4" fill="#4a3a44"/><circle cx="62" cy="64" r="4.4" fill="#4a3a44"/><circle cx="39.6" cy="62.4" r="1.5" fill="#fff"/><circle cx="63.6" cy="62.4" r="1.5" fill="#fff"/>';
+  return '<svg viewBox="0 0 100 112" role="img" aria-label="Bunny">'
+    + '<ellipse cx="36" cy="24" rx="9" ry="24" fill="#f4f1ea" transform="rotate(-9 36 24)"/>'
+    + '<ellipse cx="64" cy="24" rx="9" ry="24" fill="#f4f1ea" transform="rotate(9 64 24)"/>'
+    + '<ellipse cx="36" cy="26" rx="4.4" ry="16" fill="#ffb3c2" transform="rotate(-9 36 26)"/>'
+    + '<ellipse cx="64" cy="26" rx="4.4" ry="16" fill="#ffb3c2" transform="rotate(9 64 26)"/>'
+    + '<ellipse cx="50" cy="100" rx="27" ry="15" fill="#f4f1ea"/>'
+    + '<circle cx="50" cy="66" r="30" fill="#faf7f0"/>'
+    + '<ellipse cx="50" cy="78" rx="16" ry="11" fill="#ffffff"/>'
+    + '<path d="M46 73h8l-4 5z" fill="#e56b8c"/>' + eyes
+    + '<path d="M50 78v4M42 86q8 6 16 0" fill="none" stroke="#4a3a44" stroke-width="2.4" stroke-linecap="round"/>'
+    + '<rect x="45" y="86" width="10" height="9" rx="2" fill="#ffffff" stroke="#ddd2c8"/>'
+    + '<circle cx="29" cy="75" r="5.5" fill="#ffc2d1"/><circle cx="71" cy="75" r="5.5" fill="#ffc2d1"/>'
+    + (dizzy ? '<path d="M34 72q-5 9 0 13q5-4 0-13z" fill="#6ec6ff"/><path d="M66 72q-5 9 0 13q5-4 0-13z" fill="#6ec6ff"/><text x="50" y="22" font-size="21" text-anchor="middle">💔</text>' : "")
+    + '<g transform="rotate(-18 18 96)"><path d="M18 88l6 20-11 2z" fill="#f2762e"/><path d="M18 88q-2-9-7-11M18 88q1-10 6-13" stroke="#3f9e2c" stroke-width="3.2" fill="none" stroke-linecap="round"/></g>'
+    + '</svg>';
+}
+function skunkSVG(dizzy){
+  var eyes = dizzy
+    ? '<g stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"><path d="M33 58l8 8M41 58l-8 8"/><path d="M59 58l8 8M67 58l-8 8"/></g>'
+    : '<circle cx="37" cy="62" r="4.6" fill="#ffffff"/><circle cx="63" cy="62" r="4.6" fill="#ffffff"/><circle cx="38.6" cy="60.4" r="1.8" fill="#2b2118"/><circle cx="64.6" cy="60.4" r="1.8" fill="#2b2118"/>';
+  var stink = dizzy
+    ? '<g fill="none" stroke="#7ac74f" stroke-width="3.4" stroke-linecap="round" opacity=".9"><path d="M14 34q6-8 0-16"/><path d="M86 34q-6-8 0-16"/><path d="M50 16q6-7 0-14"/></g>'
+    : "";
+  return '<svg viewBox="0 0 100 108" role="img" aria-label="Skunk">'
+    + '<path d="M78 96q26-6 22-44q-2-22-18-30q10 26 2 44q-6 14-16 20z" fill="#33363f"/>'
+    + '<path d="M84 88q16-8 14-36q-1-16-10-24q6 20 0 36q-4 12-12 18z" fill="#ffffff"/>'
+    + '<ellipse cx="48" cy="98" rx="30" ry="16" fill="#33363f"/>'
+    + '<circle cx="48" cy="62" r="32" fill="#3d4049"/>'
+    + '<path d="M40 32q8-6 16 0q-2 22-8 34q-6-12-8-34z" fill="#ffffff"/>'
+    + '<ellipse cx="48" cy="76" rx="17" ry="12" fill="#555a66"/>'
+    + '<ellipse cx="48" cy="70" rx="6" ry="4.4" fill="#e56b8c"/>'
+    + eyes
+    + '<path d="M40 86q8 6 16 0" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>'
+    + '<circle cx="22" cy="44" r="9" fill="#33363f"/><circle cx="74" cy="44" r="9" fill="#33363f"/>'
+    + '<circle cx="22" cy="45" r="4.4" fill="#8a8f9c"/><circle cx="74" cy="45" r="4.4" fill="#8a8f9c"/>'
+    + stink
+    + '</svg>';
+}
+function hammerSVG(){
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">'
+    + '<rect x="26" y="44" width="13" height="52" rx="6" fill="#b57a42" transform="rotate(14 32 70)"/>'
+    + '<rect x="8" y="8" width="66" height="38" rx="12" fill="#e5484d"/>'
+    + '<rect x="8" y="8" width="66" height="15" rx="7" fill="#ff7a7e"/>'
+    + '<rect x="66" y="14" width="14" height="26" rx="6" fill="#c22f36"/>'
+    + '<circle cx="28" cy="27" r="5" fill="#ffd21f"/><path d="M28 20l2 4.6L35 25l-3.6 3.4 1 4.9L28 30.8l-4.4 2.5 1-4.9L21 25l5-.4z" fill="#fff3c4"/>'
+    + '</svg>';
+}
+function guestSVG(type, variant, dizzy){
+  if (type === "rabbit") return rabbitSVG(dizzy);
+  if (type === "skunk") return skunkSVG(dizzy);
+  return animalSVG(variant, dizzy);
+}
+</script>
+<script>
+"use strict";
+var I18N = {
+  en:{dayStreak:"day streak",tagline:"Bonk the carrot-stealing critters — the bunny owns the garden, don't hit her!",
+    lifetimeTotal:"Lifetime total points",bestScore:"Best score",roundsPlayed:"Rounds played",
+    modeClassic:"Classic 3×3",modeAdvanced:"Advanced 12 holes",modeDaily:"📅 Daily Challenge",
+    score:"Score",seconds:"Seconds",combo:"Combo",bonks:"Bonks",start:"▶ Start · 60s",resume:"▶ Resume",
+    timesUp:"Time's up!",newRecord:"🏆 NEW RECORD!",playAgain:"↻ Play again",shareCard:"🎴 Share card",
+    downloadPng:"⬇ Download PNG",copyText:"📋 Copy text",
+    dailyTitle:"📅 Daily Challenge",streakTitle:"🔥 Check-in streak",days:"days",
+    howTitle:"How to play",codexTitle:"📖 Animal Codex",howBtn:"How to play",
+    ready:"Ready?",paused:"Paused",
+    descClassic:"60 seconds, 3×3 holes. The critters pop up faster and faster — chain bonks to raise your combo multiplier. Remember: never bonk the bunny or the skunk!",
+    descAdvanced:"60 seconds, 12 holes, even faster critters. For sharp eyes and quicker thumbs — and still, spare the bunny and the skunk!",
+    descDaily:"Today's critters pop up in the same order for everyone. Beat 600 / 1,200 / 2,000 for ★ / ★★ / ★★★!",
+    dailyNote:function(d,s,b){return "📅 "+d+" · Today's stars: "+"★".repeat(s)+"☆".repeat(3-s)+(b?" · Daily best "+b.toLocaleString():"");},
+    dailyInfo:function(d){return d+" — same pop-up sequence all day. Replay to improve your stars!";},
+    dailyBest:function(b){return b?"Today's best: "+b.toLocaleString():"Not played yet today — go get those stars!";},
+    streakHintDone:"Checked in today. See you tomorrow! 🥕",
+    streakHintTodo:"Finish any round today to check in and keep the flame alive.",
+    freezeInfo:function(n){return "🧊 Streak freezes: "+n+" — each fully missed day uses one freeze to save your streak (frozen days don't add to the count). Earn one every 7 days (max 3).";},
+    howText:"Tap a critter to bonk it (+10) — it just gets dizzy and ducks back down. Golden Hamster +50, Rainbow Hamster +30. Chain hits within 2.6s to grow your combo: ×2 at 5, ×3 at 12, ×4 at 20. The bunny is the garden owner and a protected animal: bonking her costs −20 pts and −2s. The skunk sprays stink: −30 pts and −3s. Tapping empty dirt breaks your combo!",
+    codexHint:"Bonk a critter to add it to your codex. Rare critters pop up less often — the Golden Hamster only appears as the golden one!",
+    codexCount:function(a,b){return a+" / "+b+" collected";},
+    locked:"???",common:"Common",rare:"Rare",legendary:"Legendary",
+    legAnimal:"Carrot thief",legGolden:"Golden Hamster",legRainbow:"Rainbow Hamster",legRabbit:"🐰 Bunny — DON'T bonk!",legSkunk:"🦨 Skunk — DON'T bonk!",
+    finalDetail:function(b,m,best,total){return b+" bonks · max combo "+m+" · best "+best.toLocaleString()+" · lifetime total "+total.toLocaleString();},
+    streakMsg:function(n){return "🔥 "+n+"-day streak — checked in for today!";},
+    streakMsgAlready:function(n){return "🔥 "+n+"-day streak — already checked in for this day.";},
+    streakMsgKept:function(n){return "🔥 "+n+"-day streak kept (this round's date is before your last check-in, so nothing changed).";},
+    freezeUsed:function(n){return n>1?"🧊 "+n+" streak freezes saved your streak!":"🧊 A streak freeze saved your streak!";},
+    freezeAwarded:"🧊 You earned a streak freeze!",
+    freezeFull:"🧊 Freeze cards are full (max 3), so no new card was added.",
+    saveFailed:"⚠️ This result could not be saved on this device — reloading may lose it.",
+    shareReady:"Your card is ready — share it, download it, or copy the text.",
+    shareNative:"📤 Share…",
+    shareDone:"Shared!",
+    shareTextDone:"Text shared! (This device can't share the image — download the card to send it too.)",
+    shareCancelled:"Sharing cancelled — nothing was sent.",
+    shareUnsupported:"System sharing isn't available here — download the card or copy the text instead.",
+    shareFailed:"Sharing failed — nothing was sent. Download the card or copy the text instead.",
+    shareCardFail:"Couldn't create the card image — you can still copy the text to share.",
+    downloadStarted:"Download started — if your browser asks, confirm to save the card.",
+    copied:"Copied! Paste it anywhere to share.",
+    copyFail:"Copy failed — download the card, or long-press to copy this text:",
+    shareText:function(s,b,t,n){return "🥕 NF Animal Bonk — I scored "+s.toLocaleString()+" (best "+b.toLocaleString()+", lifetime "+t.toLocaleString()+") with a 🔥 "+n+"-day streak!"},
+    foot:"NF Animal Bonk · an original garden game. Progress is saved on this device.",
+    introTitle:"🥕 How to play",
+    introStory:"Hamsters and marmots keep sneaking into the bunny's carrot garden! Bonk them gently — they get dizzy, see stars, and duck back into their holes. Nobody gets hurt.",
+    introRules:["⏱️ 60 seconds per round. Critters pop up faster and faster!","🔨 Bonk a critter: +10 pts. Golden Hamster +50, Rainbow Hamster +30.","🔥 Chain hits within 2.6s for combo multipliers: 5 hits ×2, 12 hits ×3, 20 hits ×4.","🕳️ Tapping empty dirt breaks your combo."],
+    introWarn:"🐰 The bunny is the garden owner — a protected animal. NEVER bonk her (−20 pts, −2s). 🦨 The skunk sprays stink if bonked (−30 pts, −3s).",
+    introClose:"Got it — let's play!",
+    countWarn:"🐰 Don't bonk the bunny! 🦨 Don't bonk the skunk!",
+    toastRabbit:"💔 The bunny is protected — don't bonk her! −20 pts · −2s",
+    toastSkunk:"🦨 The skunk sprayed stink! −30 pts · −3s",
+    dow:["Su","Mo","Tu","We","Th","Fr","Sa"],mile:function(n){return "🔥 "+n+"d";}},
+  zh:{dayStreak:"天連勝",tagline:"敲暈偷蘿蔔的小動物——兔子是菜園主人，不能打！",
+    lifetimeTotal:"歷史累計總分",bestScore:"最高分",roundsPlayed:"已玩局數",
+    modeClassic:"經典 3×3",modeAdvanced:"進階 12 洞",modeDaily:"📅 每日挑戰",
+    score:"分數",seconds:"秒",combo:"連擊",bonks:"敲擊",start:"▶ 開始 · 60 秒",resume:"▶ 繼續",
+    timesUp:"時間到！",newRecord:"🏆 破紀錄！",playAgain:"↻ 再玩一局",shareCard:"🎴 分享圖卡",
+    downloadPng:"⬇ 下載 PNG",copyText:"📋 複製文字",
+    dailyTitle:"📅 每日挑戰",streakTitle:"🔥 連勝報到",days:"天",
+    howTitle:"玩法介紹",codexTitle:"📖 動物圖鑑",howBtn:"玩法介紹",
+    ready:"準備好了嗎？",paused:"已暫停",
+    descClassic:"60 秒、3×3 洞。小動物越冒越快——連續敲擊提升連擊倍率。記住：兔子和臭鼬不能打！",
+    descAdvanced:"60 秒、12 個洞、小動物更快。考驗眼力與手速——一樣不能打兔子和臭鼬！",
+    descDaily:"今天所有人的小動物出現順序都一樣。達到 600 / 1,200 / 2,000 分拿 ★ / ★★ / ★★★！",
+    dailyNote:function(d,s,b){return "📅 "+d+" · 今日星級："+"★".repeat(s)+"☆".repeat(3-s)+(b?" · 今日最佳 "+b.toLocaleString():"");},
+    dailyInfo:function(d){return d+" — 全天同一序列。可以重玩刷星！";},
+    dailyBest:function(b){return b?"今日最佳："+b.toLocaleString():"今天還沒玩——快來拿星星！";},
+    streakHintDone:"今天已報到，明天見！🥕",
+    streakHintTodo:"今天完成任一局即可報到，保住火焰連勝。",
+    freezeInfo:function(n){return "🧊 連勝凍結卡："+n+" 張——每完整漏掉一天自動用掉一張保住連勝（凍結日不增加天數）。每滿 7 天送 1 張（最多 3 張）。";},
+    howText:"點小動物敲暈它（+10），牠只會冒星星縮回洞裡。金色倉鼠 +50、彩虹倉鼠 +30。2.6 秒內連續敲擊累積連擊：5 連 ×2、12 連 ×3、20 連 ×4。兔子是菜園主人、保護動物，打到扣 20 分和 2 秒；臭鼬會噴臭氣，扣 30 分和 3 秒。敲到空地連擊歸零！",
+    codexHint:"敲到小動物就收進圖鑑。稀有動物出現率低——金色倉鼠只會以金色造型現身！",
+    codexCount:function(a,b){return "已收集 "+a+" / "+b;},
+    locked:"？？？",common:"常見",rare:"稀有",legendary:"傳說",
+    legAnimal:"偷蘿蔔的小動物",legGolden:"金色倉鼠",legRainbow:"彩虹倉鼠",legRabbit:"🐰 兔子——不能打！",legSkunk:"🦨 臭鼬——不能打！",
+    finalDetail:function(b,m,best,total){return "敲擊 "+b+" 次 · 最高連擊 "+m+" · 最高分 "+best.toLocaleString()+" · 累計總分 "+total.toLocaleString();},
+    streakMsg:function(n){return "🔥 連勝 "+n+" 天——今天報到完成！";},
+    streakMsgAlready:function(n){return "🔥 連勝 "+n+" 天——這天已經報到過了。";},
+    streakMsgKept:function(n){return "🔥 連勝 "+n+" 天保留（本局日期早於上次報到，連勝未變動）。";},
+    freezeUsed:function(n){return n>1?"🧊 用了 "+n+" 張凍結卡保住連勝！":"🧊 凍結卡保住了你的連勝！";},
+    freezeAwarded:"🧊 獲得一張連勝凍結卡！",
+    freezeFull:"🧊 凍結卡已滿（最多 3 張），這次沒有新增。",
+    saveFailed:"⚠️ 本局結果無法保存在這台裝置，重載後可能遺失。",
+    shareReady:"圖卡做好了——可以分享、下載，或複製文字。",
+    shareNative:"📤 分享…",
+    shareDone:"已分享！",
+    shareTextDone:"文字已分享！（此裝置不支援分享圖片，可下載圖卡再傳送。）",
+    shareCancelled:"已取消分享——沒有送出任何內容。",
+    shareUnsupported:"這裡不支援系統分享——請改為下載圖卡或複製文字。",
+    shareFailed:"分享失敗——沒有送出任何內容。請改為下載圖卡或複製文字。",
+    shareCardFail:"圖卡產生失敗——仍可複製文字分享。",
+    downloadStarted:"已開始下載——若瀏覽器詢問，請確認儲存圖卡。",
+    copied:"已複製！貼到任何地方分享。",
+    copyFail:"複製失敗——請下載圖卡，或長按複製這段文字：",
+    shareText:function(s,b,t,n){return "🥕 動物打地鼠 NF Animal Bonk——我得了 "+s.toLocaleString()+" 分（最高 "+b.toLocaleString()+"、累計 "+t.toLocaleString()+"），🔥 連勝 "+n+" 天！";},
+    foot:"動物打地鼠 NF Animal Bonk · 原創菜園小遊戲。進度保存在這台裝置。",
+    introTitle:"🥕 玩法介紹",
+    introStory:"倉鼠和土撥鼠老是偷溜進兔子的蘿蔔菜園！輕輕敲暈牠們——牠們只會冒星星、縮回洞裡，不會受傷。",
+    introRules:["⏱️ 每局 60 秒，小動物越冒越快！","🔨 敲到小動物 +10 分；金色倉鼠 +50、彩虹倉鼠 +30。","🔥 2.6 秒內連續敲擊累積連擊倍率：5 連 ×2、12 連 ×3、20 連 ×4。","🕳️ 敲到空地，連擊歸零。"],
+    introWarn:"🐰 兔子是菜園主人、保護動物，千萬不能打（扣 20 分、扣 2 秒）。🦨 臭鼬被打會噴臭氣（扣 30 分、扣 3 秒）。",
+    introClose:"知道了，開始玩！",
+    countWarn:"🐰 兔子不要打！🦨 臭鼬也不要打！",
+    toastRabbit:"💔 兔子是保護動物，不能打！−20 分 · −2 秒",
+    toastSkunk:"🦨 臭鼬噴臭氣了！−30 分 · −3 秒",
+    dow:["日","一","二","三","四","五","六"],mile:function(n){return "🔥 "+n+" 天";}}
+};
+var save = loadSave();
+lastPersistedSave = cloneSave(save);
+if (legacyMigrationPending){ legacyMigrationPending = false; persistSave(); }
+var lang = save.lang;
+function T(){ return I18N[lang]; }
+function $(id){ return document.getElementById(id); }
+function todayStr(){ return dateStr(new Date()); }
+
+var G = {mode:save.mode, playing:false, paused:false, score:0, bonks:0, golden:0,
+  combo:0, maxCombo:0, comboExpires:0, penaltyMs:0, schedule:[], nextIdx:0, counting:false, countTimer:null,
+  guests:[], elapsed:0, startStamp:0, timer:null, lastTickSec:99, holes:9, lastResult:null,
+  runDate:null};
+
+/* ---------- sound (synthesized, no files) ---------- */
+var audioCtx = null;
+function ensureAudio(){
+  if (!save.sound) return null;
+  try{
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }catch(e){ return null; }
+}
+function tone(f0, f1, dur, type, vol, delay){
+  var ctx = ensureAudio(); if (!ctx) return;
+  var t = ctx.currentTime + (delay||0);
+  var o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type || "sine";
+  o.frequency.setValueAtTime(f0, t);
+  o.frequency.exponentialRampToValueAtTime(Math.max(30,f1), t+dur);
+  g.gain.setValueAtTime(vol||0.16, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t+dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t); o.stop(t+dur+0.02);
+}
+function sfx(name){
+  if (!save.sound) return;
+  if (name==="bonk"){ tone(320,70,0.13,"square",0.14); tone(900,1400,0.08,"sine",0.06,0.02); }
+  else if (name==="golden"){ [880,1174,1568,2093].forEach(function(f,i){ tone(f,f,0.16,"triangle",0.14,i*0.07); }); }
+  else if (name==="skunk"){ tone(700,180,0.4,"sawtooth",0.1); tone(500,140,0.45,"triangle",0.12,0.05); }
+  else if (name==="rabbit"){ tone(950,1500,0.16,"sine",0.15); tone(1200,800,0.18,"sine",0.12,0.14); }
+  else if (name==="miss"){ tone(140,80,0.1,"triangle",0.07); }
+  else if (name==="pop"){ tone(500,900,0.07,"sine",0.045); }
+  else if (name==="tick"){ tone(1050,1050,0.06,"square",0.07); }
+  else if (name==="fanfare"){ [523,659,784,1046].forEach(function(f,i){ tone(f,f,0.24,"triangle",0.16,i*0.12); }); }
+  else if (name==="record"){ [659,784,1046,1318,1568].forEach(function(f,i){ tone(f,f,0.3,"triangle",0.17,i*0.11); }); }
+}
+
+/* ---------- board ---------- */
+function holesForMode(m){ return m === "advanced" ? 12 : 9; }
+function buildBoard(){
+  G.holes = holesForMode(G.mode);
+  G.guests = [];
+  var grid = $("grid"); grid.innerHTML = "";
+  $("board").classList.toggle("advanced", G.mode === "advanced");
+  for (var i=0;i<G.holes;i++){
+    var b = document.createElement("div");
+    b.className = "hole";
+    b.setAttribute("aria-hidden", "true");
+    b.innerHTML = '<span class="pit"><span class="char"></span></span>'
+      + '<span class="stars"><span>★</span><span>★</span><span>★</span></span>'
+      + '<span class="mound"></span>';
+    b.dataset.idx = i;
+    grid.appendChild(b);
+    G.guests.push(null);
+  }
+  /* idle preview guests */
+  if (!G.playing && !G.counting){
+    var preview = G.holes === 12 ? [1,4,7,10] : [1,4,7];
+    var kinds = [["mole","sprout"],["mole","carrot"],["rabbit",null],["mole","daisy"]];
+    preview.forEach(function(h,k){ showGuest(h, kinds[k][0], kinds[k][1]); });
+  }
+}
+function holeEl(i){ return $("grid").children[i]; }
+function showGuest(i, type, variant){
+  var el = holeEl(i); if (!el) return;
+  el.querySelector(".char").innerHTML = guestSVG(type, variant, false);
+  el.classList.remove("sink","dizzy");
+  requestAnimationFrame(function(){ el.classList.add("up"); });
+}
+function hideGuest(i){
+  var el = holeEl(i); if (!el) return;
+  el.classList.remove("up","dizzy"); el.classList.add("sink");
+  G.guests[i] = null;
+  setTimeout(function(){ el.classList.remove("sink"); }, 240);
+}
+function floatText(i, text, color){
+  var board = $("board"), el = holeEl(i);
+  var br = board.getBoundingClientRect(), hr = el.getBoundingClientRect();
+  var s = document.createElement("span");
+  s.className = "float-score"; s.textContent = text; s.style.color = color;
+  s.style.left = (hr.left - br.left + hr.width/2) + "px";
+  s.style.top = (hr.top - br.top + 16) + "px";
+  board.appendChild(s);
+  setTimeout(function(){ s.remove(); }, 900);
+}
+function puffAt(x, y, color){
+  var board = $("board"), br = board.getBoundingClientRect();
+  var s = document.createElement("span");
+  s.className = "puff";
+  s.style.left = (x - br.left) + "px"; s.style.top = (y - br.top) + "px";
+  s.style.background = "radial-gradient(circle," + color + " 0%,transparent 68%)";
+  board.appendChild(s);
+  setTimeout(function(){ s.remove(); }, 480);
+}
+
+/* ---------- HUD / renders ---------- */
+function renderHUD(){
+  $("scoreVal").textContent = G.score.toLocaleString();
+  $("bonkVal").textContent = G.bonks;
+  $("comboVal").textContent = "×" + comboMultiplier(G.combo);
+  $("comboCount").textContent = G.combo > 1 ? "(" + G.combo + ")" : "";
+}
+function renderTotals(){
+  $("cumulativeNum").textContent = save.cumulative.toLocaleString();
+  $("bestNum").textContent = save.best.toLocaleString();
+  $("gamesNum").textContent = save.games.toLocaleString();
+}
+function renderStreak(){
+  var st = save.streak, today = todayStr();
+  var shown = effectiveStreak(st, today);
+  $("streakPillNum").textContent = shown;
+  $("streakNum").textContent = shown;
+  $("freezeNum").textContent = st.freezes;
+  $("streakHint").textContent = st.lastDate && st.lastDate >= today
+    ? T().streakHintDone : T().streakHintTodo;
+  $("freezeInfo").textContent = T().freezeInfo(st.freezes);
+  var now = new Date(), y = now.getFullYear(), m = now.getMonth();
+  var first = new Date(y, m, 1), daysIn = new Date(y, m+1, 0).getDate();
+  var html = T().dow.map(function(d){ return '<div class="dow">'+d+'</div>'; }).join("");
+  for (var i=0;i<first.getDay();i++) html += '<div class="day blank"></div>';
+  for (var d=1;d<=daysIn;d++){
+    var ds = dateStr(new Date(y,m,d)), cls = "day";
+    if (st.checkins.indexOf(ds) >= 0) cls += " done";
+    else if (st.frozen.indexOf(ds) >= 0) cls += " frozen";
+    if (ds === today) cls += " today";
+    var mark = st.checkins.indexOf(ds) >= 0 ? "🔥" : (st.frozen.indexOf(ds) >= 0 ? "🧊" : "");
+    html += '<div class="'+cls+'">'+d+(mark?'<div style="font-size:10px;line-height:1">'+mark+'</div>':"")+'</div>';
+  }
+  $("calendar").innerHTML = html;
+  $("milestones").innerHTML = [3,7,14,30,60,100].map(function(n){
+    return '<span class="mile'+(shown>=n?" got":"")+'">'+T().mile(n)+(shown>=n?" ✓":"")+'</span>';
+  }).join("");
+}
+function renderDaily(){
+  var today = todayStr();
+  var isToday = save.daily.date === today;
+  var stars = isToday ? save.daily.stars : 0;
+  var best = isToday ? save.daily.bestScore : 0;
+  $("dailyInfo").textContent = T().dailyInfo(today);
+  $("dailyStars").innerHTML = "★".repeat(stars) + '<span class="off">' + "★".repeat(3-stars) + "</span>";
+  $("dailyBest").textContent = T().dailyBest(best);
+  var note = $("dailyNote");
+  if (G.mode === "daily"){
+    /* A round in progress (incl. paused across midnight) belongs to
+       its fixed start date, not to whatever today has become. */
+    var runActive = (G.playing || G.counting) && G.runDate;
+    var noteDate = runActive ? G.runDate : today;
+    var noteStars = save.daily.date === noteDate ? save.daily.stars : 0;
+    var noteBest = save.daily.date === noteDate ? save.daily.bestScore : 0;
+    note.style.display = "block";
+    note.textContent = T().dailyNote(noteDate, noteStars, noteBest);
+  } else note.style.display = "none";
+}
+function renderCodex(){
+  $("codexCount").textContent = T().codexCount(save.unlocked.length, VARIANTS.length);
+  $("codex").innerHTML = VARIANTS.map(function(v){
+    var got = save.unlocked.indexOf(v.id) >= 0;
+    var name = got ? (lang === "zh" ? v.zh : v.en) : T().locked;
+    var meta = got ? "× " + (save.counts[v.id]||0) : "· · ·";
+    return '<div class="slot'+(got?"":" locked")+'"><div class="art">'+animalSVG(v.id,false)+'</div>'
+      + '<div class="nm">'+name+'</div>'
+      + '<div class="rarity '+v.rarity+'">'+T()[v.rarity]+'</div>'
+      + '<div class="meta">'+meta+'</div></div>';
+  }).join("");
+}
+function renderLegend(){
+  var items = [
+    [animalSVG("sprout",false), T().legAnimal, "+10"],
+    [animalSVG("goldking",false), T().legGolden, "+50"],
+    [animalSVG("rainbow",false), T().legRainbow, "+30"],
+    [rabbitSVG(false), T().legRabbit, "−20 · −2s"],
+    [skunkSVG(false), T().legSkunk, "−30 · −3s"]
+  ];
+  $("legend").innerHTML = items.map(function(it){
+    return '<div class="item"><div class="art">'+it[0]+'</div><div class="cap">'+it[1]+'<small>'+it[2]+'</small></div></div>';
+  }).join("");
+}
+function renderIntro(){
+  $("introTitle").textContent = T().introTitle;
+  $("introStory").textContent = T().introStory;
+  $("introWarn").textContent = T().introWarn;
+  $("introCloseBtn").textContent = T().introClose;
+  $("countWarn").textContent = T().countWarn;
+  var items = [
+    [animalSVG("sprout",false), T().legAnimal, "+10", false],
+    [animalSVG("goldking",false), T().legGolden, "+50", false],
+    [animalSVG("rainbow",false), T().legRainbow, "+30", false],
+    [rabbitSVG(false), T().legRabbit, "−20 · −2s", true],
+    [skunkSVG(false), T().legSkunk, "−30 · −3s", true]
+  ];
+  $("introGrid").innerHTML = items.map(function(it){
+    return '<div class="item'+(it[3]?" no":"")+'"><div class="art">'+it[0]+'</div><div class="cap">'+it[1]+'<small>'+it[2]+'</small></div></div>';
+  }).join("");
+  $("introRules").innerHTML = T().introRules.map(function(r){ return "<li>"+r+"</li>"; }).join("");
+}
+function openIntro(){
+  if (G.counting) cancelCountdown();
+  if (G.playing && !G.paused) pauseGame();
+  renderIntro();
+  $("introModal").classList.remove("hidden");
+}
+function closeIntro(){
+  $("introModal").classList.add("hidden");
+  if (!save.seenIntro){ save.seenIntro = true; persistSave(); }
+}
+var toastTimer = null;
+function showToast(text){
+  var el = $("penaltyToast");
+  el.textContent = text;
+  el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 1900);
+}
+function renderStartPanel(){
+  $("startTitle").textContent = G.paused ? T().paused : T().ready;
+  $("startDesc").textContent = G.mode === "advanced" ? T().descAdvanced
+    : G.mode === "daily" ? T().descDaily : T().descClassic;
+  $("startBtn").textContent = G.paused ? T().resume : T().start;
+  renderDaily();
+}
+function renderModes(){
+  document.querySelectorAll(".mode-btn").forEach(function(b){
+    b.classList.toggle("on", b.dataset.mode === G.mode);
+    b.disabled = G.playing || G.counting;
+  });
+}
+function applyLang(){
+  document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var v = T()[el.dataset.i18n];
+    if (typeof v === "string") el.textContent = v;
+  });
+  var langLabel = lang === "zh" ? "🌐 EN" : "🌐 中文";
+  var langAria = lang === "zh" ? "Switch to English" : "Switch to Chinese";
+  $("langBtn").textContent = langLabel;
+  $("langBtn").setAttribute("aria-label", langAria);
+  $("introLangBtn").textContent = langLabel;
+  $("introLangBtn").setAttribute("aria-label", langAria);
+  $("gameTitle").textContent = lang === "zh" ? "動物打地鼠" : "NF Animal Bonk";
+  renderIntro();
+  renderTotals(); renderStreak(); renderCodex(); renderLegend(); renderStartPanel(); renderHUD();
+}
+function renderAll(){ renderTotals(); renderStreak(); renderDaily(); renderCodex(); renderModes(); renderHUD(); }
+
+/* ---------- game engine ---------- */
+function startGame(){
+  if (G.counting || settleInFlight) return; /* wait for settlement to land */
+  ensureAudio();
+  G.paused = false;
+  G.score = 0; G.bonks = 0; G.golden = 0; G.combo = 0; G.maxCombo = 0;
+  G.comboExpires = 0; G.penaltyMs = 0; G.nextIdx = 0; G.elapsed = 0; G.lastTickSec = 99;
+  /* Fixed start date: the daily seed, the daily record, and the
+     check-in all belong to the day the round started, even if the
+     countdown/round/paused game crosses midnight. Same date =>
+     identical schedule on every replay. */
+  G.runDate = todayStr();
+  var rng;
+  if (G.mode === "daily") rng = mulberry32(hashSeed("animal-bonk-daily-" + G.runDate));
+  else rng = mulberry32((Math.random()*4294967296) >>> 0);
+  G.schedule = buildSchedule(rng, holesForMode(G.mode), G.mode === "advanced");
+  G.counting = true;
+  buildBoard();
+  $("startOverlay").classList.add("hidden");
+  $("overOverlay").classList.add("hidden");
+  $("timeBar").style.width = "100%";
+  $("timeBarWrap").classList.remove("low");
+  $("timeVal").textContent = "60";
+  renderHUD();
+  /* 3-second countdown with the don't-bonk warning banner */
+  renderModes();
+  $("countWarn").textContent = T().countWarn;
+  var n = 3, numEl = $("countNum");
+  numEl.textContent = n;
+  $("countOverlay").classList.remove("hidden");
+  sfx("tick");
+  clearInterval(G.countTimer);
+  G.countTimer = setInterval(function(){
+    n -= 1;
+    if (n <= 0){
+      clearInterval(G.countTimer);
+      G.counting = false;
+      $("countOverlay").classList.add("hidden");
+      G.playing = true;
+      renderModes();
+      G.startStamp = performance.now();
+      clearInterval(G.timer);
+      G.timer = setInterval(tick, 50);
+    } else {
+      numEl.textContent = n;
+      numEl.style.animation = "none"; void numEl.offsetWidth; numEl.style.animation = "";
+      sfx("tick");
+    }
+  }, 750);
+}
+function cancelCountdown(){
+  if (!G.counting) return;
+  clearInterval(G.countTimer);
+  G.counting = false;
+  $("countOverlay").classList.add("hidden");
+  renderModes(); renderStartPanel();
+  $("startOverlay").classList.remove("hidden");
+}
+function currentElapsed(){
+  return G.paused ? G.elapsed : G.elapsed + (performance.now() - G.startStamp);
+}
+function tick(){
+  if (!G.playing || G.paused) return;
+  var el = currentElapsed();
+  while (G.nextIdx < G.schedule.length && G.schedule[G.nextIdx].at <= el){
+    var ev = G.schedule[G.nextIdx++];
+    if (!G.guests[ev.hole]){
+      G.guests[ev.hole] = {type:ev.type, variant:ev.variant, hideAt:el + ev.upMs, state:"up"};
+      showGuest(ev.hole, ev.type, ev.variant);
+      if (ev.type === "golden") sfx("pop");
+    }
+  }
+  for (var i=0;i<G.holes;i++){
+    var g = G.guests[i];
+    if (g && el >= g.hideAt) hideGuest(i);
+  }
+  if (G.combo > 0 && el > G.comboExpires){ G.combo = 0; renderHUD(); }
+  var remainMs = GAME_MS - el - G.penaltyMs;
+  var remainSec = Math.max(0, Math.ceil(remainMs/1000));
+  $("timeVal").textContent = remainSec;
+  $("timeBar").style.width = Math.max(0, remainMs/GAME_MS*100) + "%";
+  $("timeBarWrap").classList.toggle("low", remainMs <= 10000);
+  var bar = $("comboBar");
+  if (G.combo > 0) bar.style.width = Math.max(0, (G.comboExpires-el)/2600*100) + "%";
+  else bar.style.width = "0";
+  if (remainSec <= 5 && remainSec >= 1 && remainSec !== G.lastTickSec){
+    G.lastTickSec = remainSec; sfx("tick");
+  }
+  if (remainMs <= 0) endGame();
+}
+function pauseGame(){
+  if (!G.playing || G.paused) return;
+  G.elapsed = currentElapsed(); G.paused = true;
+  renderStartPanel();
+  $("startOverlay").classList.remove("hidden");
+}
+function resumeGame(){
+  if (!G.playing || !G.paused) return;
+  G.paused = false; G.startStamp = performance.now();
+  $("startOverlay").classList.add("hidden");
+}
+function unlockVariant(id){
+  if (save.unlocked.indexOf(id) < 0) save.unlocked.push(id);
+  save.counts[id] = (save.counts[id]||0) + 1;
+}
+function bonkHole(i, clientX, clientY){
+  if (!G.playing || G.paused) return;
+  var el = currentElapsed();
+  var g = G.guests[i];
+  var holeRect = holeEl(i).getBoundingClientRect();
+  var x = clientX != null ? clientX : holeRect.left + holeRect.width/2;
+  var y = clientY != null ? clientY : holeRect.top + holeRect.height/2;
+  if (!g || g.state !== "up"){
+    G.combo = 0; renderHUD();
+    puffAt(x, y, "rgba(160,110,60,.85)");
+    sfx("miss");
+    return;
+  }
+  if (g.type === "mole" || g.type === "golden"){
+    G.combo += 1;
+    G.maxCombo = Math.max(G.maxCombo, G.combo);
+    G.comboExpires = el + 2600;
+    var base = g.type === "golden" ? 50 : (g.variant === "rainbow" ? 30 : 10);
+    var pts = base * comboMultiplier(G.combo);
+    G.score += pts; G.bonks += 1;
+    if (g.type === "golden") G.golden += 1;
+    unlockVariant(g.variant);
+    g.state = "dizzy"; g.hideAt = el + 420;
+    var hel = holeEl(i);
+    hel.querySelector(".char").innerHTML = guestSVG(g.type, g.variant, true);
+    hel.classList.add("dizzy");
+    floatText(i, "+" + pts, g.type === "golden" ? "#d98e00" : "#2c7a1e");
+    puffAt(x, y, g.type === "golden" ? "rgba(255,200,40,.9)" : "rgba(255,240,170,.9)");
+    sfx(g.type === "golden" ? "golden" : "bonk");
+  } else if (g.type === "skunk"){
+    G.combo = 0;
+    G.score = Math.max(0, G.score - 30);
+    G.penaltyMs += 3000;
+    g.state = "dizzy"; g.hideAt = el + 560;
+    var sel = holeEl(i);
+    sel.querySelector(".char").innerHTML = skunkSVG(true);
+    sel.classList.add("dizzy");
+    floatText(i, "−30 · −3s", "#4c7a1e");
+    puffAt(x, y, "rgba(122,199,79,.95)");
+    var board = $("board");
+    board.classList.remove("shake"); void board.offsetWidth; board.classList.add("shake");
+    showToast(T().toastSkunk);
+    sfx("skunk");
+  } else if (g.type === "rabbit"){
+    G.combo = 0;
+    G.score = Math.max(0, G.score - 20);
+    G.penaltyMs += 2000;
+    g.state = "dizzy"; g.hideAt = el + 500;
+    var rel = holeEl(i);
+    rel.querySelector(".char").innerHTML = rabbitSVG(true);
+    rel.classList.add("dizzy");
+    floatText(i, "−20 · −2s", "#c94f7c");
+    puffAt(x, y, "rgba(255,180,205,.9)");
+    showToast(T().toastRabbit);
+    sfx("rabbit");
+  }
+  renderHUD();
+}
+function endGame(){
+  if (settleInFlight) return; /* duplicate settlement while waiting for the lock: ignore */
+  G.playing = false; G.paused = false;
+  clearInterval(G.timer);
+  for (var i=0;i<G.holes;i++) if (G.guests[i]) hideGuest(i);
+  /* Snapshot the round, then settle inside the save-lock transaction
+     (re-read/merge, apply, write). The result panel is shown from the
+     merged save once the transaction lands. */
+  var r = {score:G.score, bonks:G.bonks, golden:G.golden, maxCombo:G.maxCombo,
+    mode:G.mode, runDate:G.runDate || todayStr()};
+  settleRound(r).then(function(out){ showResult(r, out); }, function(){
+    showResult(r, {isRecord:false, stars:null, persisted:false,
+      check:{oldDate:false, already:false, usedFreeze:false, usedFreezeCount:0,
+        awardedFreeze:false, freezeFull:false}});
+  });
+}
+function showResult(r, out){
+  var isRecord = out.isRecord, stars = out.stars, check = out.check;
+  G.lastResult = {score:r.score, bonks:r.bonks, maxCombo:r.maxCombo, stars:stars,
+    isRecord:isRecord, mode:r.mode, date:r.runDate};
+  /* result panel */
+  $("finalScore").textContent = r.score.toLocaleString();
+  $("recordBadge").classList.toggle("show", isRecord && r.score > 0);
+  var fs = $("finalStars");
+  if (stars !== null){
+    fs.style.display = "block";
+    fs.innerHTML = "★".repeat(stars) + '<span class="off">' + "★".repeat(3-stars) + "</span>";
+  } else fs.style.display = "none";
+  $("finalDetail").textContent = T().finalDetail(r.bonks, r.maxCombo, save.best, save.cumulative);
+  /* Claim only what actually happened in the merged save. */
+  var msg;
+  if (check.oldDate) msg = T().streakMsgKept(save.streak.count);
+  else if (check.already) msg = T().streakMsgAlready(save.streak.count);
+  else {
+    msg = T().streakMsg(save.streak.count);
+    if (check.usedFreeze) msg += " " + T().freezeUsed(check.usedFreezeCount);
+    if (check.awardedFreeze) msg += " " + T().freezeAwarded;
+    else if (check.freezeFull) msg += " " + T().freezeFull;
+  }
+  if (!out.persisted) msg += " " + T().saveFailed;
+  $("finalStreak").textContent = msg;
+  shareBlob = null;
+  if (shareBlobUrl){ URL.revokeObjectURL(shareBlobUrl); shareBlobUrl = null; }
+  $("sharePreview").style.display = "none";
+  $("shareRow").style.display = "none";
+  $("shareMsg").textContent = "";
+  $("overOverlay").classList.remove("hidden");
+  if (isRecord && r.score > 0){ confetti(); sfx("record"); }
+  else { if (stars === 3) confetti(); sfx("fanfare"); }
+  renderAll(); renderStartPanel();
+  setTimeout(function(){ if (!G.playing) buildBoard(); }, 500);
+}
+function confetti(){
+  var box = $("confetti"); box.innerHTML = "";
+  var glyphs = ["★","🥕","✦","●","★"];
+  var colors = ["#ffb400","#57c93e","#ff6a9d","#4aa3ff","#e5484d"];
+  for (var i=0;i<42;i++){
+    var s = document.createElement("span");
+    s.textContent = glyphs[i % glyphs.length];
+    s.style.left = (Math.random()*96) + "%";
+    s.style.color = colors[i % colors.length];
+    s.style.fontSize = (13 + Math.random()*17) + "px";
+    s.style.animationDuration = (1.6 + Math.random()*1.6) + "s";
+    s.style.animationDelay = (Math.random()*0.7) + "s";
+    box.appendChild(s);
+  }
+  setTimeout(function(){ box.innerHTML = ""; }, 4200);
+}
+
+/* ---------- share card (canvas, no external links) ---------- */
+var shareBlobUrl = null;
+var shareBlob = null;
+function shareTextNow(){
+  var r = G.lastResult || {score:0, date:todayStr()};
+  return T().shareText(r.score, save.best, save.cumulative,
+    effectiveStreak(save.streak, r.date || todayStr()));
+}
+function drawShareCard(){
+  var r = G.lastResult || {score:0, stars:null, date:todayStr()};
+  var c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+  var x = c.getContext("2d");
+  var grad = x.createLinearGradient(0,0,0,1350);
+  grad.addColorStop(0,"#bfe8ff"); grad.addColorStop(0.45,"#d8f3c0"); grad.addColorStop(1,"#6db84e");
+  x.fillStyle = grad; x.fillRect(0,0,1080,1350);
+  x.fillStyle = "#ffffff"; x.globalAlpha = 0.85;
+  [[210,150,90],[330,130,64],[820,110,78],[930,140,54]].forEach(function(cl){
+    x.beginPath(); x.arc(cl[0],cl[1],cl[2],0,7); x.fill();
+  });
+  x.globalAlpha = 1;
+  x.textAlign = "center";
+  x.fillStyle = "#2c7a1e";
+  x.font = "900 104px ui-rounded, system-ui, sans-serif";
+  x.fillText(lang==="zh" ? "動物打地鼠" : "NF Animal Bonk", 540, 300);
+  x.font = "700 44px system-ui, sans-serif"; x.fillStyle = "#41602f";
+  x.fillText((lang==="zh" ? "NF Animal Bonk" : "動物打地鼠") + " · " + r.date, 540, 368);
+  /* garden holes with a hamster */
+  for (var row=0;row<2;row++) for (var col=0;col<3;col++){
+    var cx = 230 + col*310, cy = 560 + row*250;
+    if (row===0 && col===1){
+      x.fillStyle = "#8a9a5b"; x.beginPath(); x.arc(cx,cy-96,86,0,7); x.fill();
+      x.fillStyle = "#e6eecb"; x.beginPath(); x.ellipse(cx,cy-58,50,38,0,0,7); x.fill();
+      x.fillStyle = "#3f9e2c"; x.beginPath(); x.arc(cx,cy-128,72,Math.PI,0); x.fill();
+      x.fillRect(cx-88,cy-138,176,20);
+      x.fillStyle = "#2b2118";
+      x.beginPath(); x.arc(cx-30,cy-96,10,0,7); x.fill();
+      x.beginPath(); x.arc(cx+30,cy-96,10,0,7); x.fill();
+      x.fillStyle = "#e56b8c"; x.beginPath(); x.ellipse(cx,cy-72,16,11,0,0,7); x.fill();
+      x.fillStyle = "#ffd21f"; x.font = "64px system-ui";
+      x.fillText("★", cx-104, cy-168); x.fillText("★", cx+104, cy-186); x.fillText("★", cx, cy-216);
+    }
+    var hg = x.createRadialGradient(cx,cy-16,10,cx,cy,150);
+    hg.addColorStop(0,"#2e1c0e"); hg.addColorStop(0.45,"#6b4423"); hg.addColorStop(1,"#a06a3a");
+    x.fillStyle = hg; x.beginPath(); x.ellipse(cx,cy,138,44,0,0,7); x.fill();
+  }
+  x.fillStyle = "#24351c";
+  x.font = "900 168px ui-rounded, system-ui, sans-serif";
+  x.fillText(r.score.toLocaleString(), 540, 1146);
+  x.font = "800 46px system-ui, sans-serif"; x.fillStyle = "#41602f";
+  var line = (lang==="zh" ? "最高 " : "Best ") + save.best.toLocaleString()
+    + " · " + (lang==="zh" ? "累計 " : "Lifetime ") + save.cumulative.toLocaleString()
+    + " · 🔥 " + effectiveStreak(save.streak, r.date || todayStr())
+    + (lang==="zh" ? " 天" : " days");
+  x.fillText(line, 540, 1224);
+  if (r.stars !== null && r.stars !== undefined){
+    x.font = "72px system-ui"; x.fillStyle = "#ffb400";
+    x.fillText("★".repeat(r.stars) + "☆".repeat(3-r.stars), 540, 1310);
+  }
+  return c;
+}
+function makeShareCard(){
+  var c;
+  try { c = drawShareCard(); } catch(e){ c = null; }
+  if (!c || !c.toBlob){
+    shareBlob = null;
+    $("shareRow").style.display = "flex"; /* copy-text fallback stays available */
+    $("shareMsg").textContent = T().shareCardFail;
+    return;
+  }
+  c.toBlob(function(blob){
+    if (!blob){
+      shareBlob = null;
+      $("shareRow").style.display = "flex";
+      $("shareMsg").textContent = T().shareCardFail;
+      return;
+    }
+    shareBlob = blob;
+    if (shareBlobUrl) URL.revokeObjectURL(shareBlobUrl);
+    shareBlobUrl = URL.createObjectURL(blob);
+    var img = $("sharePreview");
+    img.src = shareBlobUrl; img.style.display = "block";
+    $("shareRow").style.display = "flex";
+    $("shareMsg").textContent = T().shareReady;
+  }, "image/png");
+}
+/* Native share with honest downgrade: success is claimed only when
+   the share promise resolves; cancelling sends nothing and triggers
+   no fallback download; failure/unsupported points at the download
+   and copy buttons without claiming anything was sent. */
+function nativeShare(){
+  var msg = $("shareMsg");
+  if (!navigator.share){ msg.textContent = T().shareUnsupported; return; }
+  var text = shareTextNow();
+  var r = G.lastResult || {date:todayStr()};
+  var file = null;
+  try {
+    if (shareBlob && typeof File !== "undefined")
+      file = new File([shareBlob], "nf-animal-bonk-" + (r.date || todayStr()) + ".png",
+        {type:"image/png"});
+  } catch(e){ file = null; }
+  var payload = null, textOnly = false;
+  if (file && navigator.canShare && navigator.canShare({files:[file]})){
+    payload = {files:[file], title:lang==="zh" ? "動物打地鼠" : "NF Animal Bonk", text:text};
+  } else if (!file || !navigator.canShare || !navigator.canShare({files:[file]})){
+    payload = {title:lang==="zh" ? "動物打地鼠" : "NF Animal Bonk", text:text};
+    textOnly = !!shareBlob; /* an image exists but could not be attached */
+    if (navigator.canShare && !navigator.canShare(payload)){
+      msg.textContent = T().shareUnsupported; return;
+    }
+  }
+  var p;
+  try { p = navigator.share(payload); }
+  catch(e){ msg.textContent = T().shareFailed; return; }
+  if (!p || !p.then){ msg.textContent = T().shareFailed; return; }
+  p.then(function(){
+    msg.textContent = textOnly ? T().shareTextDone : T().shareDone;
+  }, function(err){
+    msg.textContent = err && err.name === "AbortError"
+      ? T().shareCancelled : T().shareFailed;
+  });
+}
+
+/* ---------- wiring ---------- */
+function moveHammer(clientX, clientY){
+  var board = $("board"), br = board.getBoundingClientRect();
+  var h = $("hammer");
+  h.style.left = (clientX - br.left) + "px";
+  h.style.top = (clientY - br.top) + "px";
+  h.classList.add("show");
+}
+var lastPointerBonk = {hole:-1, at:0};
+function init(){
+  $("hammer").innerHTML = hammerSVG();
+  $("soundBtn").textContent = save.sound ? "🔊" : "🔇";
+  buildBoard();
+  applyLang();
+  renderAll();
+  if (!save.seenIntro) openIntro();
+
+  document.querySelectorAll(".mode-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      if (G.playing || G.counting) return;
+      G.mode = b.dataset.mode; save.mode = G.mode; persistSave();
+      $("overOverlay").classList.add("hidden");
+      $("startOverlay").classList.remove("hidden");
+      buildBoard(); renderModes(); renderStartPanel();
+    });
+  });
+  $("howBtn").addEventListener("click", openIntro);
+  $("introCloseBtn").addEventListener("click", closeIntro);
+  $("introModal").addEventListener("click", function(e){ if (e.target === this) closeIntro(); });
+  $("startBtn").addEventListener("click", function(){
+    if (G.paused) resumeGame(); else startGame();
+  });
+  $("againBtn").addEventListener("click", startGame);
+  $("shareBtn").addEventListener("click", makeShareCard);
+  $("nativeShareBtn").addEventListener("click", nativeShare);
+  $("downloadBtn").addEventListener("click", function(){
+    if (!shareBlobUrl){ $("shareMsg").textContent = T().shareCardFail; return; }
+    var r = G.lastResult || {date:todayStr()};
+    var a = document.createElement("a");
+    a.href = shareBlobUrl; a.download = "nf-animal-bonk-" + (r.date || todayStr()) + ".png";
+    document.body.appendChild(a); a.click(); a.remove();
+    $("shareMsg").textContent = T().downloadStarted;
+  });
+  $("copyBtn").addEventListener("click", function(){
+    var txt = shareTextNow();
+    function done(ok){
+      $("shareMsg").textContent = ok ? T().copied : T().copyFail + " " + txt;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ done(false); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e){}
+      ta.remove(); done(ok);
+    }
+  });
+  $("soundBtn").addEventListener("click", function(){
+    save.sound = !save.sound; persistSave();
+    $("soundBtn").textContent = save.sound ? "🔊" : "🔇";
+    if (save.sound) sfx("pop");
+  });
+  function toggleLang(){
+    lang = lang === "zh" ? "en" : "zh";
+    save.lang = lang; persistSave(); applyLang();
+  }
+  $("langBtn").addEventListener("click", toggleLang);
+  $("introLangBtn").addEventListener("click", toggleLang);
+
+  var board = $("board");
+  board.addEventListener("pointermove", function(e){ moveHammer(e.clientX, e.clientY); });
+  board.addEventListener("pointerleave", function(){ $("hammer").classList.remove("show"); });
+  board.addEventListener("pointerdown", function(e){
+    moveHammer(e.clientX, e.clientY);
+    var h = $("hammer");
+    h.classList.remove("bonk"); void h.offsetWidth; h.classList.add("bonk");
+    var holeElHit = e.target.closest ? e.target.closest(".hole") : null;
+    if (holeElHit && G.playing && !G.paused){
+      var idx = +holeElHit.dataset.idx;
+      lastPointerBonk = {hole:idx, at:Date.now()};
+      bonkHole(idx, e.clientX, e.clientY);
+    } else if (G.playing && !G.paused && !e.target.closest(".overlay")){
+      /* tapped garden but no hole: counts as a miss */
+      G.combo = 0; renderHUD();
+      puffAt(e.clientX, e.clientY, "rgba(160,110,60,.85)");
+      sfx("miss");
+    }
+  });
+  $("grid").addEventListener("click", function(e){
+    var holeElHit = e.target.closest ? e.target.closest(".hole") : null;
+    if (!holeElHit) return;
+    var idx = +holeElHit.dataset.idx;
+    if (lastPointerBonk.hole === idx && Date.now() - lastPointerBonk.at < 500) return;
+    if (G.playing && !G.paused) bonkHole(idx, null, null); /* keyboard activation */
+  });
+  board.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+  document.addEventListener("keydown", function(e){
+    if (!G.playing || G.paused) return;
+    var keys = ["1","2","3","4","5","6","7","8","9","0","-","="];
+    var idx = keys.indexOf(e.key);
+    if (idx >= 0 && idx < G.holes) bonkHole(idx, null, null);
+  });
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden){ cancelCountdown(); pauseGame(); }
+  });
+  /* Another tab saved: sync inside the same save lock, re-reading the
+     stored save there, and merge it with this tab's unsaved delta
+     instead of letting either tab overwrite the other. */
+  window.addEventListener("storage", function(e){
+    if (e.key !== SAVE_KEY || !e.newValue) return;
+    withSaveLock(function(){
+      if (refreshSaveFromStorageLocked() !== "ok") return;
+      lang = save.lang;
+      $("soundBtn").textContent = save.sound ? "🔊" : "🔇";
+      if (!G.playing && !G.counting){
+        G.mode = save.mode;
+        buildBoard();
+        applyLang();
+        renderModes();
+      } else {
+        applyLang();
+      }
+    });
+  });
+}
+document.addEventListener("DOMContentLoaded", init);
+
+/* exposed for automated verification */
+window.__ANIMAL_BONK__ = {
+  buildSchedule: buildSchedule, sanitizeSave: sanitizeSave, applyCheckin: applyCheckin,
+  effectiveStreak: effectiveStreak, mergeSave: mergeSave, loadSave: loadSave,
+  persistSave: persistSave, defaultSave: defaultSave,
+  withSaveLock: withSaveLock, isSaveLockDegraded: isSaveLockDegraded,
+  settleRound: settleRound, unlockVariant: unlockVariant,
+  comboMultiplier: comboMultiplier, dailyStars: dailyStars, mulberry32: mulberry32,
+  hashSeed: hashSeed, startGame: startGame, bonkHole: bonkHole,
+  state: function(){ return {playing:G.playing, paused:G.paused, counting:G.counting, mode:G.mode, score:G.score,
+    runDate:G.runDate,
+    combo:G.combo, bonks:G.bonks, holes:G.holes,
+    guests:G.guests.map(function(g){ return g ? {type:g.type, variant:g.variant, state:g.state} : null; })}; },
+  save: function(){ return JSON.parse(JSON.stringify(save)); },
+  setMode: function(m){ if (!G.playing){ G.mode = m; buildBoard(); renderModes(); renderStartPanel(); } }
+};
+</script>
+</body>
+</html>

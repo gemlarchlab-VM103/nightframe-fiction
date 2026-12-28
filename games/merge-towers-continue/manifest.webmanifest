@@ -1,6 +1,6 @@
 {
   "id": "/nightframe-fiction/games/merge-towers-continue/",
-  "name": "王國防線（接關版） · Merge Towers: Kingdom Defense – Continue",
+  "name": "王國防線（接關版） · NF Twinspire Defense – Continue",
   "short_name": "王國接關版",
   "lang": "zh-Hant",
   "start_url": "/nightframe-fiction/games/merge-towers-continue/",
@@ -20,6 +20,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/nightframe-fiction/games/icons/merge-towers-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

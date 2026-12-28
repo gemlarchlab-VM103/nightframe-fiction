@@ -1,6 +1,6 @@
 {
   "id": "/nightframe-fiction/merge-towers/",
-  "name": "王國防線（原版） · Merge Towers: Kingdom Defense",
+  "name": "王國防線（原版） · NF Twinspire Defense",
   "short_name": "王國防線",
   "lang": "zh-Hant",
   "start_url": "/nightframe-fiction/merge-towers/",
@@ -20,6 +20,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/nightframe-fiction/games/icons/merge-towers-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

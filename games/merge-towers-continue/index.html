@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="/nightframe-fiction/games/icons/merge-towers-192.png"><link rel="apple-touch-icon" href="/nightframe-fiction/games/icons/merge-towers-192.png">
-<title>Kingdom Defense — Tower Defense</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="/nightframe-fiction/games/icons/merge-towers-192.png"><link rel="apple-touch-icon" href="/nightframe-fiction/games/icons/merge-towers-180.png">
+<title>NF Twinspire Defense</title>
 <style>
   *{box-sizing:border-box}
   :root{
@@ -613,7 +613,7 @@
 <div class="shell">
   <header class="topbar">
     <div class="brand">
-      <h1 id="gameTitle">Kingdom <span>Defense</span></h1>
+      <h1 id="gameTitle">NF Twinspire <span>Defense</span></h1>
       <div class="level-label" id="levelLabel"></div>
     </div>
     <nav class="top-actions" aria-label="Game options">
@@ -687,7 +687,7 @@ function px(g){return (g+0.5)*CELL;}
 
 var STR={
   en:{
-    title:'Kingdom <span>Defense</span>',menu:'☰ Menu',help:'? Help',soundOn:'🔊 Sound',soundOff:'🔇 Muted',
+    title:'NF Twinspire <span>Defense</span>',menu:'☰ Menu',help:'? Help',soundOn:'🔊 Sound',soundOff:'🔇 Muted',
     gold:'Gold',lives:'Lives',wave:'Wave',score:'Score',towers:'Build a tower',paused:'PAUSED',
     startWave:'▶ Start wave {n}',waveRunning:'⚔ Wave {n} — {left} left',pause:'⏸ Pause',resume:'▶ Resume',
     speed:'⏩ Speed ×{n}',restart:'↺ Restart',level:'Level {n}',chapter:'Chapter {n}',endless:'Endless',
@@ -781,7 +781,7 @@ var STR={
     freezeEarnedMsg:'🧊 Earned a freeze card ({n}/2).',
     freezeUsedMsg:'🧊 Freeze card auto-used ×{n} — streak saved!',
     shareStreakBtn:'📤 Share streak',
-    shareTextStreak:'Merge Towers: {n}-day streak check-in! Best {best} days. 🔥',
+    shareTextStreak:'NF Twinspire Defense: {n}-day streak check-in! Best {best} days. 🔥',
     cardStreakTitle:'Streak Check-in',cardBestStreak:'Best streak {n} days',
     cardFreeze:'Freeze cards {n}/2',cardMilestones:'Milestones {n}/4 lit',
     startDaily:'▶ Start today\'s challenge',notToday:'Not available today',
@@ -829,11 +829,11 @@ var STR={
     shareDownloaded:'Download started — check your downloads',shareCopiedOnly:'Share text copied — image download could not start',
     shareFailed:'Sharing failed — neither image nor text went out',
     shareRewardAlready:'Today\'s share reward was already claimed',
-    shareTextDaily:'Merge Towers Daily Challenge {date} cleared {stars} — {streak}-day streak!',
-    shareTextWeekly:'Merge Towers: defeated this week\'s boss {name} {stars}!',
-    shareTextWeeklyCatchUp:'Merge Towers: caught up and defeated {name} {stars}!',
-    shareTextLevel:'Merge Towers Level {n} cleared with 3 stars!',
-    shareTextCodex:'Merge Towers Codex {pct}% complete — {merges}/36 merges, {enemies}/9 enemies, {bosses}/12 weekly bosses!',
+    shareTextDaily:'NF Twinspire Defense Daily Challenge {date} cleared {stars} — {streak}-day streak!',
+    shareTextWeekly:'NF Twinspire Defense: defeated this week\'s boss {name} {stars}!',
+    shareTextWeeklyCatchUp:'NF Twinspire Defense: caught up and defeated {name} {stars}!',
+    shareTextLevel:'NF Twinspire Defense Level {n} cleared with 3 stars!',
+    shareTextCodex:'NF Twinspire Defense Codex {pct}% complete — {merges}/36 merges, {enemies}/9 enemies, {bosses}/12 weekly bosses!',
     cardDaily:'Daily Challenge',cardWeekly:'Weekly Boss',cardLevel:'Level {n}',cardCodex:'Codex',
     cardStreak:'{n}-day streak',cardScore:'Score {n}',cardLives:'Lives left {n}',
     cardMerges:'Merges {n}/36',cardEnemies:'Enemies {n}/9',cardBosses:'Weekly bosses {n}/12',
@@ -854,9 +854,9 @@ var STR={
     continueRefundRetry:'Retry refund',
     continueSaveFailedBanner:'🎟 Saving failed — the ticket was NOT used and the stage was not revived. Retry safely; the same continue can never deduct twice.',
     continueRetryBtn:'Retry continue',
-    shareTextLevelContinued:'Merge Towers Level {n} cleared {stars} with a continue ticket 🎟!',
-    shareTextEndless:'Merge Towers Endless: survived to wave {n}!',
-    shareTextEndlessContinued:'Merge Towers Endless: survived to wave {n} with a continue ticket 🎟!',
+    shareTextLevelContinued:'NF Twinspire Defense Level {n} cleared {stars} with a continue ticket 🎟!',
+    shareTextEndless:'NF Twinspire Defense Endless: survived to wave {n}!',
+    shareTextEndlessContinued:'NF Twinspire Defense Endless: survived to wave {n} with a continue ticket 🎟!',
     cardEndless:'Endless',cardWave:'Wave {n}',
     helpMode7:'<b>Continue tickets:</b> when lives hit zero in a normal level or endless run, you may spend 1 ticket (once per stage) to return to the start of the current wave with towers and gold restored and lives at half. Free retry is always available. Earn tickets from daily check-in and chapter boss milestones (hold up to 5). A continued clear caps at 2 stars and is marked 🎟; daily and weekly boss stages cannot continue.',
     canvasLabel:'Tower defense battlefield. Tap a grass tile to build. Keyboard: arrow keys move the cursor, Enter builds or selects.',
@@ -957,7 +957,7 @@ var STR={
     freezeEarnedMsg:'🧊 獲得凍結卡（{n}/2）。',
     freezeUsedMsg:'🧊 已自動使用凍結卡 ×{n}，連勝保住了！',
     shareStreakBtn:'📤 分享連勝',
-    shareTextStreak:'Merge Towers 王國防線：連勝報到 {n} 天！最佳 {best} 天 🔥',
+    shareTextStreak:'NF Twinspire Defense 王國防線：連勝報到 {n} 天！最佳 {best} 天 🔥',
     cardStreakTitle:'連勝報到',cardBestStreak:'最佳連續 {n} 天',
     cardFreeze:'凍結卡 {n}/2',cardMilestones:'里程碑點亮 {n}/4',
     startDaily:'▶ 開始今日挑戰',notToday:'今日不可用',
@@ -1005,11 +1005,11 @@ var STR={
     shareDownloaded:'已開始下載圖片，請確認下載檔案',shareCopiedOnly:'分享文字已複製，圖片未能開始下載',
     shareFailed:'分享失敗：圖片與文字都未能送出',
     shareRewardAlready:'今日分享獎勵已領取',
-    shareTextDaily:'Merge Towers 王國防線 {date} 每日挑戰通關 {stars}，連續 {streak} 天！',
-    shareTextWeekly:'Merge Towers 王國防線：擊敗本週 Boss {name} {stars}！',
-    shareTextWeeklyCatchUp:'Merge Towers 王國防線：補打擊敗 {name} {stars}！',
-    shareTextLevel:'Merge Towers 王國防線 第 {n} 關三星通關！',
-    shareTextCodex:'Merge Towers 王國防線 圖鑑完成度 {pct}%——合成 {merges}/36、敵人 {enemies}/9、週 Boss {bosses}/12！',
+    shareTextDaily:'NF Twinspire Defense 王國防線 {date} 每日挑戰通關 {stars}，連續 {streak} 天！',
+    shareTextWeekly:'NF Twinspire Defense 王國防線：擊敗本週 Boss {name} {stars}！',
+    shareTextWeeklyCatchUp:'NF Twinspire Defense 王國防線：補打擊敗 {name} {stars}！',
+    shareTextLevel:'NF Twinspire Defense 王國防線 第 {n} 關三星通關！',
+    shareTextCodex:'NF Twinspire Defense 王國防線 圖鑑完成度 {pct}%——合成 {merges}/36、敵人 {enemies}/9、週 Boss {bosses}/12！',
     cardDaily:'每日挑戰',cardWeekly:'每週 Boss',cardLevel:'第 {n} 關',cardCodex:'圖鑑',
     cardStreak:'連續 {n} 天',cardScore:'分數 {n}',cardLives:'剩餘生命 {n}',
     cardMerges:'合成 {n}/36',cardEnemies:'敵人 {n}/9',cardBosses:'週 Boss {n}/12',
@@ -1030,9 +1030,9 @@ var STR={
     continueRefundRetry:'重試退款',
     continueSaveFailedBanner:'🎟 保存失敗 — 接關券尚未扣除、關卡尚未復活。可安全重試；同一次接關不會重複扣券。',
     continueRetryBtn:'重試接關',
-    shareTextLevelContinued:'Merge Towers 王國防線 第 {n} 關接關通關 {stars} 🎟！',
-    shareTextEndless:'Merge Towers 王國防線 無盡模式撐到第 {n} 波！',
-    shareTextEndlessContinued:'Merge Towers 王國防線 無盡模式接關撐到第 {n} 波 🎟！',
+    shareTextLevelContinued:'NF Twinspire Defense 王國防線 第 {n} 關接關通關 {stars} 🎟！',
+    shareTextEndless:'NF Twinspire Defense 王國防線 無盡模式撐到第 {n} 波！',
+    shareTextEndlessContinued:'NF Twinspire Defense 王國防線 無盡模式接關撐到第 {n} 波 🎟！',
     cardEndless:'無盡模式',cardWave:'第 {n} 波',
     helpMode7:'<b>接關券：</b>一般關卡或無盡模式生命歸零時，可用 1 張接關券（每關最多 1 次）回到本波開始，塔與金幣還原、生命補一半。免費重新挑戰永遠可用。接關券由每日報到與章節 Boss 里程碑取得，最多持有 5 張。接關通關星級上限 2 星並標記 🎟；每日挑戰與每週 Boss 不給接關。',
     canvasLabel:'塔防戰場。點草地格子蓋塔。鍵盤：方向鍵移動游標，Enter 蓋塔或選取。',
@@ -3413,7 +3413,7 @@ function langBtnLabel(){return lang==='en'?'🌐 中文':'🌐 EN';}
 function langBtnAria(){return lang==='en'?'Switch to Traditional Chinese':'切換為英文 (Switch to English)';}
 function renderStaticText(){
   document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
-  document.title=lang==='zh'?'王國防線 — 塔防策略':'Kingdom Defense — Tower Defense';
+  document.title=lang==='zh'?'王國防線 — 塔防策略':'NF Twinspire Defense';
   els.gameTitle.innerHTML=tr('title');
   els.menuBtn.textContent=tr('menu');
   els.helpBtn.textContent=tr('help');
@@ -3932,10 +3932,10 @@ function drawShareCard(data){
   g.textAlign='center';
   g.fillStyle='#f2f7ee';
   g.font='900 96px system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
-  g.fillText('Merge Towers',540,190);
+  g.fillText('NF Twinspire Defense',540,190);
   g.font='800 54px system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
   g.fillStyle='#57c96b';
-  g.fillText(lang==='zh'?'王國防線':'Kingdom Defense',540,268);
+  g.fillText(lang==='zh'?'王國防線':'NF Twinspire Defense',540,268);
   g.font='800 58px system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
   g.fillStyle='#f2c14e';
   g.fillText(data.heading,540,392);
@@ -3958,7 +3958,7 @@ function shareCurrentCard(){
   if(!data)return;
   shareReturnMode=overlayMode;shareReturnData=overlayData;
   var canvasEl=drawShareCard(data);
-  var fileName='merge-towers-'+data.kind+'-'+data.date+'.png';
+  var fileName='nf-twinspire-defense-'+data.kind+'-'+data.date+'.png';
   function fallback(blob){
     /* Report only what actually happened: the download click and
        the clipboard promise each succeed or fail on their own, and
@@ -3993,7 +3993,7 @@ function shareCurrentCard(){
     var file=null;
     try{file=new File([blob],fileName,{type:'image/png'});}catch(e){file=null;}
     if(file&&navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){
-      navigator.share({files:[file],title:'Merge Towers',text:data.text}).then(function(){},function(err){
+      navigator.share({files:[file],title:'NF Twinspire Defense',text:data.text}).then(function(){},function(err){
         if(err&&err.name==='AbortError')return;
         fallback(blob);
       });

@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="/nightframe-fiction/games/icons/merge-towers-192.png"><link rel="apple-touch-icon" href="/nightframe-fiction/games/icons/merge-towers-192.png">
-<title>Kingdom Defense — Tower Defense</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="/nightframe-fiction/games/icons/merge-towers-192.png"><link rel="apple-touch-icon" href="/nightframe-fiction/games/icons/merge-towers-180.png">
+<title>NF Twinspire Defense</title>
 <style>
   *{box-sizing:border-box}
   :root{
@@ -497,7 +497,7 @@
 <div class="shell">
   <header class="topbar">
     <div class="brand">
-      <h1 id="gameTitle">Kingdom <span>Defense</span></h1>
+      <h1 id="gameTitle">NF Twinspire <span>Defense</span></h1>
       <div class="level-label" id="levelLabel"></div>
     </div>
     <nav class="top-actions" aria-label="Game options">
@@ -567,7 +567,7 @@ function px(g){return (g+0.5)*CELL;}
 
 var STR={
   en:{
-    title:'Kingdom <span>Defense</span>',menu:'☰ Menu',help:'? Help',soundOn:'🔊 Sound',soundOff:'🔇 Muted',
+    title:'NF Twinspire <span>Defense</span>',menu:'☰ Menu',help:'? Help',soundOn:'🔊 Sound',soundOff:'🔇 Muted',
     gold:'Gold',lives:'Lives',wave:'Wave',score:'Score',towers:'Build a tower',paused:'PAUSED',
     startWave:'▶ Start wave {n}',waveRunning:'⚔ Wave {n} — {left} left',pause:'⏸ Pause',resume:'▶ Resume',
     speed:'⏩ Speed ×{n}',restart:'↺ Restart',level:'Level {n}',chapter:'Chapter {n}',endless:'Endless',
@@ -687,11 +687,11 @@ var STR={
     shareDownloaded:'Download started — check your downloads',shareCopiedOnly:'Share text copied — image download could not start',
     shareFailed:'Sharing failed — neither image nor text went out',
     shareRewardAlready:'Today\'s share reward was already claimed',
-    shareTextDaily:'Merge Towers Daily Challenge {date} cleared {stars} — {streak}-day streak!',
-    shareTextWeekly:'Merge Towers: defeated this week\'s boss {name} {stars}!',
-    shareTextWeeklyCatchUp:'Merge Towers: caught up and defeated {name} {stars}!',
-    shareTextLevel:'Merge Towers Level {n} cleared with 3 stars!',
-    shareTextCodex:'Merge Towers Codex {pct}% complete — {merges}/36 merges, {enemies}/9 enemies, {bosses}/12 weekly bosses!',
+    shareTextDaily:'NF Twinspire Defense Daily Challenge {date} cleared {stars} — {streak}-day streak!',
+    shareTextWeekly:'NF Twinspire Defense: defeated this week\'s boss {name} {stars}!',
+    shareTextWeeklyCatchUp:'NF Twinspire Defense: caught up and defeated {name} {stars}!',
+    shareTextLevel:'NF Twinspire Defense Level {n} cleared with 3 stars!',
+    shareTextCodex:'NF Twinspire Defense Codex {pct}% complete — {merges}/36 merges, {enemies}/9 enemies, {bosses}/12 weekly bosses!',
     cardDaily:'Daily Challenge',cardWeekly:'Weekly Boss',cardLevel:'Level {n}',cardCodex:'Codex',
     cardStreak:'{n}-day streak',cardScore:'Score {n}',cardLives:'Lives left {n}',
     cardMerges:'Merges {n}/36',cardEnemies:'Enemies {n}/9',cardBosses:'Weekly bosses {n}/12',
@@ -820,11 +820,11 @@ var STR={
     shareDownloaded:'已開始下載圖片，請確認下載檔案',shareCopiedOnly:'分享文字已複製，圖片未能開始下載',
     shareFailed:'分享失敗：圖片與文字都未能送出',
     shareRewardAlready:'今日分享獎勵已領取',
-    shareTextDaily:'Merge Towers 王國防線 {date} 每日挑戰通關 {stars}，連續 {streak} 天！',
-    shareTextWeekly:'Merge Towers 王國防線：擊敗本週 Boss {name} {stars}！',
-    shareTextWeeklyCatchUp:'Merge Towers 王國防線：補打擊敗 {name} {stars}！',
-    shareTextLevel:'Merge Towers 王國防線 第 {n} 關三星通關！',
-    shareTextCodex:'Merge Towers 王國防線 圖鑑完成度 {pct}%——合成 {merges}/36、敵人 {enemies}/9、週 Boss {bosses}/12！',
+    shareTextDaily:'NF Twinspire Defense 王國防線 {date} 每日挑戰通關 {stars}，連續 {streak} 天！',
+    shareTextWeekly:'NF Twinspire Defense 王國防線：擊敗本週 Boss {name} {stars}！',
+    shareTextWeeklyCatchUp:'NF Twinspire Defense 王國防線：補打擊敗 {name} {stars}！',
+    shareTextLevel:'NF Twinspire Defense 王國防線 第 {n} 關三星通關！',
+    shareTextCodex:'NF Twinspire Defense 王國防線 圖鑑完成度 {pct}%——合成 {merges}/36、敵人 {enemies}/9、週 Boss {bosses}/12！',
     cardDaily:'每日挑戰',cardWeekly:'每週 Boss',cardLevel:'第 {n} 關',cardCodex:'圖鑑',
     cardStreak:'連續 {n} 天',cardScore:'分數 {n}',cardLives:'剩餘生命 {n}',
     cardMerges:'合成 {n}/36',cardEnemies:'敵人 {n}/9',cardBosses:'週 Boss {n}/12',
@@ -2741,7 +2741,7 @@ function escapeHtml(s){
 
 function renderStaticText(){
   document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
-  document.title=lang==='zh'?'王國防線 — 塔防策略':'Kingdom Defense — Tower Defense';
+  document.title=lang==='zh'?'王國防線 — 塔防策略':'NF Twinspire Defense';
   els.gameTitle.innerHTML=tr('title');
   els.menuBtn.textContent=tr('menu');
   els.helpBtn.textContent=tr('help');
@@ -3148,10 +3148,10 @@ function drawShareCard(data){
   g.textAlign='center';
   g.fillStyle='#f2f7ee';
   g.font='900 96px system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
-  g.fillText('Merge Towers',540,190);
+  g.fillText('NF Twinspire Defense',540,190);
   g.font='800 54px system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
   g.fillStyle='#57c96b';
-  g.fillText(lang==='zh'?'王國防線':'Kingdom Defense',540,268);
+  g.fillText(lang==='zh'?'王國防線':'NF Twinspire Defense',540,268);
   g.font='800 58px system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
   g.fillStyle='#f2c14e';
   g.fillText(data.heading,540,392);
@@ -3174,7 +3174,7 @@ function shareCurrentCard(){
   if(!data)return;
   shareReturnMode=overlayMode;shareReturnData=overlayData;
   var canvasEl=drawShareCard(data);
-  var fileName='merge-towers-'+data.kind+'-'+data.date+'.png';
+  var fileName='nf-twinspire-defense-'+data.kind+'-'+data.date+'.png';
   function fallback(blob){
     /* Report only what actually happened: the download click and
        the clipboard promise each succeed or fail on their own, and
@@ -3209,7 +3209,7 @@ function shareCurrentCard(){
     var file=null;
     try{file=new File([blob],fileName,{type:'image/png'});}catch(e){file=null;}
     if(file&&navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){
-      navigator.share({files:[file],title:'Merge Towers',text:data.text}).then(function(){},function(err){
+      navigator.share({files:[file],title:'NF Twinspire Defense',text:data.text}).then(function(){},function(err){
         if(err&&err.name==='AbortError')return;
         fallback(blob);
       });
