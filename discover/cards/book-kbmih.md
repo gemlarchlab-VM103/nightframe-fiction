@@ -2,6 +2,7 @@
 
 - 類型：product
 - 原文／正式來源：https://gemlarch.gumroad.com/l/kbmih
+- 官網商品介紹：https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/products/ocean-mazes/
 - 作者／發行：GEM Larch Lab（商品店）
 - 摘要：26 頁英文 US Letter PDF，16 個迷宮與 6 個附加活動；適合 3–6 歲，成人協助。
 - 狀態：Gumroad 已上架；需購買，非實體商品

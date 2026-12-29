@@ -411,7 +411,8 @@
       "usage": "個人與家庭使用；不含教室授權。",
       "availability": "Gumroad 已上架；需購買，非實體商品",
       "verified_on": "2026-12-29",
-      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/book-kbmih.md"
+      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/book-kbmih.md",
+      "detail_url": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/products/ocean-mazes/"
     },
     {
       "id": "book-gvdjq",
@@ -427,7 +428,8 @@
       "usage": "授權以正式商品頁及交付條款為準。",
       "availability": "Gumroad 已上架；需購買，非實體商品",
       "verified_on": "2026-12-29",
-      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/book-gvdjq.md"
+      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/book-gvdjq.md",
+      "detail_url": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/products/plant-eating-dinosaurs/"
     },
     {
       "id": "book-pozyvg",
@@ -443,7 +445,8 @@
       "usage": "個人與家庭使用；不含教室授權。",
       "availability": "Gumroad 已上架；需購買，非實體商品",
       "verified_on": "2026-12-29",
-      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/book-pozyvg.md"
+      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/book-pozyvg.md",
+      "detail_url": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/products/winter-animals/"
     },
     {
       "id": "book-zlzsii",
@@ -459,7 +462,8 @@
       "usage": "個人與家庭使用；學校／教室須另行授權。",
       "availability": "Gumroad 已上架；需購買，非實體商品",
       "verified_on": "2026-12-29",
-      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/book-zlzsii.md"
+      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/book-zlzsii.md",
+      "detail_url": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/products/christmas-drawing/"
     },
     {
       "id": "book-olrns",
@@ -475,7 +479,8 @@
       "usage": "個人、家庭或一位教師自己的教室使用；禁止轉售與公開數位散布。",
       "availability": "Gumroad 已上架；需購買，非實體商品",
       "verified_on": "2026-12-29",
-      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/book-olrns.md"
+      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/book-olrns.md",
+      "detail_url": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/products/brammiko-word-search/"
     }
   ]
 }

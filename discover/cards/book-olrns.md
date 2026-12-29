@@ -2,6 +2,7 @@
 
 - 類型：product
 - 原文／正式來源：https://gemlarch.gumroad.com/l/olrns
+- 官網商品介紹：https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/products/brammiko-word-search/
 - 作者／發行：GEM Larch Lab（商品店）
 - 摘要：64 個單字搜尋謎題、故事與答案圖，適合 8–10 歲；US Letter 與 A4 各 100 頁。
 - 狀態：Gumroad 已上架；需購買，非實體商品

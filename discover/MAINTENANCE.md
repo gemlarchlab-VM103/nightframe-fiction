@@ -7,3 +7,5 @@
 - 共用卡片 CSS/JS：`/nightframe-fiction/discover/card.css`、`card.js`，資料卡下載連結必須一直可用；複製失敗時提供清楚提示，不存取私人帳戶、不會直接呼叫任何外部 AI、無新增追蹤。
 - 推送前核對 main HEAD、無重複 ID、每一個新 URL 與資源存在、正文和遊戲檔未被改、JSON-LD/JSON/XML 有效、手機與桌面可讀、卡片及下載操作；先確認候選並依有效 Owner 授權更新，公開讀回與部署回執為準。定期更正商品價格，以商店當下為準；不填未證實商用或 AI 訓練授權，不複製付費檔內容。
 - GitHub Pages 專案路徑內 robots.txt 不是網域根規則；只提供各專案 sitemap，不自行修改 host 根。llms.txt 是額外人／機器導覽，不保證排名或 AI 推薦。
+
+- 已公開可列印商品另有獨立雙語介紹頁（discover/products/<slug>/），需同步 catalog.json 的 detail_url、人讀索引、資料卡與 sitemap/llms，商品實際資訊以公開正式頁為準。付款、完整付費檔及授權仍留在商店。避免虛構評分、商品保證或把導覽頁標成自家結帳頁。

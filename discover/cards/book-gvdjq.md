@@ -2,6 +2,7 @@
 
 - 類型：product
 - 原文／正式來源：https://gemlarch.gumroad.com/l/gvdjq
+- 官網商品介紹：https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/products/plant-eating-dinosaurs/
 - 作者／發行：GEM Larch Lab（商品店）
 - 摘要：草食恐龍著色及學習活動，26 頁可列印 US Letter PDF。
 - 狀態：Gumroad 已上架；需購買，非實體商品

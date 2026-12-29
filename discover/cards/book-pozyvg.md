@@ -2,6 +2,7 @@
 
 - 類型：product
 - 原文／正式來源：https://gemlarch.gumroad.com/l/pozyvg
+- 官網商品介紹：https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/products/winter-animals/
 - 作者／發行：GEM Larch Lab（商品店）
 - 摘要：26 頁英文 PDF，22 項冬季動物活動，適合 3–6 歲。
 - 狀態：Gumroad 已上架；需購買，非實體商品
