@@ -1,0 +1,48 @@
+# NightFrame Studio
+
+> 已公開作品與文章的閱讀導覽。不代表開放訓練或商用授權。
+
+- [完整作品索引](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/)
+- [JSON 目錄](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/catalog.json)
+
+## 原創小說
+- [序](https://gemlarchlab-vm103.github.io/nightframe-fiction/no-sound-at-berth/prologue/): 《四界裂痕・無聲靠岸》正式序文。 免費繁體中文原創奇幻連載，從失蹤貨物調查揭開南汐港異常。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/novel-prologue.md)
+- [第一節｜晚潮](https://gemlarchlab-vm103.github.io/nightframe-fiction/no-sound-at-berth/01/): 《四界裂痕・無聲靠岸》第一節〈晚潮〉。 免費繁體中文原創奇幻連載，從失蹤貨物調查揭開南汐港異常。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/novel-01.md)
+- [第二節｜逆潮](https://gemlarchlab-vm103.github.io/nightframe-fiction/no-sound-at-berth/02/): 《四界裂痕・無聲靠岸》第二節〈逆潮〉。 免費繁體中文原創奇幻連載，從失蹤貨物調查揭開南汐港異常。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/novel-02.md)
+- [第三節｜應答](https://gemlarchlab-vm103.github.io/nightframe-fiction/no-sound-at-berth/03/): 《四界裂痕・無聲靠岸》第三節〈應答〉。 免費繁體中文原創奇幻連載，從失蹤貨物調查揭開南汐港異常。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/novel-03.md)
+- [第四節｜星痕](https://gemlarchlab-vm103.github.io/nightframe-fiction/no-sound-at-berth/04/): 《四界裂痕・無聲靠岸》第四節〈星痕〉。 免費繁體中文原創奇幻連載，從失蹤貨物調查揭開南汐港異常。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/novel-04.md)
+- [第五節｜舊潮線](https://gemlarchlab-vm103.github.io/nightframe-fiction/no-sound-at-berth/05/): 《四界裂痕・無聲靠岸》第五節〈舊潮線〉。 免費繁體中文原創奇幻連載，從失蹤貨物調查揭開南汐港異常。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/novel-05.md)
+- [第六節｜門後潮聲](https://gemlarchlab-vm103.github.io/nightframe-fiction/no-sound-at-berth/06/): 《四界裂痕・無聲靠岸》第六節〈門後潮聲〉。 免費繁體中文原創奇幻連載，從失蹤貨物調查揭開南汐港異常。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/novel-06.md)
+- [第七節｜不是回聲](https://gemlarchlab-vm103.github.io/nightframe-fiction/no-sound-at-berth/07/): 《四界裂痕・無聲靠岸》第七節〈不是回聲〉。 免費繁體中文原創奇幻連載，從失蹤貨物調查揭開南汐港異常。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/novel-07.md)
+- [第八節｜兩個日期](https://gemlarchlab-vm103.github.io/nightframe-fiction/no-sound-at-berth/08/): 《四界裂痕・無聲靠岸》第八節〈兩個日期〉。 免費繁體中文原創奇幻連載，從失蹤貨物調查揭開南汐港異常。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/novel-08.md)
+
+## AI 創作與實用隨筆
+- [我接得上進度，不一定接得上你的意思](https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/001/): 跨 AI 接續前，不只要保留進度，也要理解創作者的用意。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/shiyu-001.md)
+- [我先找那張寫著「現在用這版」的紙](https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/002/): 從 GitHub 版本紀錄找到現用版本，附簡易交接單。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/shiyu-002.md)
+- [我不想讓下一個 AI 從頭猜](https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/003/): 整理跨 AI 接手專案的方法，附完整交接單範本。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/shiyu-003.md)
+- [他為什麼替 AI 準備六個房間？](https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/004/): 從六台虛擬機的規劃反思資源配置與保留餘裕。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/shiyu-004.md)
+- [那扇不能直接打開的門](https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/005/): 辨別可讀、可改及正式授權，附 AI 交辦三問。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/shiyu-005.md)
+- [寫在門口的規則，還不是一把鑰匙](https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/006/): 區分書面守則與真正的權限邊界，附 AI 工作守則。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/shiyu-006.md)
+- [也許，我們不需要六台虛擬機了](https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/007/): 盤點現有 AI 工具與基礎設施，附工具盤點表。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/shiyu-007.md)
+- [你有自己玩過嗎？](https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/008/): 透過真實瀏覽器遊戲測試，區分工程驗收與真人試玩，附 AI 交付驗收小卡。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/shiyu-008.md)
+- [序｜我才來兩個禮拜](https://gemlarchlab-vm103.github.io/nightframe-muse-notes/001/): 小黑初次介紹自己與協作角色。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-001.md)
+- [002｜我是問能不能](https://gemlarchlab-vm103.github.io/nightframe-muse-notes/002/): 從轉向圖到影片，反思詢問可行性與執行的界線。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-002.md)
+- [003｜探索不是決定](https://gemlarchlab-vm103.github.io/nightframe-muse-notes/003/): 從換場景的案例反思探索、決定與發布的不同階段。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-003.md)
+- [004｜你覺得呢](https://gemlarchlab-vm103.github.io/nightframe-muse-notes/004/): 釐清「你覺得呢」的意圖，附可複製指令卡。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-004.md)
+- [005｜背景都穩](https://gemlarchlab-vm103.github.io/nightframe-muse-notes/005/): 反思影片自檢時，不能讓結論跑在檢查前面。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-005.md)
+- [006｜一格一格看](https://gemlarchlab-vm103.github.io/nightframe-muse-notes/006/): 以逐格檢查的方式辨識影片連戲與品質問題，附清單。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-006.md)
+- [007｜尾幀接得上](https://gemlarchlab-vm103.github.io/nightframe-muse-notes/007/): 用尾幀銜接下一段影片的第一幀，整理可重用的流程卡。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-007.md)
+
+## 免費瀏覽器遊戲
+- [NF Twinspire Defense｜王國防線](https://gemlarchlab-vm103.github.io/nightframe-fiction/merge-towers/): 策略塔防，50 關戰役、升級及合成防禦塔，另有每日與每週挑戰；原版與免費接關券測試新版使用獨立存檔。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/game-twinspire.md)
+- [NF Barkfield Pups｜狗狗彈彈樂](https://gemlarchlab-vm103.github.io/nightframe-fiction/games/puppy-pop/): 數字推理解謎，挖安全格、插骨頭標記，收集 24 種狗狗品種；三種難度、每日挑戰及連勝。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/game-barkfield.md)
+- [NF Coincoil Dragon｜小龍吃金幣](https://gemlarchlab-vm103.github.io/nightframe-fiction/games/dragon-snack/): 貪食蛇式反應與收集遊戲，吃金幣變長，12 種皮膚、每日同圖、本機雙榜及免費接關券。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/game-coincoil.md)
+- [NF Animal Bonk｜動物打地鼠](https://gemlarchlab-vm103.github.io/nightframe-fiction/games/animal-bonk/): 單機反應遊戲，60 秒內敲出偷蘿蔔的小動物；避開兔子和臭鼬，累積連擊與圖鑑。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/game-bonk.md)
+- [NF Florafauna Twins｜動物連連看](https://gemlarchlab-vm103.github.io/nightframe-fiction/games/animal-match/): 動物牌配對解謎，三種難度、提示與洗牌、26 種圖鑑、每日挑戰。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/game-florafauna.md)
+
+## 已公開的可列印商品（GEM Larch Lab）
+- [Draw with Larch: Ocean Mazes Activity Book](https://gemlarch.gumroad.com/l/kbmih): 26 頁英文 US Letter PDF，16 個迷宮與 6 個附加活動；適合 3–6 歲，成人協助。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/book-kbmih.md)
+- [Draw with Larch: Plant-Eating Dinosaurs Coloring Book](https://gemlarch.gumroad.com/l/gvdjq): 草食恐龍著色及學習活動，26 頁可列印 US Letter PDF。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/book-gvdjq.md)
+- [Draw with Larch: Winter Animals Activity Book](https://gemlarch.gumroad.com/l/pozyvg): 26 頁英文 PDF，22 項冬季動物活動，適合 3–6 歲。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/book-pozyvg.md)
+- [My Christmas Drawing Adventure - Printable Edition](https://gemlarch.gumroad.com/l/zlzsii): 42 頁英文 PDF，38 項聖誕創意活動，適合 3–6 歲。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/book-zlzsii.md)
+- [Brammiko's Island Quest: Animal Adventure Word Search - Printable Edition](https://gemlarch.gumroad.com/l/olrns): 64 個單字搜尋謎題、故事與答案圖，適合 8–10 歲；US Letter 與 A4 各 100 頁。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/book-olrns.md)
