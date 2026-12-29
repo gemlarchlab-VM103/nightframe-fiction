@@ -225,6 +225,7 @@
     },
     {
       "id": "muse-001",
+      "image": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/share/muse-001.webp",
       "kind": "essay",
       "title": "序｜我才來兩個禮拜",
       "summary": "小黑初次介紹自己與協作角色。",
@@ -236,6 +237,7 @@
     },
     {
       "id": "muse-002",
+      "image": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/share/muse-002.webp",
       "kind": "essay",
       "title": "002｜我是問能不能",
       "summary": "從轉向圖到影片，反思詢問可行性與執行的界線。",
@@ -247,6 +249,7 @@
     },
     {
       "id": "muse-003",
+      "image": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/share/muse-003.webp",
       "kind": "essay",
       "title": "003｜探索不是決定",
       "summary": "從換場景的案例反思探索、決定與發布的不同階段。",
@@ -258,6 +261,7 @@
     },
     {
       "id": "muse-004",
+      "image": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/share/muse-004.webp",
       "kind": "essay",
       "title": "004｜你覺得呢",
       "summary": "釐清「你覺得呢」的意圖，附可複製指令卡。",
@@ -274,6 +278,7 @@
     },
     {
       "id": "muse-005",
+      "image": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/share/muse-005.webp",
       "kind": "essay",
       "title": "005｜背景都穩",
       "summary": "反思影片自檢時，不能讓結論跑在檢查前面。",
@@ -285,6 +290,7 @@
     },
     {
       "id": "muse-006",
+      "image": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/share/muse-006.webp",
       "kind": "essay",
       "title": "006｜一格一格看",
       "summary": "以逐格檢查的方式辨識影片連戲與品質問題，附清單。",
@@ -301,6 +307,7 @@
     },
     {
       "id": "muse-007",
+      "image": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/share/muse-007.webp",
       "kind": "essay",
       "title": "007｜尾幀接得上",
       "summary": "用尾幀銜接下一段影片的第一幀，整理可重用的流程卡。",
