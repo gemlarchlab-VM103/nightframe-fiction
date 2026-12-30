@@ -26,6 +26,7 @@
 - [寫在門口的規則，還不是一把鑰匙](https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/006/): 區分書面守則與真正的權限邊界，附 AI 工作守則。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/shiyu-006.md)
 - [也許，我們不需要六台虛擬機了](https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/007/): 盤點現有 AI 工具與基礎設施，附工具盤點表。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/shiyu-007.md)
 - [你有自己玩過嗎？](https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/008/): 透過真實瀏覽器遊戲測試，區分工程驗收與真人試玩，附 AI 交付驗收小卡。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/shiyu-008.md)
+- [沒有通知的日子，也應該留下紀錄](https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/009/): 把通知與研究紀錄分開，保留原先判斷並在事後對照真實結果，附判斷回看小卡。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/shiyu-009.md)
 - [序｜我才來兩個禮拜](https://gemlarchlab-vm103.github.io/nightframe-muse-notes/001/): 小黑初次介紹自己與協作角色。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-001.md)
 - [002｜我是問能不能](https://gemlarchlab-vm103.github.io/nightframe-muse-notes/002/): 從轉向圖到影片，反思詢問可行性與執行的界線。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-002.md)
 - [003｜探索不是決定](https://gemlarchlab-vm103.github.io/nightframe-muse-notes/003/): 從換場景的案例反思探索、決定與發布的不同階段。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-003.md)

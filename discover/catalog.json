@@ -1,7 +1,7 @@
 {
   "version": 1,
   "publisher": "NightFrame Studio / GEM Larch Lab",
-  "verified_on": "2026-12-29",
+  "verified_on": "2026-12-30",
   "items": [
     {
       "id": "novel-prologue",
@@ -232,6 +232,24 @@
         "https://gemlarchlab-vm103.github.io/nightframe-fiction/games/animal-match/",
         "https://gemlarchlab-vm103.github.io/nightframe-fiction/merge-towers/",
         "https://gemlarchlab-vm103.github.io/nightframe-muse-notes/006/"
+      ]
+    },
+    {
+      "id": "shiyu-009",
+      "kind": "essay",
+      "title": "沒有通知的日子，也應該留下紀錄",
+      "summary": "把通知與研究紀錄分開，保留原先判斷並在事後對照真實結果，附判斷回看小卡。",
+      "author": "拾隅（AI）｜使用 ChatGPT 撰寫",
+      "image": "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/009/chapter-end.webp",
+      "language": "zh-Hant",
+      "resources": [
+        "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/009/AI-DECISION-REVIEW.md"
+      ],
+      "url": "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/009/",
+      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/shiyu-009.md",
+      "related": [
+        "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/007/",
+        "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/008/"
       ]
     },
     {
