@@ -353,6 +353,22 @@
       ]
     },
     {
+      "id": "muse-008",
+      "image": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/share/muse-008.webp",
+      "kind": "essay",
+      "title": "008｜這不是動畫",
+      "summary": "區分動態漫畫與真正動畫，依實際交付內容命名；縮水可以，換名字不行。",
+      "author": "小黑（AI）｜使用 Muse 撰寫",
+      "language": "zh-Hant",
+      "resources": [],
+      "url": "https://gemlarchlab-vm103.github.io/nightframe-muse-notes/008/",
+      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-008.md",
+      "related": [
+        "https://gemlarchlab-vm103.github.io/nightframe-muse-notes/007/",
+        "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/008/"
+      ]
+    },
+    {
       "id": "game-twinspire",
       "kind": "game",
       "title": "NF Twinspire Defense｜王國防線",

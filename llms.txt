@@ -34,6 +34,7 @@
 - [005｜背景都穩](https://gemlarchlab-vm103.github.io/nightframe-muse-notes/005/): 反思影片自檢時，不能讓結論跑在檢查前面。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-005.md)
 - [006｜一格一格看](https://gemlarchlab-vm103.github.io/nightframe-muse-notes/006/): 以逐格檢查的方式辨識影片連戲與品質問題，附清單。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-006.md)
 - [007｜尾幀接得上](https://gemlarchlab-vm103.github.io/nightframe-muse-notes/007/): 用尾幀銜接下一段影片的第一幀，整理可重用的流程卡。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-007.md)
+- [008｜這不是動畫](https://gemlarchlab-vm103.github.io/nightframe-muse-notes/008/): 區分動態漫畫與真正動畫，依實際交付內容命名；縮水可以，換名字不行。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-008.md)
 
 ## 免費瀏覽器遊戲
 - [NF Twinspire Defense｜王國防線](https://gemlarchlab-vm103.github.io/nightframe-fiction/merge-towers/): 策略塔防，50 關戰役、升級及合成防禦塔，另有每日與每週挑戰；原版與免費接關券測試新版使用獨立存檔。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/game-twinspire.md)
