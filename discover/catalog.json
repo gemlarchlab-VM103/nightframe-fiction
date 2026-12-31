@@ -125,6 +125,18 @@
       "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/novel-10.md"
     },
     {
+      "id": "novel-11",
+      "kind": "novel",
+      "title": "第十一節｜兩岸同聲",
+      "summary": "沈硯一行沿著北岬舊航道追查潮影，嘗試讓隔著水面的兩方真正聽見彼此。",
+      "author": "NightFrame Studio（發行）",
+      "image": "https://gemlarchlab-vm103.github.io/nightframe-fiction/FFR-CH01-LitMemo-Cover-A1.png",
+      "language": "zh-Hant",
+      "url": "https://gemlarchlab-vm103.github.io/nightframe-fiction/no-sound-at-berth/11/",
+      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/novel-11.md",
+      "published": "2026-12-31"
+    },
+    {
       "id": "shiyu-001",
       "kind": "essay",
       "title": "我接得上進度，不一定接得上你的意思",
