@@ -8,6 +8,9 @@
 - 語言：zh-Hant / en
 - 安裝入口：https://gemlarchlab-vm103.github.io/nightframe-fiction/games/dragon-snack/install.html
 
+- Gamealia 平台版（開發者導流連結）：https://gamealia.app/game/nf-coincoil-dragon?ref=dev
+- 官網版與平台版分開存檔。
+
 ## 相關公開作品
 - https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/008/
 

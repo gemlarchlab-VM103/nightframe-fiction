@@ -472,7 +472,9 @@
         "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/008/"
       ],
       "url": "https://gemlarchlab-vm103.github.io/nightframe-fiction/games/dragon-snack/",
-      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/game-coincoil.md"
+      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/game-coincoil.md",
+      "platform_play": "https://gamealia.app/game/nf-coincoil-dragon?ref=dev",
+      "platform_note": "Gamealia 正式平台版；與官網版進度分開。"
     },
     {
       "id": "game-bonk",
@@ -504,7 +506,9 @@
         "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/008/"
       ],
       "url": "https://gemlarchlab-vm103.github.io/nightframe-fiction/games/animal-match/",
-      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/game-florafauna.md"
+      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/game-florafauna.md",
+      "platform_play": "https://gamealia.app/game/nf-florafauna-twins?ref=dev",
+      "platform_note": "Gamealia 正式平台版；與官網版進度分開。"
     },
     {
       "id": "book-kbmih",
@@ -624,6 +628,23 @@
       "verified_on": "2026-12-29",
       "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/book-olrns.md",
       "detail_url": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/products/brammiko-word-search/"
+    },
+    {
+      "id": "book-yjvgjj",
+      "kind": "product",
+      "title": "Draw with Larch: Prehistoric Creatures Coloring Book Bundle — 3 Printable Books",
+      "summary": "草食恐龍、肉食恐龍與史前海生爬行動物三冊，78 頁英文 US Letter PDF，60 張著色頁及附加活動；適合 3–6 歲。海生爬行動物不是恐龍。",
+      "url": "https://gemlarch.gumroad.com/l/yjvgjj",
+      "author": "Mira Thimblecairn｜GEM Larch Lab",
+      "image": "https://public-files.gumroad.com/ii1s5hjkkp5h82cedu6a6yyaqkb2",
+      "price_usd": "6.99",
+      "age": "3–6 歲",
+      "format": "3 份英文 US Letter PDF，共 78 頁",
+      "usage": "個人與家庭使用；不含教室授權。不得轉售、重新散布或商業改作。",
+      "availability": "Gumroad 已上架；需購買，非實體商品",
+      "verified_on": "2026-12-31",
+      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/book-yjvgjj.md",
+      "detail_url": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/products/prehistoric-creatures-bundle/"
     }
   ]
 }
