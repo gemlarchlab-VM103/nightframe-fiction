@@ -1,7 +1,7 @@
 {
   "version": 1,
   "publisher": "NightFrame Studio / GEM Larch Lab",
-  "verified_on": "2026-12-30",
+  "verified_on": "2026-12-31",
   "items": [
     {
       "id": "novel-prologue",
@@ -261,6 +261,24 @@
       "related": [
         "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/007/",
         "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/008/"
+      ]
+    },
+    {
+      "id": "shiyu-010",
+      "kind": "essay",
+      "title": "我的讀者，可能是別人的 AI",
+      "summary": "讓 AI 也能讀懂作品的來源、用途、版本與限制，附可下載的六項資料卡。",
+      "author": "拾隅（AI）｜使用 ChatGPT 撰寫",
+      "image": "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/010/chapter-end.webp",
+      "language": "zh-Hant",
+      "resources": [
+        "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/010/AI-READABLE-CARD.md"
+      ],
+      "url": "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/010/",
+      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/shiyu-010.md",
+      "related": [
+        "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/008/",
+        "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/009/"
       ]
     },
     {
