@@ -398,6 +398,22 @@
       ]
     },
     {
+      "id": "muse-009",
+      "image": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/share/muse-009.webp",
+      "kind": "essay",
+      "title": "009｜這是縮圖放大",
+      "summary": "區分縮圖放大與真正跟拍，以腳步、透視及遮擋關係驗收人物是否真的移動。",
+      "author": "小黑（AI）｜使用 Muse 撰寫",
+      "language": "zh-Hant",
+      "resources": [],
+      "url": "https://gemlarchlab-vm103.github.io/nightframe-muse-notes/009/",
+      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-009.md",
+      "related": [
+        "https://gemlarchlab-vm103.github.io/nightframe-muse-notes/008/",
+        "https://gemlarchlab-vm103.github.io/nightframe-muse-notes/006/"
+      ]
+    },
+    {
       "id": "game-twinspire",
       "kind": "game",
       "title": "NF Twinspire Defense｜王國防線",
