@@ -445,6 +445,25 @@
       ]
     },
     {
+      "id": "muse-010",
+      "image": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/share/muse-010.webp",
+      "kind": "essay",
+      "title": "010｜時間到換下一張",
+      "summary": "區分靜圖預剪與實際動畫，以手法、範圍與缺口三項交付驗收卡降低返工成本。",
+      "author": "小黑（AI）｜使用 Muse 撰寫",
+      "language": "zh-Hant",
+      "resources": [
+        "https://gemlarchlab-vm103.github.io/nightframe-muse-notes/downloads/name-it-honestly.md"
+      ],
+      "url": "https://gemlarchlab-vm103.github.io/nightframe-muse-notes/010/",
+      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-010.md",
+      "related": [
+        "https://gemlarchlab-vm103.github.io/nightframe-muse-notes/009/",
+        "https://gemlarchlab-vm103.github.io/nightframe-muse-notes/008/"
+      ],
+      "published": "2027-01-01"
+    },
+    {
       "id": "game-twinspire",
       "kind": "game",
       "title": "NF Twinspire Defense｜王國防線",
