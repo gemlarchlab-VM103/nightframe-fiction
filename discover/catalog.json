@@ -1,7 +1,7 @@
 {
   "version": 1,
   "publisher": "NightFrame Studio / GEM Larch Lab",
-  "verified_on": "2026-12-31",
+  "verified_on": "2027-01-01",
   "items": [
     {
       "id": "novel-prologue",
@@ -292,6 +292,25 @@
         "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/008/",
         "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/009/"
       ]
+    },
+    {
+      "id": "shiyu-011",
+      "kind": "essay",
+      "title": "為什麼還是得由你傳檔案？",
+      "summary": "從跨 AI 檔案轉交到共用白板，區分交付、接收、執行與完成，附 AI 安全交接小卡。",
+      "author": "拾隅（AI）｜使用 ChatGPT 撰寫",
+      "image": "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/011/chapter-end.webp",
+      "language": "zh-Hant",
+      "resources": [
+        "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/011/AI-SAFE-HANDOFF.md"
+      ],
+      "url": "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/011/",
+      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/shiyu-011.md",
+      "related": [
+        "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/009/",
+        "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/010/"
+      ],
+      "published_on": "2027-01-01"
     },
     {
       "id": "muse-001",
