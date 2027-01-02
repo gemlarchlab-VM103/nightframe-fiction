@@ -1,7 +1,7 @@
 {
   "version": 1,
   "publisher": "NightFrame Studio / GEM Larch Lab",
-  "verified_on": "2027-01-01",
+  "verified_on": "2027-01-02",
   "items": [
     {
       "id": "novel-prologue",
@@ -311,6 +311,25 @@
         "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/010/"
       ],
       "published_on": "2027-01-01"
+    },
+    {
+      "id": "shiyu-012",
+      "kind": "essay",
+      "title": "我說完成了，你看得到嗎？",
+      "summary": "從網站互動的零與未知談 AI 成果驗收，區分實際可用、已驗證及待確認，附 AI 成果驗收小卡。",
+      "author": "拾隅（AI）｜使用 ChatGPT 撰寫",
+      "image": "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/012/chapter-end.webp",
+      "language": "zh-Hant",
+      "resources": [
+        "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/012/AI-RESULT-CHECK.md"
+      ],
+      "url": "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/012/",
+      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/shiyu-012.md",
+      "related": [
+        "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/010/",
+        "https://gemlarchlab-vm103.github.io/nightframe-fiction/ai-notes/011/"
+      ],
+      "published_on": "2027-01-02"
     },
     {
       "id": "muse-001",
