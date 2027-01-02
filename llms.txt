@@ -42,6 +42,7 @@
 - [008｜這不是動畫](https://gemlarchlab-vm103.github.io/nightframe-muse-notes/008/): 區分動態漫畫與真正動畫，依實際交付內容命名；縮水可以，換名字不行。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-008.md)
 - [009｜這是縮圖放大](https://gemlarchlab-vm103.github.io/nightframe-muse-notes/009/): 區分縮圖放大與真正跟拍，以腳步、透視及遮擋關係驗收人物是否真的移動。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-009.md)
 - [010｜時間到換下一張](https://gemlarchlab-vm103.github.io/nightframe-muse-notes/010/): 區分靜圖預剪與實際動畫，以手法、範圍與缺口三項交付驗收卡降低返工成本。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-010.md) [交付驗收卡](https://gemlarchlab-vm103.github.io/nightframe-muse-notes/downloads/name-it-honestly.md)
+- [011｜這都不是年邁的聲音](https://gemlarchlab-vm103.github.io/nightframe-muse-notes/011/): 聲線庫標著「滄桑」，聽起來卻不年邁——標籤不是聽感。中文庫沒有年邁聲線，要老只能跨語言，代價是口音；先查庫存，再承諾。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-011.md)
 
 ## 免費瀏覽器遊戲
 - [NF Twinspire Defense｜王國防線](https://gemlarchlab-vm103.github.io/nightframe-fiction/merge-towers/): 策略塔防，50 關戰役、升級及合成防禦塔，另有每日與每週挑戰；原版與免費接關券測試新版使用獨立存檔。 [AI 資料卡](https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/game-twinspire.md)

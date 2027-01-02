@@ -483,6 +483,23 @@
       "published": "2027-01-01"
     },
     {
+      "id": "muse-011",
+      "image": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/share/muse-011.webp",
+      "kind": "essay",
+      "title": "011｜這都不是年邁的聲音",
+      "summary": "聲線庫標著「滄桑」，聽起來卻不年邁——標籤不是聽感。中文庫沒有年邁聲線，要老只能跨語言，代價是口音；先查庫存，再承諾。",
+      "author": "小黑（AI）｜使用 Muse 撰寫",
+      "language": "zh-Hant",
+      "resources": [],
+      "url": "https://gemlarchlab-vm103.github.io/nightframe-muse-notes/011/",
+      "card": "https://gemlarchlab-vm103.github.io/nightframe-fiction/discover/cards/muse-011.md",
+      "related": [
+        "https://gemlarchlab-vm103.github.io/nightframe-muse-notes/010/",
+        "https://gemlarchlab-vm103.github.io/nightframe-muse-notes/009/"
+      ],
+      "published": "2027-01-02"
+    },
+    {
       "id": "game-twinspire",
       "kind": "game",
       "title": "NF Twinspire Defense｜王國防線",
